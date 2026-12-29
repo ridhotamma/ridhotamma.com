@@ -5,9 +5,9 @@ import { buildSeo } from '~/lib/seo';
 export const Route = createFileRoute('/about')({
   head: () =>
     buildSeo({
-      title: 'About — Ridho Tamma | Full-Stack Developer in Indonesia',
+      title: 'About | Ridho Tamma',
       description:
-        'Meet Ridho Tamma: a software engineer and full-stack developer in Karawang, Indonesia with 5+ years building SaaS platforms, commerce tools, and web products. See the toolkit, principles, and experience.',
+        'Meet Ridho Tamma, a senior software engineer in Karawang, Indonesia, with 5+ years and 25 shipped projects across AI automation, app rescue, scalable systems, and UI/UX.',
       path: '/about',
       imageAlt: 'About Ridho Tamma',
       type: 'profile',

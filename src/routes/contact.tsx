@@ -2,14 +2,27 @@ import { createFileRoute } from '@tanstack/react-router';
 import { ContactPage } from '~/features/contact/ContactPage';
 import { buildSeo } from '~/lib/seo';
 
+type ContactSearch = {
+  topic?: string;
+};
+
 export const Route = createFileRoute('/contact')({
+  validateSearch: (search: Record<string, unknown>): ContactSearch => {
+    const topic = typeof search.topic === 'string' ? search.topic : undefined;
+    return topic ? { topic } : {};
+  },
   head: () =>
     buildSeo({
-      title: 'Contact — Ridho Tamma | Start a Project',
+      title: 'Contact | Ridho Tamma',
       description:
-        'Have a project in mind? Contact Ridho Tamma, a full-stack developer in Indonesia, for SaaS platforms, POS and commerce tools, websites, or interactive web work.',
+        'Tell Ridho Tamma what is slowing you down. Get a clear next step for AI workflow automation, vibecoded app cleanup, scalable systems, or UI/UX design.',
       path: '/contact',
       imageAlt: 'Contact Ridho Tamma',
     }),
-  component: ContactPage,
+  component: ContactRoute,
 });
+
+function ContactRoute() {
+  const { topic } = Route.useSearch();
+  return <ContactPage initialTopic={topic} />;
+}

@@ -3,7 +3,7 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Portfolio of Ridho Tamma — software engineer and full-stack developer. Built with TanStack Start, Material UI, and TypeScript.",
+  "description": "Portfolio of Ridho Tamma, senior software engineer building AI workflow automations, rescued apps, scalable systems, and clear interfaces. Built with TanStack Start, Material UI, TypeScript, and Framer Motion.",
   "scripts": {
     "dev": "vite dev --host 127.0.0.1 --port 5173",
     "build": "bun run scripts/generate-seo.ts && tsc --noEmit && vite build && bun run scripts/postbuild.ts",
@@ -29,6 +29,7 @@
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-start": "1.170.3",
     "clsx": "2.1.1",
+    "framer-motion": "15.0.3",
     "lucide-react": "1.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

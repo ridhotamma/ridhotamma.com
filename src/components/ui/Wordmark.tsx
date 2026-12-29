@@ -13,7 +13,7 @@ export function Wordmark({ className, onClick, markSize = 30 }: WordmarkProps) {
       to="/"
       className={clsx('wordmark', className)}
       onClick={onClick}
-      aria-label="Ridho Tamma — home"
+      aria-label="Ridho Tamma, home"
     >
       <img
         src="/brand/r-mark.png"

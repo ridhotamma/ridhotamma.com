@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { ArrowUpRight } from 'lucide-react';
 import { getCategoryLabel, type Project } from '~/content/projects';
 import { ProjectImage } from '~/components/ui/ProjectImage';
 import '~/components/ui/ProjectCard.css';
@@ -9,7 +10,7 @@ type ProjectCardProps = {
   sizes?: string;
 };
 
-const defaultSizes = '(max-width: 767px) calc(100vw - 48px), (max-width: 1200px) 46vw, 520px';
+const defaultSizes = '(max-width: 780px) calc(100vw - 48px), (max-width: 1200px) 46vw, 544px';
 
 export function ProjectCard({ project, priority = false, sizes = defaultSizes }: ProjectCardProps) {
   return (
@@ -19,13 +20,26 @@ export function ProjectCard({ project, priority = false, sizes = defaultSizes }:
       </div>
 
       <div className="project-card__body">
-        <h3 className="item-title project-card__title">
-          <Link to="/projects/$slug" params={{ slug: project.slug }} className="project-card__link">
-            {project.name}
-          </Link>
-        </h3>
-        <p className="project-card__summary">{project.summary}</p>
-        <p className="small project-card__category">{getCategoryLabel(project.category)}</p>
+        <div className="project-card__text">
+          <h3 className="item-title project-card__title">
+            <Link
+              to="/projects/$slug"
+              params={{ slug: project.slug }}
+              className="project-card__link"
+            >
+              {project.name}
+            </Link>
+          </h3>
+          <p className="small project-card__meta">
+            {getCategoryLabel(project.category)}, {project.client}
+          </p>
+        </div>
+        <ArrowUpRight
+          className="project-card__arrow"
+          size={18}
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
       </div>
     </article>
   );

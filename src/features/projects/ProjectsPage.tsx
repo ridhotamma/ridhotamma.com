@@ -3,6 +3,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { Link } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { JsonLd } from '~/components/ui/JsonLd';
+import { PageHero } from '~/components/ui/PageHero';
 import { ProjectImage } from '~/components/ui/ProjectImage';
 import { categoryMeta, categoryOrder, projects, type ProjectCategory } from '~/content/projects';
 import { breadcrumbSchema, projectsCollectionSchema } from '~/lib/seo';
@@ -38,11 +39,17 @@ export function ProjectsPage() {
         ]}
       />
 
-      <header className="page-head">
-        <div className="container">
-          <h1 className="display-s">Work</h1>
-          <p className="lead">Products, sites, and interactive stories from the last five years.</p>
+      <PageHero
+        title="Work that earns its keep."
+        lead={
+          <>SaaS dashboards, POS tools, marketplaces, and editorial stories I&rsquo;ve shipped.</>
+        }
+        illustration="hero-work"
+      />
 
+      <section className="section projects-list-section" aria-label="Project list">
+        <div className="container">
+          <h2 className="visually-hidden">Project list</h2>
           <div className="projects-toolbar">
             <ToggleButtonGroup
               exclusive
@@ -58,16 +65,10 @@ export function ProjectsPage() {
                 </ToggleButton>
               ))}
             </ToggleButtonGroup>
-            <p className="small" role="status" aria-live="polite">
-              {visibleCount} of {projects.length} projects
+            <p className="small projects-toolbar__count" role="status" aria-live="polite">
+              Showing {visibleCount} of {projects.length} projects
             </p>
           </div>
-        </div>
-      </header>
-
-      <section className="section" aria-label="Project list">
-        <div className="container">
-          <h2 className="visually-hidden">Project list</h2>
           <div className="project-list">
             {projects.map((project, index) => {
               const visible = filter === 'all' || project.category === filter;
@@ -81,7 +82,7 @@ export function ProjectsPage() {
                     <div className="project-row__media">
                       <ProjectImage
                         project={project}
-                        sizes="(max-width: 640px) 112px, 220px"
+                        sizes="(max-width: 640px) 112px, 176px"
                         priority={index < 3}
                       />
                     </div>
@@ -89,6 +90,9 @@ export function ProjectsPage() {
                       <h3 className="item-title project-row__title">{project.name}</h3>
                       <p className="project-row__summary">{project.summary}</p>
                     </div>
+                    <p className="small project-row__meta">
+                      {categoryMeta[project.category].shortLabel}, {project.client}
+                    </p>
                   </Link>
                 </div>
               );

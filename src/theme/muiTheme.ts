@@ -64,6 +64,17 @@ export const muiTheme = createTheme({
     },
   },
   components: {
+    MuiPaper: {
+      defaultProps: {
+        elevation: 0,
+      },
+      styleOverrides: {
+        root: {
+          boxShadow: 'none',
+          backgroundImage: 'none',
+        },
+      },
+    },
     MuiButtonBase: {
       styleOverrides: {
         root: {
@@ -82,6 +93,7 @@ export const muiTheme = createTheme({
           padding: '0 var(--space-lg)',
           borderRadius: 'var(--radius-pill)',
           border: 0,
+          boxShadow: 'none',
           fontFamily: fonts.sans,
           fontSize: 'var(--text-base)',
           fontWeight: fontWeights.medium,
@@ -96,6 +108,9 @@ export const muiTheme = createTheme({
             opacity: 0.55,
             cursor: 'not-allowed',
           },
+          '&:active': {
+            backgroundColor: 'var(--color-primary)',
+          },
           '@media (prefers-reduced-motion: reduce)': {
             transition: 'none',
           },
@@ -106,6 +121,18 @@ export const muiTheme = createTheme({
           boxShadow: 'none',
           '&:hover': {
             boxShadow: 'none',
+          },
+        },
+        outlined: {
+          border: '1px solid var(--color-ink)',
+          backgroundColor: 'transparent',
+          color: 'var(--color-ink)',
+          '&:hover': {
+            borderColor: 'var(--color-ink)',
+            backgroundColor: 'var(--color-surface-soft)',
+          },
+          '&:active': {
+            backgroundColor: 'var(--color-surface-soft-strong)',
           },
         },
         text: {
@@ -143,7 +170,7 @@ export const muiTheme = createTheme({
           borderRadius: 'var(--radius-pill)',
           '&:not(:first-of-type)': {
             marginLeft: 0,
-            borderLeft: '1px solid var(--color-hairline)',
+            borderLeft: '1px solid var(--color-muted)',
           },
         },
       },
@@ -156,7 +183,7 @@ export const muiTheme = createTheme({
         root: {
           minHeight: 44,
           padding: '0 var(--space-md)',
-          border: '1px solid var(--color-hairline)',
+          border: '1px solid var(--color-muted)',
           borderRadius: 'var(--radius-pill)',
           backgroundColor: 'var(--color-canvas)',
           color: 'var(--color-ink)',
@@ -171,7 +198,7 @@ export const muiTheme = createTheme({
             'background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out)',
           '&:hover': {
             backgroundColor: 'var(--color-surface-soft)',
-            borderColor: 'var(--color-hairline)',
+            borderColor: 'var(--color-muted)',
           },
           '&:focus-visible': focusRing,
           '&.Mui-selected': {
@@ -274,6 +301,7 @@ export const muiTheme = createTheme({
         paper: {
           backgroundColor: 'var(--color-canvas)',
           color: 'var(--color-ink)',
+          boxShadow: 'none',
         },
       },
     },
@@ -288,7 +316,7 @@ export const muiTheme = createTheme({
           fontFamily: fonts.sans,
           fontSize: 'var(--text-sm)',
           fontWeight: fontWeights.regular,
-          boxShadow: 'var(--shadow-modal)',
+          boxShadow: 'none',
         },
       },
     },
@@ -302,6 +330,7 @@ export const muiTheme = createTheme({
           fontFamily: fonts.sans,
           fontSize: 'var(--text-xs)',
           fontWeight: fontWeights.regular,
+          boxShadow: 'none',
         },
         arrow: {
           color: 'var(--color-primary)',

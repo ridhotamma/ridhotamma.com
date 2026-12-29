@@ -2,21 +2,41 @@ import Snackbar from '@mui/material/Snackbar';
 import TextField from '@mui/material/TextField';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
-import { useState, type FormEvent } from 'react';
+import { useState, useSyncExternalStore, type FormEvent } from 'react';
 import { JsonLd } from '~/components/ui/JsonLd';
+import { PageHero } from '~/components/ui/PageHero';
 import { PillButton } from '~/components/ui/PillButton';
 import { SocialLinks } from '~/components/ui/SocialLinks';
-import { profile } from '~/content/profile';
+import { profile, projectTypes } from '~/content/profile';
 import { breadcrumbSchema, contactPageSchema } from '~/lib/seo';
 import '~/features/contact/ContactPage.css';
 
-const projectTypes = ['SaaS platform', 'POS / commerce', 'Website', 'Something else'] as const;
+type ContactPageProps = {
+  initialTopic?: string;
+};
 
 type FormErrors = {
   name?: string;
   email?: string;
   message?: string;
 };
+
+const projectTypeLabels = projectTypes.map((type) => type.label);
+
+const emptySubscribe = () => () => {};
+
+/**
+ * False during SSR and hydration, true once React is running on the client.
+ * Lets URL-driven prefills apply after hydration without mismatching the
+ * prerendered HTML for `/contact`.
+ */
+function useHydrated(): boolean {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+}
 
 function buildMailto({
   name,
@@ -44,13 +64,22 @@ function buildMailto({
   return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export function ContactPage() {
+export function ContactPage({ initialTopic }: ContactPageProps) {
+  const hydrated = useHydrated();
+  const requestedTopic =
+    hydrated &&
+    initialTopic &&
+    projectTypeLabels.includes(initialTopic as (typeof projectTypeLabels)[number])
+      ? initialTopic
+      : null;
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [projectType, setProjectType] = useState<string | null>(null);
+  const [manualType, setManualType] = useState<{ value: string | null } | null>(null);
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [toast, setToast] = useState<string | null>(null);
+  const projectType = manualType ? manualType.value : requestedTopic;
 
   const handleCopyEmail = async () => {
     try {
@@ -125,39 +154,42 @@ export function ContactPage() {
         ]}
       />
 
-      <header className="page-head">
-        <div className="container">
-          <h1 className="display-s">Tell me what you&rsquo;re building.</h1>
-          <p className="lead">Share a few lines and I&rsquo;ll reply with a clear next step.</p>
-        </div>
-      </header>
+      <PageHero
+        title={<>Tell me what&rsquo;s slowing you down.</>}
+        lead={<>Share a few lines and I&rsquo;ll reply with a clear next step.</>}
+        illustration="hero-contact"
+      />
 
-      <section className="section" aria-labelledby="contact-title">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="contact-title" className="section-title">
-              Start a project brief
-            </h2>
-            <p className="small contact-form__note">
-              This opens a ready-to-send email draft in your mail app. Nothing is stored here.
-            </p>
-          </div>
-
-          <div className="contact-details">
-            <a className="contact-email" href={`mailto:${profile.email}`}>
-              {profile.email}
-            </a>
-            <div className="contact-details__actions">
-              <PillButton tone="outline" onClick={handleCopyEmail}>
-                Copy email
-              </PillButton>
-              <SocialLinks />
+      <section className="contact-section" aria-labelledby="contact-title">
+        <div className="container contact-layout">
+          <aside className="contact-aside" aria-label="Contact details">
+            <div className="contact-aside__intro">
+              <h2 id="contact-title" className="section-title">
+                Start with a few lines.
+              </h2>
+              <p className="small contact-aside__note">
+                This opens a ready-to-send email draft. Nothing is stored here.
+              </p>
             </div>
-          </div>
 
-          <p className="small contact-help">
-            Helpful to include: what you&rsquo;re building, a rough timeline, and any links.
-          </p>
+            <div className="contact-direct">
+              <p className="small contact-direct__label">Prefer email?</p>
+              <a className="contact-email" href={`mailto:${profile.email}`}>
+                {profile.email}
+              </a>
+              <div className="contact-details__actions">
+                <PillButton tone="outline" onClick={handleCopyEmail}>
+                  Copy email
+                </PillButton>
+                <SocialLinks />
+              </div>
+            </div>
+
+            <p className="small contact-help">
+              Helpful to include: what is slowing you down, a rough timeline, and links to anything
+              that already exists.
+            </p>
+          </aside>
 
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
             <div className="contact-form__row">
@@ -209,15 +241,20 @@ export function ContactPage() {
               <ToggleButtonGroup
                 exclusive
                 value={projectType}
-                onChange={(_event, value: string | null) => setProjectType(value)}
+                onChange={(_event, value: string | null) => setManualType({ value })}
                 aria-labelledby="project-type-label"
               >
                 {projectTypes.map((type) => (
-                  <ToggleButton key={type} value={type}>
-                    {type}
+                  <ToggleButton key={type.id} value={type.label}>
+                    {type.label}
                   </ToggleButton>
                 ))}
               </ToggleButtonGroup>
+              {requestedTopic && manualType === null ? (
+                <p className="small contact-form__preselect">
+                  Prefilled from the service you tapped. Change it if you like.
+                </p>
+              ) : null}
             </div>
 
             <div className="field">
@@ -228,7 +265,7 @@ export function ContactPage() {
                 id="contact-message"
                 name="message"
                 multiline
-                minRows={4}
+                minRows={5}
                 fullWidth
                 required
                 value={message}

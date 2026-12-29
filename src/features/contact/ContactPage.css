@@ -1,18 +1,49 @@
 /* Hallmark · contact page · see src/styles/global.css */
 
-.contact-form__note {
-  max-width: 40ch;
+.contact-section {
+  padding-block: var(--space-section);
 }
 
-.contact-details {
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: var(--space-xxl) var(--space-3xl);
+}
+
+.contact-aside {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.contact-aside__intro {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-md);
-  padding-block: var(--space-lg);
+}
+
+.contact-aside__intro .section-title {
+  max-width: 12ch;
+}
+
+.contact-aside__note {
+  max-width: 34ch;
+  color: var(--color-muted);
+}
+
+.contact-direct {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding-top: var(--space-lg);
   border-top: 1px solid var(--color-hairline-soft);
-  border-bottom: 1px solid var(--color-hairline-soft);
+}
+
+.contact-direct__label {
+  color: var(--color-muted);
 }
 
 .contact-email {
@@ -20,14 +51,19 @@
   align-items: center;
   min-height: 44px;
   font-family: var(--font-display);
-  font-size: var(--text-title);
+  font-size: var(--text-lead);
   font-weight: var(--weight-medium);
   line-height: 1.25;
   letter-spacing: var(--tracking-title);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.contact-email:hover {
+  color: var(--color-muted);
 }
 
 .contact-details__actions {
@@ -35,31 +71,42 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
+  margin-top: var(--space-xs);
 }
 
 .contact-help {
-  margin-top: var(--space-md);
-  max-width: 58ch;
+  max-width: 38ch;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-hairline-soft);
+  color: var(--color-muted);
 }
 
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
-  margin-top: var(--space-xl);
+  gap: var(--space-lg);
+  min-width: 0;
 }
 
 .contact-form__row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
   align-items: start;
+  gap: var(--space-md);
 }
 
 .contact-form__type {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--space-sm);
+}
+
+.contact-form__type .MuiToggleButton-root {
+  padding: 0 var(--space-sm);
+}
+
+.contact-form__preselect {
+  color: var(--color-muted);
 }
 
 .field {
@@ -82,17 +129,29 @@
   margin-top: var(--space-xs);
 }
 
+@media (max-width: 900px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xxl);
+  }
+
+  .contact-aside {
+    gap: var(--space-lg);
+  }
+}
+
 @media (max-width: 640px) {
   .contact-form__row {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .contact-details {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .contact-form__submit.MuiButton-root {
     align-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-email {
+    transition: none;
   }
 }

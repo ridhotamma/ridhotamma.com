@@ -13,7 +13,7 @@ export const Route = createFileRoute('/projects/$slug')({
     const project = loaderData?.project;
     if (!project) return {};
     return buildSeo({
-      title: `${project.name} — ${getCategoryLabel(project.category)} | Ridho Tamma`,
+      title: `${project.name} | ${getCategoryLabel(project.category)} | Ridho Tamma`,
       description: project.summary,
       path: `/projects/${project.slug}`,
       image: `/og/${project.slug}.jpg`,

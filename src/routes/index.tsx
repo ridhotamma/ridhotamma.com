@@ -5,11 +5,11 @@ import { buildSeo } from '~/lib/seo';
 export const Route = createFileRoute('/')({
   head: () =>
     buildSeo({
-      title: 'Ridho Tamma — Software Engineer & Full-Stack Developer',
+      title: 'Ridho Tamma | Senior Software Engineer',
       description:
-        'Ridho Tamma is a full-stack developer in Karawang, Indonesia, building SaaS platforms, commerce tools, and editorial web products.',
+        'Senior software engineer in Karawang, Indonesia, building AI workflow automations, rescuing vibecoded apps, and designing calm, scalable systems.',
       path: '/',
-      imageAlt: 'Ridho Tamma — Software that ships. Systems that scale.',
+      imageAlt: 'Ridho Tamma, Senior Software Engineer',
     }),
   component: HomePage,
 });

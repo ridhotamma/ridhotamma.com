@@ -38,14 +38,6 @@ export function SiteHeader() {
           </nav>
 
           <div className="site-header__actions">
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="site-header__resume"
-            >
-              Résumé
-            </a>
             <PillLink to="/contact" className="site-header__talk">
               Let&rsquo;s talk
             </PillLink>

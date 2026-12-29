@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { ArrowUpRight } from 'lucide-react';
 import { JsonLd } from '~/components/ui/JsonLd';
 import { PillButton } from '~/components/ui/PillButton';
 import { PillLink } from '~/components/ui/PillLink';
@@ -16,8 +17,8 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
   const category = categoryMeta[project.category];
   const path = `/projects/${project.slug}`;
   const neighbours = [
-    { project: previous, label: 'Previous' },
-    { project: next, label: 'Next' },
+    { project: previous, label: 'Previous project' },
+    { project: next, label: 'Next project' },
   ];
 
   return (
@@ -82,7 +83,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           </div>
         </header>
 
-        <section className="section" aria-label="Project details">
+        <section className="section detail-body" aria-label="Project details">
           <div className="container detail-grid">
             <aside className="detail-meta" aria-label="Project facts">
               <div className="detail-meta__item">
@@ -112,7 +113,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             <div className="detail-content">
               <div>
                 <h2 className="section-title detail-section__title">About the project</h2>
-                <p>{project.overview}</p>
+                <p className="detail-overview">{project.overview}</p>
               </div>
 
               <div>
@@ -129,11 +130,11 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
         <section className="section detail-more-section" aria-labelledby="more-work-title">
           <div className="container">
-            <div className="section-head">
+            <div className="section-head detail-more__head">
               <h2 id="more-work-title" className="section-title">
                 More projects
               </h2>
-              <Link to="/projects" className="text-link">
+              <Link to="/projects" className="text-link detail-more__link">
                 All {projects.length} projects
               </Link>
             </div>
@@ -147,12 +148,18 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                   className="work-row"
                 >
                   <div className="work-row__media">
-                    <ProjectImage project={item} sizes="160px" />
+                    <ProjectImage project={item} sizes="120px" />
                   </div>
                   <div className="work-row__copy">
-                    <p className="small">{label}</p>
+                    <p className="small work-row__label">{label}</p>
                     <h3 className="item-title work-row__title">{item.name}</h3>
                   </div>
+                  <ArrowUpRight
+                    className="work-row__arrow"
+                    size={18}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </Link>
               ))}
             </div>

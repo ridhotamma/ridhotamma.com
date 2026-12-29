@@ -1,12 +1,19 @@
 # Ridho Tamma
 
-> Software Engineer & Full-Stack Developer based in Karawang, Indonesia. I build SaaS platforms, commerce tools, and editorial products.
+> Senior Software Engineer based in Karawang, Indonesia. I build AI workflow automations, rescue vibecoded apps, and design calm, scalable software.
 
 ## Pages
-- [Home](https://ridhotamma.com/): I build SaaS platforms, commerce tools, and editorial products.
+- [Home](https://ridhotamma.com/): I build AI workflow automations, rescue vibecoded apps, and design calm, scalable software.
 - [Projects](https://ridhotamma.com/projects): All 25 shipped projects with case notes.
 - [About](https://ridhotamma.com/about): Background, toolkit, and how I work.
 - [Contact](https://ridhotamma.com/contact): Email, social profiles, and project enquiries.
+
+## Services
+- AI workflow automation: Automate the repetitive handoffs: leads, reports, replies, and internal tools.
+- Vibecoded app rescue: Turn AI-built apps into stable, secure, maintainable software.
+- Systems that scale: Clean data models and infrastructure that grow without a rewrite.
+- AI that fits your product: Chat, search, and summaries inside your product, with sensible guardrails.
+- UI/UX that feels obvious: Clear flows and interfaces that feel obvious from the first click.
 
 ## Selected projects
 - [Pesanle Seller Dashboard](https://ridhotamma.com/projects/pesanle-seller-dashboard): A seller dashboard for products, inventory, orders, and store performance. Stack: TanStack Start, React, TypeScript, Chakra UI, Bunwrite.

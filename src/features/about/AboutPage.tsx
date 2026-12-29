@@ -1,8 +1,8 @@
-import { ColorBlock } from '~/components/ui/ColorBlock';
 import { JsonLd } from '~/components/ui/JsonLd';
+import { PageHero } from '~/components/ui/PageHero';
 import { PillButton } from '~/components/ui/PillButton';
 import { PillLink } from '~/components/ui/PillLink';
-import { profile, stats, toolkit } from '~/content/profile';
+import { principles, profile, toolkit, trustFacts } from '~/content/profile';
 import { breadcrumbSchema, personSchema, profilePageSchema } from '~/lib/seo';
 import '~/features/about/AboutPage.css';
 
@@ -20,13 +20,16 @@ export function AboutPage() {
         ]}
       />
 
-      <header className="page-head">
-        <div className="container">
-          <h1 className="display-s">
+      <PageHero
+        title={
+          <>
             Engineer by trade, <span className="nowrap">problem-solver</span> by habit.
-          </h1>
-          <p className="lead">Full-stack developer in Karawang, Indonesia. Currently at Olsera.</p>
-          <div className="page-head__actions">
+          </>
+        }
+        lead="Senior software engineer in Karawang, Indonesia. Currently at Olsera."
+        illustration="hero-about"
+        actions={
+          <>
             <PillButton
               component="a"
               href={profile.resumeUrl}
@@ -39,39 +42,63 @@ export function AboutPage() {
             <PillLink to="/contact" tone="outline" className="pill--responsive">
               Get in touch
             </PillLink>
+          </>
+        }
+      />
+
+      <section className="band band--cream about-story" aria-labelledby="story-title">
+        <div className="container about-story__grid">
+          <div className="about-story__copy">
+            <h2 id="story-title" className="section-title">
+              Five years in, still curious.
+            </h2>
+            {profile.about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
-        </div>
-      </header>
 
-      <section className="section" aria-labelledby="story-title">
-        <div className="container">
-          <ColorBlock tone="cream" className="about-story">
-            <div className="about-story__copy">
-              <h2 id="story-title" className="section-title">
-                Background
-              </h2>
-              {profile.about.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-
-            <dl className="about-facts">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="small">{stat.label}</dt>
-                  <dd>{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </ColorBlock>
+          <dl className="about-facts">
+            {trustFacts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="toolkit-title">
-        <div className="container about-toolkit">
-          <h2 id="toolkit-title" className="section-title">
-            Tools behind the work
-          </h2>
+      <section className="section about-principles" aria-labelledby="principles-title">
+        <div className="container">
+          <div className="section-head about-principles__head">
+            <h2 id="principles-title" className="section-title">
+              Four habits you&rsquo;ll notice fast.
+            </h2>
+          </div>
+
+          <ul className="principles-list">
+            {principles.map((principle) => (
+              <li className="principle-row" key={principle.title}>
+                <h3 className="item-title principle-row__title">{principle.title}</h3>
+                <p>{principle.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section about-toolkit" aria-labelledby="toolkit-title">
+        <div className="container about-toolkit__grid">
+          <div className="about-toolkit__intro">
+            <h2 id="toolkit-title" className="section-title">
+              Tools behind the work
+            </h2>
+            <p className="small about-toolkit__note">
+              Chosen to fit the team and the job. If your stack is different, I pick things up
+              quickly.
+            </p>
+          </div>
+
           <dl className="about-toolkit__rows">
             {toolkit.map((group) => (
               <div className="toolkit-row" key={group.group}>
@@ -80,6 +107,25 @@ export function AboutPage() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section className="band band--lime about-cta" aria-labelledby="about-cta-title">
+        <div className="container about-cta__inner">
+          <div>
+            <h2 id="about-cta-title" className="section-title">
+              Bring me the messy part.
+            </h2>
+            <p>Tell me what&rsquo;s stuck. I&rsquo;ll tell you if I can help.</p>
+          </div>
+          <div className="about-cta__actions">
+            <PillLink to="/contact" className="pill--responsive">
+              Start a conversation
+            </PillLink>
+            <PillLink to="/projects" tone="outline" className="pill--responsive">
+              See the work
+            </PillLink>
+          </div>
         </div>
       </section>
     </main>

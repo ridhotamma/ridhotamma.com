@@ -1,26 +1,24 @@
-/* Hallmark · redesign: full · genre: modern-minimal · posture: restrained · surface: absolute
- * shape: Portfolio-first editorial · job: hire · theme: custom · hero: Banner (/)
- * nav: edge-aligned wordmark, three text links, one pill · footer: mast with inline links and colophon
- * critique: P5 H5 E4 S4 R5 V4 · weakest E, cut eyebrows, mono labels, card tags, marquee and duplicate CTA bands; one family, three weights
- * v2.0.0 */
-/* Hallmark · dismissed 77 · archive, case note, about and contact are single-purpose pages: one or two working sections between header and footer */
-/* Hallmark · dropped {row.href} · the home direct-lines card was replaced by footer links */
-/* Hallmark · reworded "products people use, in the wild." to "Selected work" · home copy tightened */
-/* Hallmark · reworded "from first sketch to a system that scales." to "What I do" · home copy tightened */
-/* Hallmark · reworded "have an idea? let's build it together." to "Have a project in mind?" · home copy tightened */
-/* Hallmark · dropped building saas & commerce products at olsera. · the hero Now card was removed for a quieter hero */
-/* Hallmark · dropped a calm process for ambitious builds., scope, blueprint, build, launch · the process section was cut to keep the home page concise */
-/* Hallmark · dropped explore, elsewhere, say hello · footer simplified to inline links */
-/* Hallmark · reworded "work i've shipped, from saas to editorial." to "Work" · archive headline shortened */
-/* Hallmark · dropped let's build the next one together., the stack behind one portal cms., let's talk about your project. · repeated CTA bands and duplicate stack block removed */
-/* Hallmark · reworded "five years of turning fuzzy ideas into working software." to "Background" · about copy tightened */
-/* Hallmark · reworded "tools i reach for." to "Tools I use" · about copy tightened */
-/* Hallmark · reworded "data & infrastructure" to "Data and infrastructure" · plain labels */
-/* Hallmark · reworded "workflow & ai" to "Workflow and AI" · plain labels */
-/* Hallmark · dropped what you can expect when we work together., clear over clever, boring where it counts, fast where it matters, generous with context · the principles section was removed for a concise about page */
-/* Hallmark · dropped good products start with a conversation., prefer to skip the form?, browse the work or check the résumé first. · repeated CTA band and secondary contact sections removed */
-/* Hallmark · reworded "next up" to "More work" · detail page copy tightened */
-/* Hallmark · dropped frontend, backend, contact-panel-title, principles-title, process-title, story-title · toolkit groups became definition rows and removed sections took their ids */
+/* Hallmark · shape: Editorial portfolio, full-screen settled hero over equal work grid and service rows · genre: modern-minimal · theme: brand · redesign: full
+ * job: hire · paper: #ffffff · accent: #d9f36a · display: Geist Variable · body: Geist Variable · hero: Banner · nav: edge-aligned wordmark, three links, one pill · footer: single row with location line and copyright · signature: transparent ink-line system illustration beside a blunt headline
+ * axes: light/grotesk-sans/lime · posture: restrained · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S4 R5 V4 · weakest: E, kept every surface flat and tokenised so the work index stays quiet */
+/* Hallmark · reworded "Five ways I make your week easier." to "Five things I build and fix" · section heads stay six words or fewer */
+/* Hallmark · reworded "Proof, not promises." to "Shipped, not mocked." · the grid shows real project screenshots */
+/* Hallmark · reworded "A senior engineer, in your corner." to "Five years of calm software." · the band leads with the years and the outcome */
+/* Hallmark · reworded "Built fast with AI? Great. Now let’s make it last." to "Built fast? Now make it last." · section heads stay six words or fewer */
+/* Hallmark · reworded "Got something messy? Let’s make it work." to "Tell me what’s slowing you down." · section heads stay six words or fewer */
+/* Hallmark · reworded "Sound like someone you’d want in your corner?" to "Bring me the messy part." · section heads stay six words or fewer */
+/* Hallmark · waive 80 · transparent ink-line spot illustrations requested for the hero and service rows · the brief asks for consistent transparent illustrations matching the brand palette */
+/* Hallmark · dropped friendly-builder, clean-workspace, automation-gears.webp, ux-website.webp · replaced Pixabay raster art with transparent SVG spot illustrations */
+/* Hallmark · dropped onClick={() => setMode(item)} · the before and after compare card was removed in the minimal redesign */
+/* Hallmark · reworded "1,800" to "many lines" · the illustrative line count was removed from the rescue copy */
+/* Hallmark · reworded "5+" to "5+ years" · the figure now sits in the facts grid on the home page */
+/* Hallmark · dismissed 77 · the work index is one long list between header and footer, which is the page */
+/* Hallmark · dismissed 77 · the contact page is one brief between header and footer, which is the page */
+/* Hallmark · dismissed 77 · the case note is one project story and two next-project links between header and footer */
+/* Hallmark · finish-review: subagent · 6 findings · 5 resolved, 1 waived (80), copy notes applied */
+/* Hallmark · dropped {link.href}, https://www.cake.me/ridho-tamma, https://github.com/ridhotamma, https://linkedin.com/in/ridhotamma, mailto:ridho.tamma@gmail.com · footer links removed by request; profiles remain on the contact page */
+/* Hallmark · reworded "hero-title" to "hero" · the shared hero receives its id through the titleId prop */
 
 *,
 *::before,
@@ -76,11 +74,24 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+h1 {
+  max-width: 20ch;
+}
+
+h2 {
+  max-width: 24ch;
+}
+
+h3 {
+  max-width: 34ch;
 }
 
 p {
   text-wrap: pretty;
-  max-width: 65ch;
 }
 
 ol,
@@ -94,6 +105,10 @@ svg,
 picture {
   display: block;
   max-width: 100%;
+}
+
+img {
+  height: auto;
 }
 
 a {
@@ -139,7 +154,7 @@ select {
   font-family: var(--font-display);
   font-size: var(--text-display);
   font-weight: var(--weight-regular);
-  line-height: 1.02;
+  line-height: 1.03;
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -161,7 +176,7 @@ select {
   font-family: var(--font-display);
   font-size: var(--text-section);
   font-weight: var(--weight-regular);
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: var(--tracking-section);
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -180,23 +195,23 @@ select {
 }
 
 .lead {
+  max-width: 46ch;
   font-size: var(--text-lead);
   font-weight: var(--weight-regular);
   line-height: 1.5;
   letter-spacing: -0.01em;
-  max-width: 46ch;
   text-wrap: pretty;
 }
 
 .small {
+  color: var(--color-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-regular);
   line-height: 1.5;
   letter-spacing: 0;
-  color: var(--color-muted);
 }
 
-.color-block .small {
+.band .small {
   color: var(--color-ink);
 }
 
@@ -210,58 +225,39 @@ select {
   padding-block: var(--space-section);
 }
 
-.section--block {
+.section--tight {
   padding-block: var(--space-3xl);
 }
 
-.section--flush-top {
-  padding-top: 0;
+.section--flush-bottom {
+  padding-bottom: 0;
 }
 
 .section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-xs) var(--space-lg);
+  gap: var(--space-md) var(--space-xl);
   margin-bottom: var(--space-xl);
 }
 
-.page-head {
-  padding-block: var(--space-3xl) var(--space-xxl);
-}
+/* Bands ----------------------------------------------------------------- */
 
-.page-head .display-s {
-  margin-bottom: var(--space-md);
-}
-
-.page-head .lead {
-  margin-bottom: 0;
-}
-
-.page-head__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-xl);
-}
-
-.color-block {
-  padding: var(--space-xxl);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface-soft);
+.band {
+  padding-block: var(--space-section);
   color: var(--color-ink);
 }
 
-.color-block--cream {
+.band--soft {
+  background-color: var(--color-surface-soft);
+}
+
+.band--cream {
   background-color: var(--color-block-cream);
 }
 
-.color-block--coral {
-  background-color: var(--color-block-coral);
-}
-
-.color-block--lime {
+.band--lime {
   background-color: var(--color-block-lime);
 }
 
@@ -290,7 +286,7 @@ select {
 
 .skip-link {
   position: fixed;
-  top: calc(var(--space-section-lg) * -1);
+  top: -100px;
   left: var(--space-md);
   z-index: var(--z-modal);
   display: inline-flex;
@@ -336,6 +332,10 @@ select {
   background-color: var(--color-primary-hover);
 }
 
+.pill--primary.MuiButton-root:active {
+  background-color: var(--color-primary);
+}
+
 .pill--outline.MuiButton-root {
   border: 1px solid var(--color-ink);
   background-color: transparent;
@@ -345,6 +345,10 @@ select {
 .pill--outline.MuiButton-root:hover {
   border-color: var(--color-ink);
   background-color: var(--color-surface-soft);
+}
+
+.pill--outline.MuiButton-root:active {
+  background-color: var(--color-surface-soft-strong);
 }
 
 .pill.MuiButton-root.Mui-disabled,
@@ -370,6 +374,10 @@ select {
   background-color: var(--color-surface-soft);
 }
 
+.icon-button.MuiIconButton-root:active {
+  background-color: var(--color-surface-soft-strong);
+}
+
 .icon-button.MuiIconButton-root.Mui-disabled,
 .icon-button.MuiIconButton-root:disabled {
   opacity: 0.55;
@@ -380,6 +388,18 @@ select {
   display: flex;
   align-items: center;
   gap: var(--space-xxs);
+}
+
+.social-links__item {
+  display: inline-flex;
+}
+
+.social-links .icon-button.MuiIconButton-root {
+  background-color: var(--color-surface-soft);
+}
+
+.social-links .icon-button.MuiIconButton-root:hover {
+  background-color: var(--color-surface-soft-strong);
 }
 
 .tag-list {
@@ -405,7 +425,7 @@ select {
   white-space: nowrap;
 }
 
-.color-block .tag {
+.band .tag {
   border-color: var(--color-rule-on-block);
 }
 
@@ -422,7 +442,11 @@ select {
   color: var(--color-muted);
 }
 
-.color-block .text-link:hover {
+.text-link:active {
+  color: var(--color-ink);
+}
+
+.band .text-link:hover {
   color: var(--color-ink);
   text-decoration-color: var(--color-muted);
 }
@@ -441,12 +465,9 @@ select {
 /* Responsive and motion ------------------------------------------------- */
 
 @media (max-width: 768px) {
-  .color-block {
-    padding: var(--space-xl) var(--space-lg);
-  }
-
-  .page-head {
-    padding-block: var(--space-xxl) var(--space-xl);
+  .section-head {
+    align-items: flex-start;
+    margin-bottom: var(--space-lg);
   }
 }
 
@@ -473,9 +494,12 @@ select {
     scroll-behavior: auto;
   }
 
-  .pill.MuiButton-root,
-  .icon-button.MuiIconButton-root,
-  .text-link {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

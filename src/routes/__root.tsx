@@ -5,6 +5,7 @@ import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-r
 import type { ReactNode } from 'react';
 import { SiteFooter } from '~/components/layout/SiteFooter';
 import { SiteHeader } from '~/components/layout/SiteHeader';
+import { MotionProvider } from '~/components/motion/MotionProvider';
 import { PageViewTracker } from '~/components/ui/PageViewTracker';
 import { ErrorPage, NotFoundPage } from '~/features/not-found/StatusPage';
 import { buildSeo } from '~/lib/seo';
@@ -13,9 +14,9 @@ import { muiTheme } from '~/theme/muiTheme';
 import '~/routes/routes.css';
 
 const defaultSeo = buildSeo({
-  title: 'Ridho Tamma — Software Engineer & Full-Stack Developer',
+  title: 'Ridho Tamma | Senior Software Engineer',
   description:
-    'Ridho Tamma is a full-stack developer in Karawang, Indonesia, building SaaS platforms, commerce tools, and editorial web products.',
+    'Senior software engineer in Karawang, Indonesia, building AI workflow automations, rescuing vibecoded apps, and designing calm, scalable systems.',
   path: '/',
 });
 
@@ -72,14 +73,16 @@ function RootDocument({ children }: { children: ReactNode }) {
       <body>
         <CacheProvider value={emotionCache}>
           <ThemeProvider theme={muiTheme}>
-            <CssBaseline enableColorScheme={false} />
-            <PageViewTracker />
-            <a className="skip-link" href="#main">
-              Skip to content
-            </a>
-            <SiteHeader />
-            {children}
-            <SiteFooter />
+            <MotionProvider>
+              <CssBaseline enableColorScheme={false} />
+              <PageViewTracker />
+              <a className="skip-link" href="#main">
+                Skip to content
+              </a>
+              <SiteHeader />
+              {children}
+              <SiteFooter />
+            </MotionProvider>
           </ThemeProvider>
         </CacheProvider>
         <Scripts />

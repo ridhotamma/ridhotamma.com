@@ -6,10 +6,10 @@ import { buildSeo } from '~/lib/seo';
 export const Route = createFileRoute('/projects/')({
   head: () =>
     buildSeo({
-      title: 'Projects — Ridho Tamma | SaaS, POS & Interactive Web',
-      description: `Explore ${projects.length} projects shipped by Ridho Tamma: multi-tenant SaaS platforms, point-of-sale and commerce tools, marketing websites, and interactive editorial experiences for Kompas, Olsera, and more.`,
+      title: 'Work | Ridho Tamma',
+      description: `${projects.length} projects shipped by Ridho Tamma: SaaS dashboards, POS and commerce tools, marketing websites, and interactive editorial stories.`,
       path: '/projects',
-      imageAlt: 'Selected projects by Ridho Tamma',
+      imageAlt: 'Selected work by Ridho Tamma',
     }),
   component: ProjectsPage,
 });

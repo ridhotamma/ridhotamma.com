@@ -5,7 +5,7 @@
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { projects } from '../src/content/projects';
-import { profile } from '../src/content/profile';
+import { profile, services } from '../src/content/profile';
 
 const root = resolve(import.meta.dir, '..');
 const publicDir = resolve(root, 'public');
@@ -62,6 +62,9 @@ const llms = `# ${profile.name}
 - [Projects](${profile.url}/projects): All ${projects.length} shipped projects with case notes.
 - [About](${profile.url}/about): Background, toolkit, and how I work.
 - [Contact](${profile.url}/contact): Email, social profiles, and project enquiries.
+
+## Services
+${services.map((service) => `- ${service.title}: ${service.line}`).join('\n')}
 
 ## Selected projects
 ${projects

@@ -1,4 +1,4 @@
-/* Hallmark · tokens · modern-minimal · see src/styles/global.css for the page stamp */
+/* Hallmark · tokens · modern-minimal · brand palette */
 
 :root {
   color-scheme: light;
@@ -18,8 +18,7 @@
   --color-block-cream: #f5eadb;
   --color-block-coral: #ff8f7c;
   --color-rule-on-block: rgb(13 13 13 / 0.18);
-  --color-accent-magenta: #c41e6a;
-  --color-error: var(--color-accent-magenta);
+  --color-error: #c41e6a;
   --color-focus: var(--color-primary);
 
   /* Type */
@@ -31,13 +30,13 @@
   --weight-medium: 500;
   --weight-bold: 700;
 
-  --text-display: clamp(2.75rem, 5.8vw, 5.25rem);
+  --text-display: clamp(2.75rem, 5.4vw, 5rem);
   --text-display-s: clamp(2.25rem, 4.4vw, 3.75rem);
   --text-section: clamp(1.875rem, 3.4vw, 3.25rem);
   --text-title: 1.5rem;
   --text-lead: 1.25rem;
   --text-base: 1rem;
-  --text-md: 1.0625rem;
+  --text-md: 1rem;
   --text-sm: 0.875rem;
   --text-xs: 0.8125rem;
 
@@ -58,8 +57,8 @@
   --space-xl: 32px;
   --space-xxl: 48px;
   --space-3xl: 64px;
-  --space-section: 72px;
-  --space-section-lg: 96px;
+  --space-section: 88px;
+  --space-section-lg: 112px;
 
   /* Layout */
   --container: 1120px;
@@ -69,16 +68,14 @@
   /* Shape */
   --radius-sm: 6px;
   --radius-md: 12px;
-  --radius-lg: 24px;
-  --radius-pill: 50px;
+  --radius-pill: 9999px;
   --radius-full: 9999px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-short: 220ms;
 
-  /* Elevation and layers */
-  --shadow-modal: 0 12px 32px rgb(13 13 13 / 0.18);
+  /* Layers */
   --z-sticky-nav: 300;
   --z-modal: 400;
 }
@@ -87,7 +84,7 @@
   :root {
     --gutter: 24px;
     --header-height: 60px;
-    --space-section: 48px;
-    --space-section-lg: 64px;
+    --space-section: 64px;
+    --space-section-lg: 72px;
   }
 }

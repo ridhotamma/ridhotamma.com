@@ -1,5 +1,6 @@
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
+import { motion } from 'framer-motion';
 import { FileText, Mail } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '~/components/ui/BrandIcons';
 import { profile } from '~/content/profile';
@@ -16,22 +17,28 @@ export function SocialLinks() {
     <ul className="social-links">
       {links.map(({ label, href, Icon, external }) => (
         <li key={label}>
-          <Tooltip title={label} arrow>
-            <IconButton
-              component="a"
-              href={href}
-              className="icon-button"
-              aria-label={
-                label === 'Email'
-                  ? `Email ${profile.name}`
-                  : label === 'Résumé'
-                    ? `View ${profile.name}'s résumé`
-                    : `Visit ${profile.name}'s ${label} profile`
-              }
-              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          <Tooltip title={label} arrow enterDelay={800} enterNextDelay={800}>
+            <motion.span
+              className="social-links__item"
+              whileTap={{ scale: 0.92 }}
+              transition={{ duration: 0.12, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Icon size={19} />
-            </IconButton>
+              <IconButton
+                component="a"
+                href={href}
+                className="icon-button"
+                aria-label={
+                  label === 'Email'
+                    ? `Email ${profile.name}`
+                    : label === 'Résumé'
+                      ? `View ${profile.name}'s résumé`
+                      : `Visit ${profile.name}'s ${label} profile`
+                }
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                <Icon size={18} />
+              </IconButton>
+            </motion.span>
           </Tooltip>
         </li>
       ))}

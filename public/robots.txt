@@ -1,4 +1,4 @@
-# Ridho Tamma — Software Engineer & Full-Stack Developer
+# Ridho Tamma — Senior Software Engineer
 User-agent: *
 Allow: /
 

@@ -65,7 +65,7 @@ h1 { margin: 0; font-size: 82px; font-weight: 340; line-height: 0.98; letter-spa
 .tile img { width: 150px; height: 150px; object-fit: contain; }
 .tile .mono { font-size: 14px; }
 .dot-lilac, .dot-coral { position: absolute; border-radius: 999px; }
-.dot-lilac { width: 34px; height: 34px; background: #c8b6ff; top: 150px; right: 316px; }
+.dot-lilac { width: 34px; height: 34px; background: #0d0d0d; top: 150px; right: 316px; }
 .dot-coral { width: 20px; height: 20px; background: #ff8f7c; top: 88px; right: 256px; }
 </style></head><body>
   <div class="dot-lilac"></div><div class="dot-coral"></div>
@@ -75,15 +75,15 @@ h1 { margin: 0; font-size: 82px; font-weight: 340; line-height: 0.98; letter-spa
       <div class="mono">Portfolio ${new Date().getFullYear()}</div>
     </div>
     <div class="middle">
-      <h1>Software that ships.<br>Systems that scale.</h1>
+      <h1>Messy systems?<br>Good. I like those.</h1>
       <div class="tile">
         <img src="/brand/r-mark.png" alt="">
-        <div class="mono">Full-stack engineer</div>
+        <div class="mono">${profile.role}</div>
       </div>
     </div>
     <div class="bottom">
       <div class="pill">ridhotamma.com</div>
-      <div class="mono">Software Engineer, Karawang, Indonesia</div>
+      <div class="mono">Karawang, Indonesia</div>
     </div>
   </div>
 </body></html>`;
@@ -98,7 +98,7 @@ body { background: ${background}; }
 .copy { width: 500px; display: flex; flex-direction: column; gap: 20px; }
 .eyebrow { display: flex; gap: 10px; align-items: center; }
 h1 { margin: 0; font-size: ${titleSize}px; font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
-.shot { width: 534px; height: 388px; background: #ffffff; border-radius: 22px; padding: 12px; transform: rotate(-2deg); box-shadow: 0 22px 50px rgba(13,13,13,0.16); flex-shrink: 0; }
+.shot { width: 534px; height: 388px; background: #ffffff; border-radius: 22px; padding: 12px;  flex-shrink: 0; }
 .shot-inner { width: 100%; height: 100%; border-radius: 12px; overflow: hidden; border: 1px solid rgba(13,13,13,0.08); background: #f4f2ec; }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 </style></head><body>

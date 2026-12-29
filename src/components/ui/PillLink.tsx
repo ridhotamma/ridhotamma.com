@@ -7,6 +7,7 @@ import type { PillTone } from '~/components/ui/PillButton';
 type PillLinkProps = Omit<ButtonProps, 'variant' | 'color' | 'href' | 'component'> & {
   tone?: PillTone;
   to: string;
+  search?: Record<string, unknown>;
 };
 
 const RouterLink = Link as unknown as ComponentType<Record<string, unknown>>;
