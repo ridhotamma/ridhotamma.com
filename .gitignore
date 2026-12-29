@@ -19,9 +19,14 @@ logs
 # Build files
 dist/
 build/
+.output/
+.nitro/
+.tanstack/
+.vercel/
+.netlify/
+
+# Hallmark review artifacts
+.hallmark/
 
 # Dependency directories
 node_modules/
-
-# Netlify
-.netlify/ 

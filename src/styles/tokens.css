@@ -1,0 +1,93 @@
+/* Hallmark · tokens · modern-minimal · see src/styles/global.css for the page stamp */
+
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --color-primary: #0d0d0d;
+  --color-primary-hover: #2a2a2a;
+  --color-on-primary: #ffffff;
+  --color-canvas: #ffffff;
+  --color-ink: var(--color-primary);
+  --color-muted: #5f5c55;
+  --color-surface-soft: #f4f2ec;
+  --color-surface-soft-strong: #eae7de;
+  --color-hairline: #d9d5cc;
+  --color-hairline-soft: #e9e6df;
+  --color-block-lime: #d9f36a;
+  --color-block-cream: #f5eadb;
+  --color-block-coral: #ff8f7c;
+  --color-rule-on-block: rgb(13 13 13 / 0.18);
+  --color-accent-magenta: #c41e6a;
+  --color-error: var(--color-accent-magenta);
+  --color-focus: var(--color-primary);
+
+  /* Type */
+  --font-sans: 'Geist Variable', 'Geist', 'SF Pro Display', system-ui, helvetica, sans-serif;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --text-display: clamp(2.75rem, 5.8vw, 5.25rem);
+  --text-display-s: clamp(2.25rem, 4.4vw, 3.75rem);
+  --text-section: clamp(1.875rem, 3.4vw, 3.25rem);
+  --text-title: 1.5rem;
+  --text-lead: 1.25rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+
+  --tracking-display: -0.035em;
+  --tracking-display-s: -0.03em;
+  --tracking-section: -0.025em;
+  --tracking-title: -0.015em;
+  --tracking-body: -0.005em;
+
+  /* Space */
+  --space-hair: 1px;
+  --space-2xs: 2px;
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-3xl: 64px;
+  --space-section: 72px;
+  --space-section-lg: 96px;
+
+  /* Layout */
+  --container: 1120px;
+  --gutter: 48px;
+  --header-height: 64px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 50px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-short: 220ms;
+
+  /* Elevation and layers */
+  --shadow-modal: 0 12px 32px rgb(13 13 13 / 0.18);
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --header-height: 60px;
+    --space-section: 48px;
+    --space-section-lg: 64px;
+  }
+}

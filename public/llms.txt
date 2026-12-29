@@ -1,0 +1,43 @@
+# Ridho Tamma
+
+> Software Engineer & Full-Stack Developer based in Karawang, Indonesia. I build SaaS platforms, commerce tools, and editorial products.
+
+## Pages
+- [Home](https://ridhotamma.com/): I build SaaS platforms, commerce tools, and editorial products.
+- [Projects](https://ridhotamma.com/projects): All 20 shipped projects with case notes.
+- [About](https://ridhotamma.com/about): Background, toolkit, and how I work.
+- [Contact](https://ridhotamma.com/contact): Email, social profiles, and project enquiries.
+
+## Selected projects
+- [One Portal CMS](https://ridhotamma.com/projects/one-portal-cms): A multi-tenant CMS for running many news portals from one admin. Stack: Next.js, Shadcn UI, Tailwind CSS, TypeScript.
+- [LayangPOS Cashier](https://ridhotamma.com/projects/layangpos-cashier): A fast point-of-sale screen for orders, receipts, and loyalty. Stack: TypeScript, Vue 3, Bun, Elysia JS.
+- [Kompas Kelana Indonesia](https://ridhotamma.com/projects/kompas-kelana-indonesia): An interactive editorial showcase of Indonesia's mining and natural resources. Stack: HTML5, CSS, JavaScript.
+- [VIP PUPR Bendungan](https://ridhotamma.com/projects/vip-pupr-bendungan): An illustrated explainer on Indonesia's dams, water, and power. Stack: HTML5, CSS, JavaScript, GSAP.
+
+## All projects
+- [One Portal CMS](https://ridhotamma.com/projects/one-portal-cms): A multi-tenant CMS for running many news portals from one admin. Stack: Next.js, Shadcn UI, Tailwind CSS, TypeScript.
+- [One Portal Frontend](https://ridhotamma.com/projects/one-portal-frontend): The reader-facing publishing frontend for news sites on custom domains. Stack: Next.js, Tailwind CSS, Shadcn UI, TypeScript.
+- [One Portal Landing Page](https://ridhotamma.com/projects/one-portal-landing-page): A conversion-focused marketing site for the One Portal platform. Stack: Next.js, Tailwind CSS, Shadcn UI, TypeScript.
+- [Olsera Backoffice](https://ridhotamma.com/projects/olsera-backoffice): The back office for catalogs, inventory, promos, and online orders. Stack: Vue.js, Element UI, REST API.
+- [LayangPOS Admin](https://ridhotamma.com/projects/layangpos-admin): Internal admin for monitoring stores, subscriptions, and platform analytics. Stack: TypeScript, React, Chakra UI, Elysia JS.
+- [Overtime Tracker](https://ridhotamma.com/projects/overtime-tracker): A role-based overtime tracking and approval tool for supervisors. Stack: React, Chakra UI, Django.
+- [Annajah Orphancare](https://ridhotamma.com/projects/annajah-orphancare): An orphanage management platform for children, donations, events, and reports. Stack: Next.js, Shadcn UI, Spring Boot.
+- [Annajah Orphancare Mobile](https://ridhotamma.com/projects/annajah-orphancare-mobile): A Flutter companion app for caregivers to manage records on the go. Stack: Flutter, Dart, REST API.
+- [LayangPOS Backoffice](https://ridhotamma.com/projects/layangpos-backoffice): Back office for transactions, catalog, staff, promos, and PDF menus. Stack: TypeScript, Vue 3, Bun, Elysia JS.
+- [LayangPOS Cashier](https://ridhotamma.com/projects/layangpos-cashier): A fast point-of-sale screen for orders, receipts, and loyalty. Stack: TypeScript, Vue 3, Bun, Elysia JS.
+- [Olsera Artotel Self-Order](https://ridhotamma.com/projects/olsera-artotel): A QR-code self-order web app for Artotel hotel guests. Stack: React, Material UI, REST API.
+- [Olsera KAI Lifestyle](https://ridhotamma.com/projects/olsera-kai-lifestyle): An embeddable marketplace for train travelers to order food and shop. Stack: React, Material UI, REST API.
+- [Samira Travel Sukaraya](https://ridhotamma.com/projects/samira-travel-sukaraya): A modern landing page for travel packages, services, and enquiries. Stack: HTML5, Tailwind CSS, JavaScript.
+- [SRH Landing Page](https://ridhotamma.com/projects/srh-landing-page): A scroll-driven agency landing page built with GSAP ScrollTrigger. Stack: HTML5, CSS, JavaScript, GSAP.
+- [Trakindo EMCS Landing Page](https://ridhotamma.com/projects/trakindo-emcs): A landing page for heavy-equipment services and solutions. Stack: Next.js, Tailwind CSS, TypeScript, Framer Motion.
+- [Kompas Kelana Indonesia](https://ridhotamma.com/projects/kompas-kelana-indonesia): An interactive editorial showcase of Indonesia's mining and natural resources. Stack: HTML5, CSS, JavaScript.
+- [Kompas Petualangan Ramadhan](https://ridhotamma.com/projects/kompas-petualangan-ramadhan): A Ramadan quiz campaign with rewards and doorprizes for Kompas readers. Stack: HTML, Tailwind CSS, JavaScript.
+- [VIP PUPR Tol](https://ridhotamma.com/projects/vip-pupr-tol): A visual interactive feature on Indonesia's new toll-road connectivity. Stack: HTML5, CSS, JavaScript, GSAP.
+- [VIP PUPR Bendungan](https://ridhotamma.com/projects/vip-pupr-bendungan): An illustrated explainer on Indonesia's dams, water, and power. Stack: HTML5, CSS, JavaScript, GSAP.
+- [VIP TBC](https://ridhotamma.com/projects/vip-tbc): A public-health interactive feature explaining tuberculosis and its solutions. Stack: HTML5, CSS, JavaScript, GSAP.
+
+## Contact
+- Email: ridho.tamma@gmail.com
+- GitHub: https://github.com/ridhotamma
+- LinkedIn: https://linkedin.com/in/ridhotamma
+- Résumé: https://www.cake.me/ridho-tamma

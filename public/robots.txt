@@ -1,0 +1,5 @@
+# Ridho Tamma — Software Engineer & Full-Stack Developer
+User-agent: *
+Allow: /
+
+Sitemap: https://ridhotamma.com/sitemap.xml

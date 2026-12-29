@@ -1,0 +1,27 @@
+/* Hallmark · 404 and error page · see src/styles/global.css */
+
+.status-page {
+  padding-block: var(--space-section-lg) var(--space-section-lg);
+}
+
+.status-page__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  max-width: 560px;
+  margin-inline: 0;
+}
+
+.status-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+@media (max-width: 560px) {
+  .status-page__actions {
+    width: 100%;
+  }
+}

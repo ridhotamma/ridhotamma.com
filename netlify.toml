@@ -1,0 +1,12 @@
+[build]
+  command = "bun run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Pretty URLs are prerendered as /route/index.html; keep 404 handling explicit.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
