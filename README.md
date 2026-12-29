@@ -1,6 +1,6 @@
 # ridhotamma.com
 
-Portfolio of **Ridho Tamma**, a senior software engineer in Karawang, Indonesia. He builds AI workflow automation, rescues vibecoded apps, builds scalable systems, integrates AI into real products, and designs clear UI/UX. Currently at Olsera, open to freelance and remote work.
+Portfolio of **Ridho Tamma**, a senior software engineer in Karawang, Indonesia. He builds AI workflow automation, rescues vibecoded apps, builds scalable systems, integrates AI into real products, and designs clear UI/UX. Open to freelance and remote work.
 
 The site is a typed, prerendered TanStack Start application with a flat, minimal editorial design: real project screenshots, nine transparent custom SVG illustrations in one ink-line style, subtle press feedback, and concise copy. No shadows anywhere.
 

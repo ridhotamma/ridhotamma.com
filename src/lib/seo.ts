@@ -93,12 +93,9 @@ export function personSchema(): Record<string, unknown> {
       addressRegion: 'West Java',
       addressCountry: 'ID',
     },
-    worksFor: {
-      '@type': 'Organization',
-      name: profile.company,
-    },
     knowsAbout: [
       'Software Engineering',
+      'Problem Solving',
       'AI Workflow Automation',
       'AI Integration',
       'Software Architecture',

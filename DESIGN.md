@@ -12,7 +12,7 @@ The stamp and record live at the top of `src/styles/global.css`. Tokens live in 
 - **One hero pattern on every page.** Every top-level page uses the same full-screen split hero: `min-height: calc(100svh - var(--header-height))`, full width, display headline, one line and optional actions on the left, a 476px transparent ink-line illustration on the right (`PageHero`), with identical padding and responsive stack as home.
 - **Equal work grid, quiet elsewhere.** Four featured project screenshots sit in a clean two-column grid with uniform 16:10 frames, title, and category/client line. Sections use plain rows, fact grids, and edge-to-edge bands.
 - **Bespoke transparent illustrations.** Six SVG spot illustrations share one ink line weight, rounded geometric forms, and the cream, lime, coral, and soft palette. The files in `public/illustrations/` have no background rect; alpha corners are transparent. The brief asked for transparent, consistent illustrations, which overrides Hallmark gate 80 (drawn illustration) as a requested brief element; illustrations are external `<img>` assets, not inline SVG decoration.
-- **Real proof only.** 25 project screenshots, 5+ years experience, 25 projects shipped, 4 core domains, Olsera, Karawang, and one point of contact. No invented metrics, testimonials, logos, or response promises.
+- **Real proof only.** 25 project screenshots, 5+ years experience, 25 projects shipped, 4 core domains, Karawang, and one point of contact. No current employer is named. No invented metrics, testimonials, logos, or response promises.
 
 ## Colour tokens
 
@@ -58,7 +58,7 @@ Heads take `text-wrap: balance` and `overflow-wrap: break-word`; prose takes `pr
 
 ## Illustrations
 
-All nine files in `public/illustrations/` are bespoke transparent SVG spot illustrations sharing one ink stroke weight (3.5), rounded joins, and the cream, lime, coral, and soft fills (`#f5eadb`, `#d9f36a`, `#ff8f7c`, `#f4f2ec`). No background rect, no text, no browser chrome or device frames, no small decorative sparkles or loose dots, and no scribble lines. The hero illustration keeps its four dotted connector paths and its large lime sparkle badge; the service icons use solid shapes only. The AI workflow tile keeps one large sparkle inside its lime circle; the rescue illustration is a UI panel with a check badge overlapped on its bottom right; the AI integration bubble is one clean outlined shape with three typing dots; the UI/UX cursor hovers at the bottom edge of the left card without covering its content.
+All nine files in `public/illustrations/` are bespoke transparent SVG spot illustrations sharing one ink stroke weight (3.5), rounded joins, and the cream, lime, coral, and soft fills (`#f5eadb`, `#d9f36a`, `#ff8f7c`, `#f4f2ec`). No background rect, no text, no browser chrome or device frames, no small decorative sparkles or loose dots, and no scribble lines. The hero illustration keeps its four dotted connector paths and its large lime sparkle badge; the service icons use solid shapes only. The AI workflow tile keeps one large sparkle inside its lime circle; the rescue illustration is a UI panel with a check badge overlapped on its bottom right; the AI integration tile shows a single lime puzzle piece with an AI brain inside; the UI/UX cursor hovers at the bottom edge of the left card without covering its content.
 
 | File                   | Size    | Placement                                               |
 | ---------------------- | ------- | ------------------------------------------------------- |

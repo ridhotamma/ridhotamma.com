@@ -26,7 +26,7 @@ export function AboutPage() {
             Engineer by trade, <span className="nowrap">problem-solver</span> by habit.
           </>
         }
-        lead="Senior software engineer in Karawang, Indonesia. Currently at Olsera."
+        lead="Senior software engineer in Karawang, Indonesia, solving messy problems with calm software."
         illustration="hero-about"
         actions={
           <>

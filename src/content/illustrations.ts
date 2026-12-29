@@ -58,7 +58,7 @@ export const illustrations: Record<IllustrationName, IllustrationMeta> = {
   'ai-integration': {
     width: 160,
     height: 160,
-    alt: 'A chip beside a chat bubble with three typing dots',
+    alt: 'A lime puzzle piece with an AI brain inside',
   },
   'ui-ux': {
     width: 160,

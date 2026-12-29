@@ -6,7 +6,6 @@ export const profile = {
   location: 'Karawang, Indonesia',
   email: 'ridho.tamma@gmail.com',
   url: 'https://ridhotamma.com',
-  company: 'Olsera',
   resumeUrl: 'https://www.cake.me/ridho-tamma',
   githubUrl: 'https://github.com/ridhotamma',
   linkedinUrl: 'https://linkedin.com/in/ridhotamma',
@@ -14,10 +13,10 @@ export const profile = {
   intro:
     'I build AI workflow automations, rescue vibecoded apps, and design calm, scalable software.',
   heroLead:
-    'Senior software engineer turning messy systems into calm software and automated workflows.',
+    'Senior software engineer solving messy problems with calm software and automated workflows.',
   about: [
-    'For 5+ years I have built SaaS dashboards, POS tools, marketplaces, and editorial stories for Olsera and Kompas.',
-    'I like finding the real problem, fixing it without drama, and explaining it in plain language.',
+    'For 5+ years I have solved product problems across SaaS dashboards, POS tools, marketplaces, and editorial stories.',
+    'I like getting to the root of a messy problem, fixing it without drama, and explaining it in plain language.',
   ],
 } as const;
 
