@@ -49,8 +49,8 @@
   gap: var(--space-sm);
 }
 
-.detail-hero {
-  margin-top: var(--space-xxl);
+.detail-hero,
+.detail-gallery {
   overflow: hidden;
   border-radius: var(--radius-lg);
   background-color: var(--color-surface-soft);
@@ -58,8 +58,18 @@
   outline-offset: -1px;
 }
 
+.detail-hero {
+  margin-top: var(--space-xxl);
+}
+
+.detail-gallery {
+  margin-top: var(--space-lg);
+}
+
 .detail-hero picture,
-.detail-hero img {
+.detail-hero img,
+.detail-gallery picture,
+.detail-gallery img {
   width: 100%;
   height: auto;
 }

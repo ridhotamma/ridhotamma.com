@@ -19,6 +19,7 @@ const outputDir = resolve(root, 'public/og');
 const chromePath =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
+await rm(outputDir, { recursive: true, force: true });
 await mkdir(outputDir, { recursive: true });
 
 const blockColors: Record<string, string> = {

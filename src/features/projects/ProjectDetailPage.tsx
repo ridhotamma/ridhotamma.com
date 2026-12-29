@@ -69,6 +69,16 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             <div className="detail-hero">
               <ProjectImage project={project} sizes="(max-width: 1200px) 100vw, 1120px" priority />
             </div>
+
+            {project.gallery?.map((galleryImage) => (
+              <div className="detail-gallery" key={galleryImage.base}>
+                <ProjectImage
+                  project={project}
+                  image={galleryImage}
+                  sizes="(max-width: 1200px) 100vw, 1120px"
+                />
+              </div>
+            ))}
           </div>
         </header>
 

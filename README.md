@@ -49,7 +49,7 @@ PORT=8080 bun run start
 | Route                                      | What it is                                                                               |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | `/`                                        | Hero, four selected projects, three pastel blocks (capabilities, about, contact), footer |
-| `/projects`                                | Filterable index of all 20 projects with thumbnails and one-line summaries               |
+| `/projects`                                | Filterable index of all 25 projects with thumbnails and one-line summaries               |
 | `/projects/$slug`                          | Case note: screenshot, facts, about, highlights, previous/next project                   |
 | `/about`                                   | Short background with three figures, toolkit rows, résumé and contact actions            |
 | `/contact`                                 | Email, copy-email, socials and a project brief form that opens a pre-filled email draft  |

@@ -61,7 +61,7 @@ Headlines and section heads use `text-wrap: balance`, paragraphs `text-wrap: pre
 | Pill buttons  | `PillButton`, `PillLink`             | MUI `Button`, 48px min height. `primary` = black fill; `outline` = transparent with 1px ink border. No icons inside text buttons.                                          |
 | Icon buttons  | `SocialLinks`                        | Borderless 44px circular MUI `IconButton` with tooltip; ink icon, soft background on hover only.                                                                           |
 | Project card  | `ProjectCard`                        | Home only: 16:10 screenshot, h3 title, one-line summary, category label. Whole card clickable via stretched title link; hover underlines title; focus ring wraps the card. |
-| Project row   | `ProjectsPage`                       | Archive list: 220px thumbnail, title, one-line summary, hairline separators. Wide rows keep the word budget low and let 20 projects read as an index.                      |
+| Project row   | `ProjectsPage`                       | Archive list: 220px thumbnail, title, one-line summary, hairline separators. Wide rows keep the word budget low and let 25 projects read as an index.                      |
 | Work row      | `ProjectDetailPage`                  | Previous/next rows on the case-note band, 144px thumbnail + label + title.                                                                                                 |
 | Colour block  | `ColorBlock`                         | `cream`, `coral`, `lime`; 48px padding (32/24 mobile), 24px corners, flat fill.                                                                                            |
 | Filter pills  | MUI `ToggleButtonGroup`              | White hairline pills, 44px min height; selected = ink fill, white label. Live count announced via `role="status"`.                                                         |
@@ -73,11 +73,11 @@ Headlines and section heads use `text-wrap: balance`, paragraphs `text-wrap: pre
 
 **Home (`/`):** white hero (display headline, one sentence, two pills) → selected work (2×2 grid of four real screenshots) → **cream** block with "Platforms, stores, and stories." and four hairline rows → **coral** block with the "Senior craft, amplified by AI." statement, one lead and a text link → **lime** block with "From idea to live product.", one lead and two actions → minimal footer mast. Six sections total; 927 visible words across the five reviewed pages versus 2,561 before.
 
-**Work (`/projects`):** page head "Work" + one lead + filter pills and count → hairline-separated index of all 20 projects (220px screenshots, title, one-line summary).
+**Work (`/projects`):** page head "Work" + one lead + filter pills and count → hairline-separated index of all 25 projects (220px screenshots, title, one-line summary).
 
 **Case note (`/projects/$slug`):** breadcrumb (Work / category) → display title, one-line summary, live-site primary + outlined "All projects" → 24px-framed screenshot → sticky-free facts column (client, category, status, stack tags) beside "About the project" (h2) and "What's inside" (h3 + hairline list) → tinted surface-soft band "More projects" with previous/next rows. No repeated CTA band.
 
-**About (`/about`):** page head (display headline, one lead naming Karawang and Olsera, résumé + contact pills) → **cream** background block with two short paragraphs and a three-figure stats row (5+, 20, 4) across its foot → white toolkit section with "Tools behind the work" and four definition rows of plain tool names.
+**About (`/about`):** page head (display headline, one lead naming Karawang and Olsera, résumé + contact pills) → **cream** background block with two short paragraphs and a three-figure stats row (5+, 25, 4) across its foot → white toolkit section with "Tools behind the work" and four definition rows of plain tool names.
 
 **Contact (`/contact`):** page head → "Start a project brief" section with note on the right → hairline-bounded details row (large email link, outlined copy-email pill, social icons) → one-line "Helpful to include" hint → full-width form (name*, email*, optional project-type pills, message*, submit). No inner card.
 

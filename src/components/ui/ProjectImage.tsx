@@ -1,10 +1,12 @@
-import type { Project } from '~/content/projects';
+import type { Project, ProjectImage as ProjectImageData } from '~/content/projects';
 
 type ProjectImageProps = {
   project: Project;
   sizes: string;
   priority?: boolean;
   className?: string;
+  /** Optional override so extra gallery screenshots can reuse the same pipeline. */
+  image?: ProjectImageData;
 };
 
 const widths = [480, 960, 1440] as const;
@@ -17,20 +19,26 @@ function srcSet(base: string, extension: 'avif' | 'webp' | 'jpg'): string {
  * Responsive, art-directed screenshot with AVIF + WebP + JPEG fallbacks.
  * Width/height come from the source screenshot to eliminate layout shift.
  */
-export function ProjectImage({ project, sizes, priority = false, className }: ProjectImageProps) {
-  const { image, name } = project;
+export function ProjectImage({
+  project,
+  image,
+  sizes,
+  priority = false,
+  className,
+}: ProjectImageProps) {
+  const media = image ?? project.image;
 
   return (
     <picture className={className}>
-      <source type="image/avif" srcSet={srcSet(image.base, 'avif')} sizes={sizes} />
-      <source type="image/webp" srcSet={srcSet(image.base, 'webp')} sizes={sizes} />
+      <source type="image/avif" srcSet={srcSet(media.base, 'avif')} sizes={sizes} />
+      <source type="image/webp" srcSet={srcSet(media.base, 'webp')} sizes={sizes} />
       <img
-        src={`${image.base}-960.jpg`}
-        srcSet={srcSet(image.base, 'jpg')}
+        src={`${media.base}-960.jpg`}
+        srcSet={srcSet(media.base, 'jpg')}
         sizes={sizes}
-        width={image.width}
-        height={image.height}
-        alt={image.alt || `${name} screenshot`}
+        width={media.width}
+        height={media.height}
+        alt={media.alt || `${project.name} screenshot`}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"

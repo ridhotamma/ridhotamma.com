@@ -1,33 +1,43 @@
 /**
- * Builds responsive AVIF / WebP / JPEG variants for every project screenshot.
- * Source screenshots live in `media/source/images/`. Output is committed under
- * `public/images/projects/` so production builds never need to re-encode images.
+ * Builds responsive AVIF / WebP / JPEG variants for every project screenshot,
+ * including optional gallery images. Source screenshots live in
+ * `media/source/images/`. Output is committed under `public/images/projects/`
+ * so production builds never need to re-encode images.
  *
  * Run with: bun run images
  */
-import { mkdir, stat } from 'node:fs/promises';
+import { mkdir, rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
-import { projects } from '../src/content/projects';
+import { projects, type ProjectImage } from '../src/content/projects';
 
 const root = resolve(import.meta.dir, '..');
 const sourceDir = resolve(root, 'media/source/images');
 const outputDir = resolve(root, 'public/images/projects');
 const widths = [480, 960, 1440] as const;
 
+await rm(outputDir, { recursive: true, force: true });
 await mkdir(outputDir, { recursive: true });
+
+const assets: ProjectImage[] = projects.flatMap((project) => [
+  project.image,
+  ...(project.gallery ?? []),
+]);
+
+const baseNameOf = (image: ProjectImage) => image.base.split('/').pop() ?? '';
 
 const jobs: Array<() => Promise<void>> = [];
 
-for (const project of projects) {
-  const sourcePath = resolve(sourceDir, `${project.slug}.png`);
+for (const image of assets) {
+  const baseName = baseNameOf(image);
+  const sourcePath = resolve(sourceDir, `${baseName}.png`);
 
   for (const width of widths) {
     const pipeline = () =>
       sharp(sourcePath).resize({ width, withoutEnlargement: true }).toColorspace('srgb');
 
     jobs.push(async () => {
-      const base = resolve(outputDir, `${project.slug}-${width}`);
+      const base = resolve(outputDir, `${baseName}-${width}`);
       await Promise.all([
         pipeline()
           .avif({ quality: 52, effort: 4, chromaSubsampling: '4:2:0' })
@@ -54,10 +64,11 @@ await Promise.all(Array.from({ length: concurrency }, () => worker()));
 
 let totalBytes = 0;
 let fileCount = 0;
-for (const project of projects) {
+for (const image of assets) {
+  const baseName = baseNameOf(image);
   for (const width of widths) {
     for (const ext of ['avif', 'webp', 'jpg']) {
-      const info = await stat(resolve(outputDir, `${project.slug}-${width}.${ext}`));
+      const info = await stat(resolve(outputDir, `${baseName}-${width}.${ext}`));
       totalBytes += info.size;
       fileCount += 1;
     }
@@ -65,5 +76,5 @@ for (const project of projects) {
 }
 
 console.log(
-  `Optimized ${projects.length} projects → ${fileCount} files (${(totalBytes / 1024 / 1024).toFixed(1)} MB) in ${((Date.now() - started) / 1000).toFixed(1)}s`,
+  `Optimized ${assets.length} screenshots across ${projects.length} projects → ${fileCount} files (${(totalBytes / 1024 / 1024).toFixed(1)} MB) in ${((Date.now() - started) / 1000).toFixed(1)}s`,
 );

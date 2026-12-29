@@ -19,6 +19,7 @@ export type Project = {
   liveUrl?: string;
   featured?: boolean;
   image: ProjectImage;
+  gallery?: ProjectImage[];
 };
 
 export const categoryMeta: Record<ProjectCategory, { label: string; shortLabel: string }> = {
@@ -38,6 +39,178 @@ function imageFor(slug: string, alt: string, size = landscape): ProjectImage {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'zenwel-marketplace',
+    name: 'Zenwel Marketplace',
+    category: 'commerce',
+    client: 'Zenwel',
+    summary: 'A wellness marketplace for booking massage, salon, and beauty services.',
+    overview:
+      'Zenwel Marketplace is a wellness booking platform connecting customers with massage, therapy, salon, and beauty merchants. Shoppers discover services and locations, while businesses register and manage their offerings.',
+    highlights: [
+      'Service discovery by category',
+      'Location-based merchant listings',
+      'Merchant onboarding and sign up',
+      'Xendit payments and Google sign-in',
+    ],
+    stack: ['Nuxt.js', 'Vue.js', 'Xendit', 'REST API'],
+    liveUrl: 'https://production.dw4vxz2vr6edv.amplifyapp.com/en',
+    image: imageFor(
+      'zenwel-marketplace',
+      'Zenwel Marketplace home with wellness categories and popular locations',
+    ),
+  },
+  {
+    slug: 'narasi-dashboard',
+    name: 'Narasi Dashboard',
+    category: 'products',
+    client: 'Narasi',
+    summary: 'An events and merchandise dashboard for sales, customers, staff, and marketing.',
+    overview:
+      'Narasi Dashboard is a sales and operations back office for event and merchandise businesses. It tracks daily sales, orders, invoices, customers, staff, marketing, and cash movement in one place.',
+    highlights: [
+      'Daily sales and order reports',
+      'Invoices and payment tracking',
+      'Customers, staff, and events',
+      'Merchandise and marketing tools',
+    ],
+    stack: ['Vue 2', 'Element UI', 'Vuex', 'ECharts', 'Vue i18n'],
+    image: imageFor(
+      'narasi-dashboard',
+      'Narasi Dashboard daily sales report with transaction and cash tables',
+      wide,
+    ),
+    gallery: [
+      {
+        base: '/images/projects/narasi-dashboard-login',
+        width: 2880,
+        height: 1624,
+        alt: 'Narasi Dashboard sign-in screen',
+      },
+    ],
+  },
+  {
+    slug: 'pesanle-seller-dashboard',
+    name: 'Pesanle Seller Dashboard',
+    category: 'products',
+    client: 'Pesanle',
+    featured: true,
+    summary: 'A seller dashboard for products, inventory, orders, and store performance.',
+    overview:
+      'Pesanle Seller Dashboard is the daily workspace for shop owners. It tracks orders, revenue, stock levels, products, customers, and marketing campaigns in one place.',
+    highlights: [
+      'Revenue and order overview',
+      'Catalog and inventory',
+      'Customer and marketing tools',
+      'Role-based shop access',
+    ],
+    stack: ['TanStack Start', 'React', 'TypeScript', 'Chakra UI', 'Bunwrite'],
+    image: imageFor(
+      'pesanle-seller-dashboard',
+      'Pesanle Seller Dashboard overview with sales and catalog metrics',
+    ),
+  },
+  {
+    slug: 'pesanle-storefront',
+    name: 'Pesanle Storefront',
+    category: 'commerce',
+    client: 'Pesanle',
+    featured: true,
+    summary: 'A themeable storefront with product catalog, categories, and shopping cart.',
+    overview:
+      'Pesanle Storefront serves each shop on its own subdomain or custom domain. Shoppers browse themed categories and products, manage a cart, and check out.',
+    highlights: [
+      'Subdomain and custom domains',
+      'Themeable category and product pages',
+      'Cart and checkout flow',
+      'Blogs, pages, and navigation',
+    ],
+    stack: ['TanStack Start', 'React', 'TypeScript', 'Chakra UI', 'Bunwrite'],
+    image: imageFor(
+      'pesanle-storefront',
+      'Pesanle Storefront shop home with categories and product recommendations',
+    ),
+  },
+  {
+    slug: 'pesanle-admin',
+    name: 'Pesanle Admin',
+    category: 'products',
+    client: 'Pesanle',
+    summary: 'A platform console for shops, subscriptions, plans, users, and payments.',
+    overview:
+      'The platform console gives Pesanle staff a view of every shop, subscription, plan, and payment. It also covers review queues, roles, webhooks, and platform health.',
+    highlights: [
+      'Shop and subscription overview',
+      'MRR and revenue metrics',
+      'Review queue and payments',
+      'Role-based platform access',
+    ],
+    stack: ['TanStack Start', 'React', 'TypeScript', 'Chakra UI', 'Bunwrite'],
+    image: imageFor(
+      'pesanle-admin',
+      'Pesanle Admin platform console overview with shop and revenue metrics',
+    ),
+  },
+  {
+    slug: 'pesanle-accounting',
+    name: 'Pesanle Accounting',
+    category: 'products',
+    client: 'Pesanle',
+    summary: 'Accounting books with sales reports, tax, journal entries, and expenses.',
+    overview:
+      'Pesanle Accounting turns shop orders and purchases into books. It covers profit and loss, balance sheets, cash flow, tax, journals, and expenses.',
+    highlights: [
+      'Profit and loss reports',
+      'Balance sheet and cash flow',
+      'PPN and PPh tax views',
+      'Journals, expenses, and reconciliation',
+    ],
+    stack: ['TanStack Start', 'React', 'TypeScript', 'Chakra UI', 'Bunwrite'],
+    image: imageFor(
+      'pesanle-accounting',
+      'Pesanle Accounting financial overview with turnover and tax figures',
+    ),
+  },
+  {
+    slug: 'pesanle-point-of-sale',
+    name: 'Pesanle Point of Sale',
+    category: 'commerce',
+    client: 'Pesanle',
+    summary: 'An offline-capable point of sale with cart, payments, receipts, and history.',
+    overview:
+      'Pesanle POS runs in-store sales from a browser or tablet. It keeps a product grid, current sale, multiple payment methods, receipts, and syncs offline sales when back online.',
+    highlights: [
+      'Touch-friendly product grid',
+      'Cash and multiple payment methods',
+      'Receipts and sale history',
+      'Offline queue with sync',
+    ],
+    stack: ['TanStack Start', 'React', 'TypeScript', 'Chakra UI', 'Dexie'],
+    image: imageFor(
+      'pesanle-point-of-sale',
+      'Pesanle Point of Sale till with product grid and current sale',
+    ),
+  },
+  {
+    slug: 'pesanle-landing-page',
+    name: 'Pesanle Landing Page',
+    category: 'web',
+    client: 'Pesanle',
+    summary: 'A bilingual marketing site presenting the Pesanle platform and pricing.',
+    overview:
+      'The Pesanle landing page introduces the platform through product sections, features, solutions, pricing, and customer questions. It is bilingual, with light and dark themes.',
+    highlights: [
+      'Bilingual landing page',
+      'Products and solutions pages',
+      'Pricing and comparisons',
+      'Light and dark themes',
+    ],
+    stack: ['TanStack Start', 'React', 'TypeScript', 'Chakra UI', 'i18next'],
+    image: imageFor(
+      'pesanle-landing-page',
+      'Pesanle landing page hero with headline and product highlights',
+    ),
+  },
   {
     slug: 'one-portal-cms',
     name: 'One Portal CMS',
@@ -116,23 +289,6 @@ export const projects: Project[] = [
     image: imageFor('olsera-backoffice', 'Olsera Backoffice dashboard with store management tools'),
   },
   {
-    slug: 'layangpos-admin',
-    name: 'LayangPOS Admin',
-    category: 'products',
-    client: 'LayangTech',
-    summary: 'Internal admin for monitoring stores, subscriptions, and platform analytics.',
-    overview:
-      'LayangPOS Admin is the internal control room for the LayangPOS platform. It tracks businesses, stores, subscriptions, and activity through clear dashboards and analytics.',
-    highlights: [
-      'Business and store monitoring',
-      'Subscription management',
-      'Analytics dashboards',
-      'Internal role-based access',
-    ],
-    stack: ['TypeScript', 'React', 'Chakra UI', 'Elysia JS'],
-    image: imageFor('layangpos-admin', 'LayangPOS Admin dashboard with business analytics'),
-  },
-  {
     slug: 'overtime-tracker',
     name: 'Overtime Tracker',
     category: 'products',
@@ -183,43 +339,6 @@ export const projects: Project[] = [
     ],
     stack: ['Flutter', 'Dart', 'REST API'],
     image: imageFor('annajah-orphancare-mobile', 'Annajah Orphancare mobile app screens'),
-  },
-  {
-    slug: 'layangpos-backoffice',
-    name: 'LayangPOS Backoffice',
-    category: 'commerce',
-    client: 'LayangTech',
-    summary: 'Back office for transactions, catalog, staff, promos, and PDF menus.',
-    overview:
-      'LayangPOS Backoffice handles the operational side of the point-of-sale suite. Owners manage transactions, catalogs, staff, promotions, barcodes, and printable PDF menus.',
-    highlights: [
-      'Transaction management',
-      'Catalog and barcode printing',
-      'Staff management',
-      'Promos and PDF menus',
-    ],
-    stack: ['TypeScript', 'Vue 3', 'Bun', 'Elysia JS'],
-    liveUrl: 'https://backoffice.layangtech.com',
-    image: imageFor('layangpos-backoffice', 'LayangPOS Backoffice analytics and catalog dashboard'),
-  },
-  {
-    slug: 'layangpos-cashier',
-    name: 'LayangPOS Cashier',
-    category: 'commerce',
-    client: 'LayangTech',
-    featured: true,
-    summary: 'A fast point-of-sale screen for orders, receipts, and loyalty.',
-    overview:
-      'LayangPOS Cashier is built for busy counters. Staff take orders, apply coupons, and check out while thermal printers and barcode scanners handle the hardware.',
-    highlights: [
-      'Touch-friendly checkout',
-      'Thermal printer and scanner support',
-      'Coupons and discounts',
-      'Customer loyalty',
-    ],
-    stack: ['TypeScript', 'Vue 3', 'Bun', 'Elysia JS'],
-    liveUrl: 'https://backoffice.layangtech.com',
-    image: imageFor('layangpos-cashier', 'LayangPOS Cashier point-of-sale checkout screen'),
   },
   {
     slug: 'olsera-artotel',
@@ -315,7 +434,6 @@ export const projects: Project[] = [
     name: 'Kompas Kelana Indonesia',
     category: 'interactive',
     client: 'Kompas, Mind.id',
-    featured: true,
     summary: "An interactive editorial showcase of Indonesia's mining and natural resources.",
     overview:
       "An interactive company profile for Mind.id on Indonesia's mining and natural resources. Photography, editorial type, and scroll-driven transitions carry a long-form story.",
