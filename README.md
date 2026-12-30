@@ -13,7 +13,7 @@ The site is a typed, prerendered TanStack Start application with a flat, minimal
 
 ## Quick start
 
-Requires **Bun 1.3+** and Node **22.12+**.
+Requires **Bun 1.4+** and Node **22.12+**.
 
 ```bash
 bun install
@@ -122,9 +122,20 @@ Every route has its own `head()` with title, description, canonical, Open Graph,
 
 ## Deployment
 
-- Push to `main` triggers `.github/workflows/netlify-deploy.yml`: installs with Bun, runs `bun run check`, deploys `dist/client` to Netlify using `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID`.
-- Netlify Git builds can also use `netlify.toml`.
-- Security and cache headers live in `public/_headers` and are copied into the publish folder.
+Manual deploys only; there is no CI/CD workflow.
+
+1. Build the static site:
+   ```bash
+   bun run check
+   ```
+2. Upload the `dist/client` folder to Netlify:
+   - **Dashboard:** open Netlify Drop or the **Deploys** page of your site and drag the `dist/client` folder into the drop zone. Upload the folder itself, not the repository root.
+   - **CLI (optional):** `npx netlify-cli deploy --prod --dir=dist/client --no-build` after `npx netlify-cli login`. The CLI links the site on first deploy and uses `netlify.toml` for the catch-all 404.
+3. To publish updates, rebuild with `bun run check` and upload `dist/client` again.
+
+- Netlify does not run a build command for manual deploys. `dist/client` is fully prerendered and already includes every HTML route, hashed asset, `404.html`, `_headers`, and SEO files.
+- `netlify.toml` defines the same settings for Netlify CLI: Bun 1.4.4 with `--frozen-lockfile`, `bun run build`, publish `dist/client`, pretty URLs, and a catch-all 404 to `404.html`.
+- Security and cache headers live in `public/_headers` and are copied into the publish folder. Specific cache rules are listed before `/*` because Netlify evaluates the first matching rule; each rule repeats the baseline security headers.
 - Analytics: GA4 (`G-02F9JVWKH9`) is loaded by `src/lib/analytics.ts` after first interaction or 3 s after `load`; `PageViewTracker` queues a `page_view` on every client-side route change (`send_page_view: false` avoids double counting).
 
 ## Design

@@ -1,11 +1,19 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "bun run build"
   publish = "dist/client"
 
 [build.environment]
   NODE_VERSION = "22"
+  BUN_VERSION = "1.4.4"
+  BUN_FLAGS = "--frozen-lockfile"
 
-# Pretty URLs are prerendered as /route/index.html; keep 404 handling explicit.
+# Prerendered pages live at /route/index.html; normalize extensionless URLs.
+[build.processing.html]
+  pretty_urls = true
+
+# Keep unknown routes on the static 404 page with a real 404 status.
 [[redirects]]
   from = "/*"
   to = "/404.html"
