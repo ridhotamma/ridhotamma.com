@@ -7,7 +7,7 @@ export const Route = createFileRoute('/about')({
     buildSeo({
       title: 'About | Ridho Tamma',
       description:
-        'Meet Ridho Tamma, a senior software engineer in Karawang, Indonesia, with 5+ years and 25 shipped projects across AI automation, app rescue, scalable systems, and UI/UX.',
+        'Meet Ridho Tamma, a senior software engineer in Karawang, Indonesia, with 5+ years and 28 shipped projects across AI automation, app rescue, scalable systems, and UI/UX.',
       path: '/about',
       imageAlt: 'About Ridho Tamma',
       type: 'profile',

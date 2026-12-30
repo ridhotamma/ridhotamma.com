@@ -22,13 +22,13 @@ export const profile = {
 
 export const stats = [
   { value: '5+', label: 'Years experience' },
-  { value: '25', label: 'Projects shipped' },
+  { value: '28', label: 'Projects shipped' },
   { value: '4', label: 'Core domains' },
 ] as const;
 
 export const trustFacts = [
   { value: '5+', label: 'Years shipping software' },
-  { value: '25', label: 'Projects delivered' },
+  { value: '28', label: 'Projects delivered' },
   { value: '4', label: 'Core domains' },
   { value: '1', label: 'Point of contact' },
 ] as const;

@@ -148,6 +148,7 @@ export function breadcrumbSchema(
 
 export function projectSchema(project: Project): Record<string, unknown> {
   const url = absoluteUrl(`/projects/${project.slug}`);
+  const links = [project.liveUrl, project.repoUrl].filter(Boolean);
 
   return {
     '@context': 'https://schema.org',
@@ -164,7 +165,7 @@ export function projectSchema(project: Project): Record<string, unknown> {
     inLanguage: 'en',
     creator: { '@id': personId },
     isPartOf: { '@id': websiteId },
-    ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
+    ...(links.length ? { sameAs: links } : {}),
   };
 }
 
@@ -174,7 +175,7 @@ export function projectsCollectionSchema(items: Project[]): Record<string, unkno
     '@type': 'CollectionPage',
     '@id': `${SITE_URL}/projects#page`,
     name: `Projects by ${profile.name}`,
-    description: `All ${items.length} projects shipped by Ridho Tamma across SaaS, POS and commerce, websites, and interactive editorial.`,
+    description: `All ${items.length} projects shipped by Ridho Tamma across SaaS, commerce tools, websites, and interactive editorial.`,
     url: absoluteUrl('/projects'),
     isPartOf: { '@id': websiteId },
     about: { '@id': personId },

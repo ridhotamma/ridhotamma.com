@@ -20,6 +20,7 @@
 }
 
 .project-card__media {
+  position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: var(--radius-md);
@@ -81,7 +82,7 @@
   outline: none;
 }
 
-.project-card:focus-within {
+.project-card:has(.project-card__link:focus-visible) {
   outline: 3px solid var(--color-focus);
   outline-offset: var(--space-xs);
   border-radius: var(--radius-md);

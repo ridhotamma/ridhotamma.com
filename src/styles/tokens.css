@@ -18,6 +18,7 @@
   --color-block-cream: #f5eadb;
   --color-block-coral: #ff8f7c;
   --color-rule-on-block: rgb(13 13 13 / 0.18);
+  --color-shot-overlay: rgb(13 13 13 / 0.16);
   --color-error: #c41e6a;
   --color-focus: var(--color-primary);
 

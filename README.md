@@ -2,13 +2,13 @@
 
 Portfolio of **Ridho Tamma**, a senior software engineer in Karawang, Indonesia. He builds AI workflow automation, rescues vibecoded apps, builds scalable systems, integrates AI into real products, and designs clear UI/UX. Open to freelance and remote work.
 
-The site is a typed, prerendered TanStack Start application with a flat, minimal editorial design: real project screenshots, nine transparent custom SVG illustrations in one ink-line style, subtle press feedback, and concise copy. No shadows anywhere.
+The site is a typed, prerendered TanStack Start application with a flat, minimal editorial design: real project screenshots, nine transparent custom SVG illustrations in one ink-line style, calm page and section transitions, concise copy, and no shadows anywhere.
 
 ## Stack
 
-- **TanStack Start + TanStack Router**: file-based routing, typed search params (`/contact?topic=`), loaders, per-route head management, static prerendering.
+- **TanStack Start + TanStack Router**: file-based routing, typed search params (`/contact?topic=`), loaders, per-route head management, static prerendering, instant route scroll restoration.
 - **Material UI 9**: pill buttons, toggle filters, text fields, drawer, snackbar, tooltips; styles extracted on the server with `@emotion/server`; elevation/shadows disabled in the theme.
-- **Framer Motion 15**: a subtle press (scale 0.92) on social icon links, wrapped in `MotionConfig reducedMotion="user"`.
+- **Framer Motion 15**: section-by-section reveals, word-by-word headings, spring count-up stats, mobile sidebar motion, and a subtle press (scale 0.92) on social icon links, wrapped in `MotionConfig reducedMotion="user"`.
 - **TypeScript** strict mode, **Geist Variable** self-hosted (one family, latin subset), **Bun**, **Vite 8**, ESLint, Prettier, Sharp, lucide-react.
 
 ## Quick start
@@ -48,7 +48,7 @@ PORT=8080 bun run start
 | Route                                      | What it is                                                                                                                                                                                                                         |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/`                                        | Shared split hero with transparent system illustration, clean two-column selected work grid (4 featured projects), rescue statement band, five illustrated service rows, cream about/facts band, lime contact band, minimal footer |
-| `/projects`                                | Filterable index of all 25 projects with thumbnails, one-line summaries, category/client meta                                                                                                                                      |
+| `/projects`                                | Filterable index of all 28 projects with logo-badged thumbnails, one-line summaries, and arrow cues                                                                                                                                |
 | `/projects/$slug`                          | Case note: screenshot(s), plain facts list, about, highlights, previous/next project rows                                                                                                                                          |
 | `/about`                                   | Header with résumé/contact, cream story band with four real figures, principle rows, toolkit rows, lime CTA band                                                                                                                   |
 | `/contact`                                 | Direct email, copy-email, socials, checklist, and brief form opening a prefilled mailto draft; `?topic=` prefills a service chip                                                                                                   |
@@ -65,6 +65,7 @@ PORT=8080 bun run start
 ├── public/
 │   ├── fonts/                 # Geist Variable woff2 + license
 │   ├── illustrations/         # Nine transparent bespoke SVG illustrations
+│   ├── logos/                 # Client and product brand marks for project rows
 │   ├── images/projects/       # Responsive project screenshots (AVIF/WebP/JPEG)
 │   ├── og/                    # Open Graph cards
 │   └── …                      # Icons, headers, generated SEO files
@@ -76,24 +77,25 @@ PORT=8080 bun run start
 │   ├── generate-seo.ts        # sitemap.xml, robots.txt, llms.txt (incl. services)
 │   └── postbuild.ts           # Script-free 404.html, removes build-only /404 route
 └── src/
-    ├── router.tsx             # Router factory (preload intent, scroll restoration)
+    ├── router.tsx             # Router factory (preload intent, instant scroll restoration)
     ├── server.ts              # Custom Start entry: inlines Emotion critical CSS
     ├── routes/                # File-based routes, head() metadata, routes.css entry
     ├── features/              # home, projects, about, contact, not-found pages + CSS
     ├── components/
-    │   ├── layout/            # SiteHeader (MUI Drawer menu), SiteFooter
-    │   ├── motion/            # MotionProvider (reduced motion)
+    │   ├── layout/            # SiteHeader (Framer Motion sidebar menu), SiteFooter
+    │   ├── motion/            # MotionProvider, Reveal primitives (group/text/item/on-view), CountUp, Stat
     │   └── ui/                # PillButton/PillLink, ProjectCard, ProjectImage, Illustration, SocialLinks…
     ├── content/               # profile.ts (services, principles, project types), projects.ts, illustrations.ts
     ├── lib/seo.ts             # Head builder + schema.org JSON-LD builders
     ├── theme/                 # MUI theme + Emotion cache + token mirror
-    └── styles/                # fonts.css, tokens.css, global.css (Hallmark stamp)
+    └── styles/                # fonts.css, tokens.css, global.css (Hallmark stamp), motion.css (head intros)
 ```
 
 ## Editing content
 
 - **Profile, bio, stats, services, principles, rescue copy, project types, toolkit**: `src/content/profile.ts`
-- **Projects**: `src/content/projects.ts` (slug, category, client, summary, overview, highlights, stack, live URL, featured flag, image dimensions, optional gallery)
+- **Projects**: `src/content/projects.ts` (slug, category, client, summary, overview, highlights, stack, live URL, repo URL, featured flag, image dimensions, optional gallery)
+- **Project logo avatars**: square badge over every project screenshot via `src/components/ui/ProjectLogo.tsx` and `src/content/projectLogos.ts` (brand marks in `public/logos/`, Material web icon fallback for the rest)
 - **Illustration sizes and alt text**: `src/content/illustrations.ts`; SVG files live in `public/illustrations/`
 
 Each project references `/images/projects/<slug>-{480,960,1440}.{avif,webp,jpg}` and `/og/<slug>.jpg`. When adding a project:
@@ -107,14 +109,14 @@ Home service rows link to `/contact?topic=<label>` using labels from `projectTyp
 
 ## SEO
 
-Every route has its own `head()` with title, description, canonical, Open Graph, and Twitter metadata. Prerendering writes complete HTML for all 25 project case notes, the four core pages, and the 404 fallback. Structured data covers `Person`, `WebSite`, `ProfilePage`, `ContactPage`, `CollectionPage` + `ItemList`, `CreativeWork` per project, and `BreadcrumbList`. `sitemap.xml`, `robots.txt`, and `llms.txt` are generated from the same content, and the static `404.html` is `noindex`.
+Every route has its own `head()` with title, description, canonical, Open Graph, and Twitter metadata. Prerendering writes complete HTML for all 28 project case notes, the four core pages, and the 404 fallback. Structured data covers `Person`, `WebSite`, `ProfilePage`, `ContactPage`, `CollectionPage` + `ItemList`, `CreativeWork` per project, and `BreadcrumbList`. `sitemap.xml`, `robots.txt`, and `llms.txt` are generated from the same content, and the static `404.html` is `noindex`.
 
 ## Performance and accessibility
 
 - Responsive AVIF/WebP/JPEG screenshots with width/height attributes, lazy loading below the fold, eager + `fetchpriority="high"` only for LCP visuals; transparent SVG illustrations are tiny and lazy except hero.
 - One self-hosted latin font (Geist Variable) preloaded with `font-display: swap`.
 - Emotion critical CSS inlined in the prerendered `<head>` via a custom server entry.
-- Framer Motion is tree-shaken and limited to press feedback on icon links; project cards and rows use flat CSS colour transitions. No reveal animations or scroll effects. Content is visible without JavaScript and under reduced motion.
+- Framer Motion is tree-shaken and limited to the mobile sidebar and section motion; project cards and rows use flat CSS colour transitions. Section reveals are progressive: prerendered HTML stays visible without JavaScript, below-fold groups and list items arm after hydration, headings reveal word by word, and stats count up with a spring when their row enters view. Every reveal runs once and stays visible on revisit; list items observe themselves with a small shared stagger when several enter together. Above-fold page heads use a short CSS intro (title, lead, actions, illustration) instead of fading the whole page; reduced-motion users see static content and final stat values.
 - ToggleButton/form code is code-split to `/contact`; GA4 is deferred until first interaction or 3 s after load.
 - Accessibility: skip link, semantic landmarks, visible instant focus rings, keyboard-operable MUI controls, labelled fields with required markers, reduced-motion support, and zero axe-core violations across the main routes at desktop and mobile.
 

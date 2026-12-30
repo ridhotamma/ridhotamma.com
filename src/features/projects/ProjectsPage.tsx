@@ -1,10 +1,12 @@
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { Link } from '@tanstack/react-router';
+import { ArrowUpRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { RevealGroup, RevealItem, RevealOnView } from '~/components/motion/Reveal';
 import { JsonLd } from '~/components/ui/JsonLd';
 import { PageHero } from '~/components/ui/PageHero';
-import { ProjectImage } from '~/components/ui/ProjectImage';
+import { ProjectScreenshot } from '~/components/ui/ProjectScreenshot';
 import { categoryMeta, categoryOrder, projects, type ProjectCategory } from '~/content/projects';
 import { breadcrumbSchema, projectsCollectionSchema } from '~/lib/seo';
 import '~/features/projects/ProjectsPage.css';
@@ -50,51 +52,56 @@ export function ProjectsPage() {
       <section className="section projects-list-section" aria-label="Project list">
         <div className="container">
           <h2 className="visually-hidden">Project list</h2>
-          <div className="projects-toolbar">
-            <ToggleButtonGroup
-              exclusive
-              value={filter}
-              onChange={(_event, next: Filter | null) => {
-                if (next) setFilter(next);
-              }}
-              aria-label="Filter projects by category"
-            >
-              {filters.map((item) => (
-                <ToggleButton key={item.id} value={item.id}>
-                  {item.label}
-                </ToggleButton>
-              ))}
-            </ToggleButtonGroup>
-            <p className="small projects-toolbar__count" role="status" aria-live="polite">
-              Showing {visibleCount} of {projects.length} projects
-            </p>
-          </div>
+          <RevealGroup stagger={0.045}>
+            <RevealItem className="projects-toolbar">
+              <ToggleButtonGroup
+                exclusive
+                value={filter}
+                onChange={(_event, next: Filter | null) => {
+                  if (next) setFilter(next);
+                }}
+                aria-label="Filter projects by category"
+              >
+                {filters.map((item) => (
+                  <ToggleButton key={item.id} value={item.id}>
+                    {item.label}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonGroup>
+              <p className="small projects-toolbar__count" role="status" aria-live="polite">
+                Showing {visibleCount} of {projects.length} projects
+              </p>
+            </RevealItem>
+          </RevealGroup>
           <div className="project-list">
             {projects.map((project, index) => {
               const visible = filter === 'all' || project.category === filter;
               return (
-                <div className="project-cell" key={project.slug} hidden={!visible}>
+                <RevealOnView className="project-cell" key={project.slug} hidden={!visible}>
                   <Link
                     to="/projects/$slug"
                     params={{ slug: project.slug }}
                     className="project-row"
                   >
-                    <div className="project-row__media">
-                      <ProjectImage
-                        project={project}
-                        sizes="(max-width: 640px) 112px, 176px"
-                        priority={index < 3}
-                      />
-                    </div>
+                    <ProjectScreenshot
+                      project={project}
+                      sizes="(max-width: 640px) 112px, 176px"
+                      priority={index < 3}
+                      className="project-row__media"
+                      logoClassName="project-logo--row"
+                    />
                     <div className="project-row__body">
                       <h3 className="item-title project-row__title">{project.name}</h3>
                       <p className="project-row__summary">{project.summary}</p>
                     </div>
-                    <p className="small project-row__meta">
-                      {categoryMeta[project.category].shortLabel}, {project.client}
-                    </p>
+                    <ArrowUpRight
+                      className="project-row__arrow"
+                      size={18}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
                   </Link>
-                </div>
+                </RevealOnView>
               );
             })}
           </div>

@@ -51,6 +51,7 @@
 
 .detail-hero,
 .detail-gallery {
+  position: relative;
   overflow: hidden;
   border-radius: var(--radius-md);
   background-color: var(--color-surface-soft);
@@ -192,6 +193,7 @@
 }
 
 .work-row__media {
+  position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: var(--radius-sm);

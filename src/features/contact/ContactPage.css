@@ -74,6 +74,68 @@
   margin-top: var(--space-xs);
 }
 
+.contact-copy.MuiButton-root {
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
+}
+
+.contact-copy__labels {
+  display: inline-grid;
+  place-items: center;
+}
+
+.contact-copy__label {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
+}
+
+.contact-copy__label--copied,
+.contact-copy__label--failed {
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+
+.contact-copy.MuiButton-root[data-state='copied'] .contact-copy__label--idle,
+.contact-copy.MuiButton-root[data-state='failed'] .contact-copy__label--idle {
+  opacity: 0;
+  transform: translateY(-0.35em);
+}
+
+.contact-copy.MuiButton-root[data-state='copied'] .contact-copy__label--copied,
+.contact-copy.MuiButton-root[data-state='failed'] .contact-copy__label--failed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-copy.MuiButton-root[data-state='copied'] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.contact-copy.MuiButton-root[data-state='copied']:hover,
+.contact-copy.MuiButton-root[data-state='copied']:active {
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
+  color: var(--color-on-primary);
+}
+
+.contact-copy.MuiButton-root[data-state='failed'] {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.contact-copy.MuiButton-root[data-state='failed']:hover,
+.contact-copy.MuiButton-root[data-state='failed']:active {
+  border-color: var(--color-error);
+  background-color: var(--color-surface-soft);
+  color: var(--color-error);
+}
+
 .contact-help {
   max-width: 38ch;
   padding-top: var(--space-lg);
@@ -124,9 +186,24 @@
   line-height: 1.5;
 }
 
-.contact-form__submit.MuiButton-root {
+.contact-form__submit-row {
+  display: flex;
   align-self: flex-start;
   margin-top: var(--space-xs);
+}
+
+.contact-form__submit-row .contact-form__submit.MuiButton-root {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  /* Keep form text at 16px so iOS Safari does not auto-zoom on focus. */
+  .contact-layout .contact-form .MuiInputBase-input,
+  .contact-layout .contact-form input,
+  .contact-layout .contact-form textarea {
+    font-size: 16px;
+    line-height: 1.5;
+  }
 }
 
 @media (max-width: 900px) {
@@ -145,8 +222,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .contact-form__submit.MuiButton-root {
+  .contact-form__submit-row {
     align-self: stretch;
+  }
+
+  .contact-form__submit-row .contact-form__submit.MuiButton-root {
+    flex: 1;
   }
 }
 

@@ -17,6 +17,7 @@ export type Project = {
   highlights: string[];
   stack: string[];
   liveUrl?: string;
+  repoUrl?: string;
   featured?: boolean;
   image: ProjectImage;
   gallery?: ProjectImage[];
@@ -39,6 +40,91 @@ function imageFor(slug: string, alt: string, size = landscape): ProjectImage {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'bunwrite',
+    name: 'Bunwrite',
+    category: 'products',
+    client: 'Open source',
+    featured: true,
+    summary:
+      'An Appwrite-compatible backend on Bun, SQLite, and Drizzle with console, realtime, functions, storage, and sites.',
+    overview:
+      'Bunwrite is a lightweight, self-hosted backend for small products and small VPSes. One Bun server provides the Appwrite-compatible API, console, realtime, functions, sites, storage, and vectors and RAG. Existing appwrite and node-appwrite SDKs work by changing the endpoint. It is an independent open-source project, not affiliated with or endorsed by Appwrite.',
+    highlights: [
+      'Appwrite-compatible API, SDKs, and console',
+      'Realtime, functions, storage, and sites',
+      'Vectors and RAG with hybrid retrieval',
+      'SQLite by default, Postgres supported',
+    ],
+    stack: ['Bun', 'TypeScript', 'SQLite', 'Drizzle', 'PostgreSQL', 'Docker'],
+    repoUrl: 'https://github.com/ridhotamma/bunwrite',
+    image: imageFor(
+      'bunwrite',
+      'Bunwrite console home with project metrics, bandwidth chart, and sidebar navigation',
+      { width: 2880, height: 1760 },
+    ),
+  },
+  {
+    slug: 'applypilot',
+    name: 'ApplyPilot',
+    category: 'products',
+    client: 'Self-initiated',
+    featured: true,
+    summary:
+      'A local-first Chrome extension that turns a job page into a tailored CV and cover letter, with manual apply by design.',
+    overview:
+      'ApplyPilot reads the job detail page you are viewing and generates a tailored CV/resume and cover letter from your saved profile. Review and edit both, export ATS-friendly PDFs or copy the cover letter text, then upload or paste them yourself. There is no backend, no account, and no auto-fill or auto-submit.',
+    highlights: [
+      'Job capture on JobStreet, Glints, LinkedIn, Kalibrr, and Indeed',
+      'Tailored CV and cover letter grounded in your profile',
+      'On-device ATS check with keyword and gap review',
+      'Local history, PDF export, and bring-your-own model key',
+    ],
+    stack: ['WXT', 'React', 'TypeScript', 'Material UI', 'Chrome MV3', 'jsPDF'],
+    repoUrl: 'https://github.com/ridhotamma/ApplyPilot',
+    image: imageFor(
+      'applypilot',
+      'ApplyPilot dashboard profile with completeness ring, contact details, and skills',
+    ),
+    gallery: [
+      {
+        base: '/images/projects/applypilot-history',
+        width: 2880,
+        height: 1800,
+        alt: 'ApplyPilot history grouped by job with cover letter, CV, and job capture records',
+      },
+    ],
+  },
+  {
+    slug: 'charlie-system',
+    name: 'Charlie System',
+    category: 'products',
+    client: 'Self-initiated',
+    featured: true,
+    summary:
+      'An Indonesian-language intelligence dashboard for monitoring public events, programs, social media, and national issues.',
+    overview:
+      'Charlie System brings public open-source information into one monitoring workspace. Teams collect events and documents, verify findings, follow government programs, and turn research into content. Analytics, source health, maps, and role-based access keep the daily monitoring flow readable.',
+    highlights: [
+      'Event and document collection with verification queue',
+      'Issue, region, and program analytics',
+      'Map view, source registry, and health checks',
+      'Content generation for carousels, posts, and short videos',
+    ],
+    stack: ['React', 'TypeScript', 'Bun', 'ElysiaJS', 'Drizzle', 'SQLite', 'MapLibre'],
+    image: imageFor(
+      'charlie-system',
+      'Charlie System overview with the mass action summary, KPI cards, event map, and latest updates',
+    ),
+    gallery: [
+      {
+        base: '/images/projects/charlie-system-events',
+        width: 2880,
+        height: 1800,
+        alt: 'Charlie System event table with verification status and activity filters',
+      },
+    ],
+  },
   {
     slug: 'zenwel-marketplace',
     name: 'Zenwel Marketplace',
@@ -94,7 +180,6 @@ export const projects: Project[] = [
     name: 'Pesanle Seller Dashboard',
     category: 'products',
     client: 'Pesanle',
-    featured: true,
     summary: 'A seller dashboard for products, inventory, orders, and store performance.',
     overview:
       'Pesanle Seller Dashboard is the daily workspace for shop owners. It tracks orders, revenue, stock levels, products, customers, and marketing campaigns in one place.',
@@ -109,13 +194,20 @@ export const projects: Project[] = [
       'pesanle-seller-dashboard',
       'Pesanle Seller Dashboard overview with sales and catalog metrics',
     ),
+    gallery: [
+      {
+        base: '/images/projects/pesanle-seller-dashboard-orders',
+        width: 2880,
+        height: 1800,
+        alt: 'Pesanle Seller Dashboard orders page with revenue, gross profit, average order, and order table',
+      },
+    ],
   },
   {
     slug: 'pesanle-storefront',
     name: 'Pesanle Storefront',
     category: 'commerce',
     client: 'Pesanle',
-    featured: true,
     summary: 'A themeable storefront with product catalog, categories, and shopping cart.',
     overview:
       'Pesanle Storefront serves each shop on its own subdomain or custom domain. Shoppers browse themed categories and products, manage a cart, and check out.',
@@ -130,6 +222,14 @@ export const projects: Project[] = [
       'pesanle-storefront',
       'Pesanle Storefront shop home with categories and product recommendations',
     ),
+    gallery: [
+      {
+        base: '/images/projects/pesanle-storefront-product',
+        width: 2880,
+        height: 1800,
+        alt: 'Pesanle Storefront product page for Hoodie Basic with price, stock, and add-to-cart actions',
+      },
+    ],
   },
   {
     slug: 'pesanle-admin',
@@ -150,6 +250,14 @@ export const projects: Project[] = [
       'pesanle-admin',
       'Pesanle Admin platform console overview with shop and revenue metrics',
     ),
+    gallery: [
+      {
+        base: '/images/projects/pesanle-admin-plans',
+        width: 2880,
+        height: 1800,
+        alt: 'Pesanle Admin subscription plans with monthly pricing, quotas, and feature tags',
+      },
+    ],
   },
   {
     slug: 'pesanle-accounting',
@@ -170,6 +278,14 @@ export const projects: Project[] = [
       'pesanle-accounting',
       'Pesanle Accounting financial overview with turnover and tax figures',
     ),
+    gallery: [
+      {
+        base: '/images/projects/pesanle-accounting-sales',
+        width: 2880,
+        height: 1800,
+        alt: 'Pesanle Accounting sales report with revenue, gross profit, orders, and product breakdown',
+      },
+    ],
   },
   {
     slug: 'pesanle-point-of-sale',
@@ -190,6 +306,14 @@ export const projects: Project[] = [
       'pesanle-point-of-sale',
       'Pesanle Point of Sale till with product grid and current sale',
     ),
+    gallery: [
+      {
+        base: '/images/projects/pesanle-point-of-sale-payment',
+        width: 2880,
+        height: 1800,
+        alt: 'Pesanle Point of Sale payment dialog with cash received, quick amounts, change, and charge action',
+      },
+    ],
   },
   {
     slug: 'pesanle-landing-page',
@@ -210,6 +334,14 @@ export const projects: Project[] = [
       'pesanle-landing-page',
       'Pesanle landing page hero with headline and product highlights',
     ),
+    gallery: [
+      {
+        base: '/images/projects/pesanle-landing-page-pricing',
+        width: 2880,
+        height: 1800,
+        alt: 'Pesanle Landing Page pricing page with Starter, Growth, and Business plans',
+      },
+    ],
   },
   {
     slug: 'one-portal-cms',
@@ -494,7 +626,6 @@ export const projects: Project[] = [
     name: 'VIP PUPR Bendungan',
     category: 'interactive',
     client: 'Kompas, PUPR',
-    featured: true,
     summary: "An illustrated explainer on Indonesia's dams, water, and power.",
     overview:
       "An illustrated Visual Interactive explainer on Indonesia's dams. Friendly visuals and interactive maps show how dams support water, power, and communities.",
@@ -528,7 +659,12 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((project) => project.featured);
+const featuredOrder = ['bunwrite', 'charlie-system', 'one-portal-cms', 'applypilot'];
+
+export const featuredProjects = featuredOrder.flatMap((slug) => {
+  const project = projects.find((item) => item.slug === slug && item.featured);
+  return project ? [project] : [];
+});
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

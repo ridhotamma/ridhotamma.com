@@ -1,0 +1,9 @@
+/* Hallmark · project screenshot overlay · see src/styles/global.css */
+
+.project-screenshot__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-shot-overlay);
+  pointer-events: none;
+}

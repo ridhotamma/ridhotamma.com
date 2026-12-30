@@ -1,3 +1,5 @@
+import { Stat } from '~/components/motion/Stat';
+import { RevealGroup, RevealItem, RevealOnView, RevealText } from '~/components/motion/Reveal';
 import { JsonLd } from '~/components/ui/JsonLd';
 import { PageHero } from '~/components/ui/PageHero';
 import { PillButton } from '~/components/ui/PillButton';
@@ -47,86 +49,87 @@ export function AboutPage() {
       />
 
       <section className="band band--cream about-story" aria-labelledby="story-title">
-        <div className="container about-story__grid">
+        <RevealGroup className="container about-story__grid">
           <div className="about-story__copy">
-            <h2 id="story-title" className="section-title">
+            <RevealText as="h2" id="story-title" className="section-title">
               Five years in, still curious.
-            </h2>
+            </RevealText>
             {profile.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <RevealText as="p" key={paragraph}>
+                {paragraph}
+              </RevealText>
             ))}
           </div>
 
           <dl className="about-facts">
             {trustFacts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
+              <Stat key={fact.label} label={fact.label} value={fact.value} />
             ))}
           </dl>
-        </div>
+        </RevealGroup>
       </section>
 
       <section className="section about-principles" aria-labelledby="principles-title">
-        <div className="container">
+        <RevealGroup className="container">
           <div className="section-head about-principles__head">
-            <h2 id="principles-title" className="section-title">
+            <RevealText as="h2" id="principles-title" className="section-title">
               Four habits you&rsquo;ll notice fast.
-            </h2>
+            </RevealText>
           </div>
 
           <ul className="principles-list">
             {principles.map((principle) => (
-              <li className="principle-row" key={principle.title}>
+              <RevealOnView as="li" className="principle-row" key={principle.title}>
                 <h3 className="item-title principle-row__title">{principle.title}</h3>
                 <p>{principle.body}</p>
-              </li>
+              </RevealOnView>
             ))}
           </ul>
-        </div>
+        </RevealGroup>
       </section>
 
       <section className="section about-toolkit" aria-labelledby="toolkit-title">
-        <div className="container about-toolkit__grid">
+        <RevealGroup className="container about-toolkit__grid">
           <div className="about-toolkit__intro">
-            <h2 id="toolkit-title" className="section-title">
+            <RevealText as="h2" id="toolkit-title" className="section-title">
               Tools behind the work
-            </h2>
-            <p className="small about-toolkit__note">
+            </RevealText>
+            <RevealText as="p" className="small about-toolkit__note">
               Chosen to fit the team and the job. If your stack is different, I pick things up
               quickly.
-            </p>
+            </RevealText>
           </div>
 
           <dl className="about-toolkit__rows">
             {toolkit.map((group) => (
-              <div className="toolkit-row" key={group.group}>
+              <RevealOnView className="toolkit-row" key={group.group}>
                 <dt>{group.group}</dt>
                 <dd>{group.items.join(', ')}</dd>
-              </div>
+              </RevealOnView>
             ))}
           </dl>
-        </div>
+        </RevealGroup>
       </section>
 
       <section className="band band--lime about-cta" aria-labelledby="about-cta-title">
-        <div className="container about-cta__inner">
+        <RevealGroup className="container about-cta__inner">
           <div>
-            <h2 id="about-cta-title" className="section-title">
+            <RevealText as="h2" id="about-cta-title" className="section-title">
               Bring me the messy part.
-            </h2>
-            <p>Tell me what&rsquo;s stuck. I&rsquo;ll tell you if I can help.</p>
+            </RevealText>
+            <RevealText as="p">
+              Tell me what&rsquo;s stuck. I&rsquo;ll tell you if I can help.
+            </RevealText>
           </div>
-          <div className="about-cta__actions">
+          <RevealItem className="about-cta__actions">
             <PillLink to="/contact" className="pill--responsive">
               Start a conversation
             </PillLink>
             <PillLink to="/projects" tone="outline" className="pill--responsive">
               See the work
             </PillLink>
-          </div>
-        </div>
+          </RevealItem>
+        </RevealGroup>
       </section>
     </main>
   );

@@ -1,7 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { RevealOnView } from '~/components/motion/Reveal';
 import { getCategoryLabel, type Project } from '~/content/projects';
-import { ProjectImage } from '~/components/ui/ProjectImage';
+import { ProjectScreenshot } from '~/components/ui/ProjectScreenshot';
 import '~/components/ui/ProjectCard.css';
 
 type ProjectCardProps = {
@@ -13,11 +15,23 @@ type ProjectCardProps = {
 const defaultSizes = '(max-width: 780px) calc(100vw - 48px), (max-width: 1200px) 46vw, 544px';
 
 export function ProjectCard({ project, priority = false, sizes = defaultSizes }: ProjectCardProps) {
+  const [hovered, setHovered] = useState(false);
+
   return (
-    <article className="project-card">
-      <div className="project-card__media">
-        <ProjectImage project={project} sizes={sizes} priority={priority} />
-      </div>
+    <RevealOnView
+      as="article"
+      className="project-card"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <ProjectScreenshot
+        project={project}
+        sizes={sizes}
+        priority={priority}
+        className="project-card__media"
+        logoClassName="project-logo--card"
+        hovered={hovered}
+      />
 
       <div className="project-card__body">
         <div className="project-card__text">
@@ -41,6 +55,6 @@ export function ProjectCard({ project, priority = false, sizes = defaultSizes }:
           aria-hidden="true"
         />
       </div>
-    </article>
+    </RevealOnView>
   );
 }

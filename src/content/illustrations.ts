@@ -33,7 +33,7 @@ export const illustrations: Record<IllustrationName, IllustrationMeta> = {
   'hero-about': {
     width: 560,
     height: 560,
-    alt: 'Line illustration of a certificate and a ribbon badge with a check mark',
+    alt: 'Line illustration of four puzzle pieces with the bottom-right piece about to connect',
   },
   'hero-contact': {
     width: 560,

@@ -2,7 +2,8 @@ import Snackbar from '@mui/material/Snackbar';
 import TextField from '@mui/material/TextField';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
-import { useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { RevealGroup, RevealItem, RevealText } from '~/components/motion/Reveal';
 import { JsonLd } from '~/components/ui/JsonLd';
 import { PageHero } from '~/components/ui/PageHero';
 import { PillButton } from '~/components/ui/PillButton';
@@ -21,7 +22,20 @@ type FormErrors = {
   message?: string;
 };
 
+type CopyFeedback = 'idle' | 'copied' | 'failed';
+
 const projectTypeLabels = projectTypes.map((type) => type.label);
+
+/** Service rows that have no matching chip fall back to a sensible option. */
+const topicAliases: Record<string, string> = {
+  'UI/UX design': 'Something else',
+};
+
+function resolveTopic(topic?: string): string | null {
+  if (!topic) return null;
+  if (projectTypeLabels.includes(topic as (typeof projectTypeLabels)[number])) return topic;
+  return topicAliases[topic] ?? null;
+}
 
 const emptySubscribe = () => () => {};
 
@@ -66,12 +80,7 @@ function buildMailto({
 
 export function ContactPage({ initialTopic }: ContactPageProps) {
   const hydrated = useHydrated();
-  const requestedTopic =
-    hydrated &&
-    initialTopic &&
-    projectTypeLabels.includes(initialTopic as (typeof projectTypeLabels)[number])
-      ? initialTopic
-      : null;
+  const requestedTopic = hydrated ? resolveTopic(initialTopic) : null;
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -79,13 +88,34 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [toast, setToast] = useState<string | null>(null);
+  const [copyFeedback, setCopyFeedback] = useState<CopyFeedback>('idle');
+  const copyResetRef = useRef<number | null>(null);
   const projectType = manualType ? manualType.value : requestedTopic;
+
+  useEffect(
+    () => () => {
+      if (copyResetRef.current !== null) window.clearTimeout(copyResetRef.current);
+    },
+    [],
+  );
+
+  const showCopyFeedback = (feedback: Exclude<CopyFeedback, 'idle'>) => {
+    if (copyResetRef.current !== null) window.clearTimeout(copyResetRef.current);
+    setCopyFeedback(feedback);
+    copyResetRef.current = window.setTimeout(
+      () => {
+        copyResetRef.current = null;
+        setCopyFeedback('idle');
+      },
+      feedback === 'copied' ? 2200 : 3600,
+    );
+  };
 
   const handleCopyEmail = async () => {
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
       await navigator.clipboard.writeText(profile.email);
-      setToast(`Email copied: ${profile.email}`);
+      showCopyFeedback('copied');
     } catch {
       try {
         const area = document.createElement('textarea');
@@ -97,13 +127,9 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
         area.select();
         const copied = document.execCommand('copy');
         area.remove();
-        setToast(
-          copied
-            ? `Email copied: ${profile.email}`
-            : `Could not copy automatically. Email: ${profile.email}`,
-        );
+        showCopyFeedback(copied ? 'copied' : 'failed');
       } catch {
-        setToast(`Could not copy automatically. Email: ${profile.email}`);
+        showCopyFeedback('failed');
       }
     }
   };
@@ -161,39 +187,70 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
       />
 
       <section className="contact-section" aria-labelledby="contact-title">
-        <div className="container contact-layout">
+        <RevealGroup className="container contact-layout" stagger={0.06}>
           <aside className="contact-aside" aria-label="Contact details">
             <div className="contact-aside__intro">
-              <h2 id="contact-title" className="section-title">
+              <RevealText as="h2" id="contact-title" className="section-title">
                 Start with a few lines.
-              </h2>
-              <p className="small contact-aside__note">
+              </RevealText>
+              <RevealText as="p" className="small contact-aside__note">
                 This opens a ready-to-send email draft. Nothing is stored here.
-              </p>
+              </RevealText>
             </div>
 
-            <div className="contact-direct">
+            <RevealItem className="contact-direct">
               <p className="small contact-direct__label">Prefer email?</p>
               <a className="contact-email" href={`mailto:${profile.email}`}>
                 {profile.email}
               </a>
               <div className="contact-details__actions">
-                <PillButton tone="outline" onClick={handleCopyEmail}>
-                  Copy email
+                <PillButton
+                  tone="outline"
+                  className="contact-copy"
+                  data-state={copyFeedback}
+                  onClick={handleCopyEmail}
+                >
+                  <span className="contact-copy__labels">
+                    <span
+                      className="contact-copy__label contact-copy__label--idle"
+                      aria-hidden={copyFeedback !== 'idle'}
+                    >
+                      Copy email
+                    </span>
+                    <span
+                      className="contact-copy__label contact-copy__label--copied"
+                      aria-hidden={copyFeedback !== 'copied'}
+                    >
+                      Copied!
+                    </span>
+                    <span
+                      className="contact-copy__label contact-copy__label--failed"
+                      aria-hidden={copyFeedback !== 'failed'}
+                    >
+                      Copy failed
+                    </span>
+                  </span>
                 </PillButton>
+                <span className="visually-hidden" role="status" aria-live="polite">
+                  {copyFeedback === 'copied'
+                    ? 'Email copied to clipboard.'
+                    : copyFeedback === 'failed'
+                      ? 'Could not copy automatically. Select the email address instead.'
+                      : ''}
+                </span>
                 <SocialLinks />
               </div>
-            </div>
+            </RevealItem>
 
-            <p className="small contact-help">
+            <RevealText as="p" className="small contact-help">
               Helpful to include: what is slowing you down, a rough timeline, and links to anything
               that already exists.
-            </p>
+            </RevealText>
           </aside>
 
           <form className="contact-form" onSubmit={handleSubmit} noValidate>
             <div className="contact-form__row">
-              <div className="field">
+              <RevealItem className="field">
                 <label className="field__label" htmlFor="contact-name">
                   Your name *
                 </label>
@@ -211,8 +268,8 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
                   error={Boolean(errors.name)}
                   helperText={errors.name}
                 />
-              </div>
-              <div className="field">
+              </RevealItem>
+              <RevealItem className="field">
                 <label className="field__label" htmlFor="contact-email">
                   Email address *
                 </label>
@@ -231,10 +288,10 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
                   error={Boolean(errors.email)}
                   helperText={errors.email}
                 />
-              </div>
+              </RevealItem>
             </div>
 
-            <div className="contact-form__type">
+            <RevealItem className="contact-form__type">
               <p className="field__label" id="project-type-label">
                 What do you need? (optional)
               </p>
@@ -255,9 +312,9 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
                   Prefilled from the service you tapped. Change it if you like.
                 </p>
               ) : null}
-            </div>
+            </RevealItem>
 
-            <div className="field">
+            <RevealItem className="field">
               <label className="field__label" htmlFor="contact-message">
                 About the project *
               </label>
@@ -276,13 +333,15 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
                 error={Boolean(errors.message)}
                 helperText={errors.message}
               />
-            </div>
+            </RevealItem>
 
-            <PillButton type="submit" className="contact-form__submit">
-              Open email draft
-            </PillButton>
+            <RevealItem className="contact-form__submit-row">
+              <PillButton type="submit" className="contact-form__submit">
+                Open email draft
+              </PillButton>
+            </RevealItem>
           </form>
-        </div>
+        </RevealGroup>
       </section>
 
       <Snackbar
