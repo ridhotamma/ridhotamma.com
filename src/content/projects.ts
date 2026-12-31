@@ -99,7 +99,7 @@ export const projects: Project[] = [
     slug: 'charlie-system',
     name: 'Charlie System',
     category: 'products',
-    client: 'Self-initiated',
+    client: 'Confidential',
     featured: true,
     summary:
       'An Indonesian-language intelligence dashboard for monitoring public events, programs, social media, and national issues.',
