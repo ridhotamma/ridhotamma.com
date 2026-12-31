@@ -477,7 +477,36 @@ export const projects: Project[] = [
     ],
     stack: ['Next.js', 'Shadcn UI', 'Spring Boot'],
     liveUrl: 'https://annajah.my.id',
-    image: imageFor('annajah-orphancare', 'Annajah Orphancare management dashboard'),
+    image: imageFor(
+      'annajah-orphancare',
+      'Annajah Orphancare admin dashboard with resident, caretaker, alumni, and bedroom totals plus donation charts',
+    ),
+    gallery: [
+      {
+        base: '/images/projects/annajah-orphancare-children',
+        width: 2880,
+        height: 1800,
+        alt: 'Annajah Orphancare children list with search, gender and bedroom filters, and account status',
+      },
+      {
+        base: '/images/projects/annajah-orphancare-donations',
+        width: 2880,
+        height: 1800,
+        alt: 'Annajah Orphancare donations list with monetary and goods donations, dates, and receivers',
+      },
+      {
+        base: '/images/projects/annajah-orphancare-events',
+        width: 2880,
+        height: 1800,
+        alt: 'Annajah Orphancare events list with statuses, dates, locations, and organizers',
+      },
+      {
+        base: '/images/projects/annajah-orphancare-bedrooms',
+        width: 2880,
+        height: 1800,
+        alt: 'Annajah Orphancare bedrooms list with room types and occupant counts',
+      },
+    ],
   },
   {
     slug: 'annajah-orphancare-mobile',
