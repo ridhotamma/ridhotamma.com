@@ -102,14 +102,14 @@ export const projects: Project[] = [
     client: 'Confidential',
     featured: true,
     summary:
-      'An Indonesian-language intelligence dashboard for monitoring public events, programs, social media, and national issues.',
+      'An Indonesian-language intelligence dashboard for realtime data retrieval, AI-assisted review, and monitoring of public events, programs, and national issues.',
     overview:
-      'Charlie System brings public open-source information into one monitoring workspace. Teams collect events and documents, verify findings, follow government programs, and turn research into content. Analytics, source health, maps, and role-based access keep the daily monitoring flow readable.',
+      'Charlie System brings public open-source information into one monitoring workspace with realtime data retrieval. Teams collect events and documents, run AI-assisted review and verification, follow government programs, and turn research into AI-generated content. Analytics, source health, maps, and role-based access keep the daily monitoring flow readable.',
     highlights: [
-      'Event and document collection with verification queue',
-      'Issue, region, and program analytics',
-      'Map view, source registry, and health checks',
-      'Content generation for carousels, posts, and short videos',
+      'Realtime data retrieval from public sources and social media',
+      'AI-assisted review and verification queue for incoming findings',
+      'Issue, region, and program analytics, with map view and source health',
+      'AI content generation for carousels, posts, and short videos',
     ],
     stack: ['React', 'TypeScript', 'Bun', 'ElysiaJS', 'Drizzle', 'SQLite', 'MapLibre'],
     image: imageFor(
