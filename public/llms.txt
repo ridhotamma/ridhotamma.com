@@ -17,13 +17,13 @@
 
 ## Selected projects
 - [Bunwrite](https://ridhotamma.com/projects/bunwrite): An Appwrite-compatible backend on Bun, SQLite, and Drizzle with console, realtime, functions, storage, and sites. Stack: Bun, TypeScript, SQLite, Drizzle, PostgreSQL, Docker.
-- [ApplyPilot](https://ridhotamma.com/projects/applypilot): A local-first Chrome extension that turns a job page into a tailored CV and cover letter, with manual apply by design. Stack: WXT, React, TypeScript, Material UI, Chrome MV3, jsPDF.
+- [ApplyPilot](https://ridhotamma.com/projects/applypilot): A local-first Chrome extension that uses AI to turn a job page into a tailored CV and cover letter, with manual apply by design. Stack: WXT, React, TypeScript, Material UI, Chrome MV3, jsPDF.
 - [Charlie System](https://ridhotamma.com/projects/charlie-system): An Indonesian-language intelligence dashboard for realtime data retrieval, AI-assisted review, and monitoring of public events, programs, and national issues. Stack: React, TypeScript, Bun, ElysiaJS, Drizzle, SQLite, MapLibre.
 - [One Portal CMS](https://ridhotamma.com/projects/one-portal-cms): A multi-tenant CMS for running many news portals from one admin. Stack: Next.js, Shadcn UI, Tailwind CSS, TypeScript.
 
 ## All projects
 - [Bunwrite](https://ridhotamma.com/projects/bunwrite): An Appwrite-compatible backend on Bun, SQLite, and Drizzle with console, realtime, functions, storage, and sites. Stack: Bun, TypeScript, SQLite, Drizzle, PostgreSQL, Docker.
-- [ApplyPilot](https://ridhotamma.com/projects/applypilot): A local-first Chrome extension that turns a job page into a tailored CV and cover letter, with manual apply by design. Stack: WXT, React, TypeScript, Material UI, Chrome MV3, jsPDF.
+- [ApplyPilot](https://ridhotamma.com/projects/applypilot): A local-first Chrome extension that uses AI to turn a job page into a tailored CV and cover letter, with manual apply by design. Stack: WXT, React, TypeScript, Material UI, Chrome MV3, jsPDF.
 - [Charlie System](https://ridhotamma.com/projects/charlie-system): An Indonesian-language intelligence dashboard for realtime data retrieval, AI-assisted review, and monitoring of public events, programs, and national issues. Stack: React, TypeScript, Bun, ElysiaJS, Drizzle, SQLite, MapLibre.
 - [Zenwel Marketplace](https://ridhotamma.com/projects/zenwel-marketplace): A wellness marketplace for booking massage, salon, and beauty services. Stack: Nuxt.js, Vue.js, Xendit, REST API.
 - [Narasi Dashboard](https://ridhotamma.com/projects/narasi-dashboard): An events and merchandise dashboard for sales, customers, staff, and marketing. Stack: Vue 2, Element UI, Vuex, ECharts, Vue i18n.

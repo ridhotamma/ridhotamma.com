@@ -71,12 +71,12 @@ export const projects: Project[] = [
     client: 'Self-initiated',
     featured: true,
     summary:
-      'A local-first Chrome extension that turns a job page into a tailored CV and cover letter, with manual apply by design.',
+      'A local-first Chrome extension that uses AI to turn a job page into a tailored CV and cover letter, with manual apply by design.',
     overview:
-      'ApplyPilot reads the job detail page you are viewing and generates a tailored CV/resume and cover letter from your saved profile. Review and edit both, export ATS-friendly PDFs or copy the cover letter text, then upload or paste them yourself. There is no backend, no account, and no auto-fill or auto-submit.',
+      'ApplyPilot reads the job detail page you are viewing and uses AI to extract the role requirements, tailor your CV/resume, and draft a matching cover letter from your saved profile. Review and edit both, run an on-device ATS check for keyword and gap feedback, export PDFs or copy the text, then upload or paste them yourself. There is no backend, no account, and no auto-fill or auto-submit.',
     highlights: [
-      'Job capture on JobStreet, Glints, LinkedIn, Kalibrr, and Indeed',
-      'Tailored CV and cover letter grounded in your profile',
+      'AI reads JobStreet, Glints, LinkedIn, Kalibrr, and Indeed job pages',
+      'AI-tailored CV and cover letter grounded in your profile',
       'On-device ATS check with keyword and gap review',
       'Local history, PDF export, and bring-your-own model key',
     ],
