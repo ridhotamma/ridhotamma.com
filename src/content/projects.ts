@@ -360,14 +360,12 @@ export const projects: Project[] = [
     ],
     stack: ['Next.js', 'Shadcn UI', 'Tailwind CSS', 'TypeScript'],
     liveUrl: 'https://cms.oneportal.id',
-    image: imageFor('one-portal-cms', 'One Portal CMS article management dashboard', wide),
+    image: imageFor(
+      'one-portal-cms',
+      'One Portal CMS admin dashboard with tenant, portal, user, and article totals',
+      wide,
+    ),
     gallery: [
-      {
-        base: '/images/projects/one-portal-cms-dashboard',
-        width: 2880,
-        height: 1624,
-        alt: 'One Portal CMS admin dashboard with tenant, portal, user, and article totals',
-      },
       {
         base: '/images/projects/one-portal-cms-report-portal',
         width: 2880,
