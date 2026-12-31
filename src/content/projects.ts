@@ -361,6 +361,32 @@ export const projects: Project[] = [
     stack: ['Next.js', 'Shadcn UI', 'Tailwind CSS', 'TypeScript'],
     liveUrl: 'https://cms.oneportal.id',
     image: imageFor('one-portal-cms', 'One Portal CMS article management dashboard', wide),
+    gallery: [
+      {
+        base: '/images/projects/one-portal-cms-dashboard',
+        width: 2880,
+        height: 1624,
+        alt: 'One Portal CMS admin dashboard with tenant, portal, user, and article totals',
+      },
+      {
+        base: '/images/projects/one-portal-cms-report-portal',
+        width: 2880,
+        height: 1624,
+        alt: 'One Portal CMS monthly views report for a portal with stat cards and a trend chart',
+      },
+      {
+        base: '/images/projects/one-portal-cms-portals',
+        width: 2880,
+        height: 1624,
+        alt: 'One Portal CMS portal management table with domains, tenants, and statuses',
+      },
+      {
+        base: '/images/projects/one-portal-cms-library',
+        width: 2880,
+        height: 1624,
+        alt: 'One Portal CMS media library with uploaded image assets and file details',
+      },
+    ],
   },
   {
     slug: 'one-portal-frontend',

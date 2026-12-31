@@ -8,7 +8,7 @@ export const profile = {
   url: 'https://ridhotamma.com',
   resumeUrl: 'https://www.cake.me/ridho-tamma',
   githubUrl: 'https://github.com/ridhotamma',
-  linkedinUrl: 'https://www.linkedin.com/in/ridho-tamma/',
+  linkedinUrl: 'https://www.linkedin.com/in/ridhotamma/',
   availability: 'Open to freelance and remote work',
   intro:
     'I build AI workflow automations, rescue vibecoded apps, and design calm, scalable software.',
