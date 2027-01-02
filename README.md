@@ -77,7 +77,7 @@ PORT=8080 bun run start
 │   ├── optimize-images.ts     # 240/480/720/960/1440 AVIF + WebP + JPEG variants
 │   ├── generate-og.ts         # 1200×630 social cards
 │   ├── generate-seo.ts        # sitemap.xml, robots.txt, llms.txt (incl. services)
-│   └── postbuild.ts           # Script-free 404.html, removes build-only /404 route
+│   └── postbuild.ts           # Script-free 404.html, removes /404, defers hydration after first paint
 └── src/
     ├── router.tsx             # Router factory (preload intent, instant scroll restoration)
     ├── server.ts              # Custom Start entry: inlines Emotion critical CSS
@@ -118,6 +118,7 @@ Every route has its own `head()` with title, description, canonical, Open Graph,
 
 - Responsive AVIF/WebP/JPEG screenshots in 240/480/720/960/1440 widths with `srcset`/`sizes`, width/height attributes, lazy loading below the fold, and eager + `fetchpriority="high"` only for LCP visuals; transparent SVG illustrations are tiny and lazy except hero. The wordmark and project logos use responsive PNG variants instead of loading full-size originals.
 - `bun run start` serves the prerendered build with Brotli/gzip compression and cache headers that mirror `public/_headers`; production Netlify deploys get the same caching and compression at the CDN.
+- `scripts/postbuild.ts` strips `modulepreload` hints and delays module hydration by 150ms on every prerendered page, so CSS, fonts, and the hero LCP element paint before JavaScript parsing begins. Static HTML remains fully readable and navigable during that window.
 - One self-hosted latin font (Geist Variable) preloaded with `font-display: swap`.
 - Emotion critical CSS inlined in the prerendered `<head>` via a custom server entry.
 - Framer Motion is tree-shaken and limited to the mobile sidebar and section motion; project cards and rows use flat CSS colour transitions. Section reveals are progressive: prerendered HTML stays visible without JavaScript, below-fold groups and list items arm after hydration, headings reveal word by word, and stats count up with a spring when their row enters view. Every reveal runs once and stays visible on revisit; list items observe themselves with a small shared stagger when several enter together. Above-fold page heads use a short CSS intro (title, lead, actions, illustration) instead of fading the whole page; reduced-motion users see static content and final stat values.
