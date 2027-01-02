@@ -1,57 +1,10 @@
-/* Motion · immediate page-head intro and shared reveal utilities.
- * Above-fold text uses CSS keyframes so it starts with the first paint and
- * stays readable without JavaScript. Scroll-triggered sections are driven by
+/* Motion · shared scroll-reveal utilities.
+ * Hero sections render immediately with no entrance animation so layout and
+ * content are stable on first paint. Scroll-triggered sections are driven by
  * the Framer Motion primitives in src/components/motion/Reveal.tsx.
  */
-
-/* Only transform animates here so the hero stays opaque and eligible for LCP
- * from the first paint instead of being hidden behind an opacity fade. */
-@keyframes intro-rise {
-  from {
-    transform: translateY(14px);
-  }
-
-  to {
-    transform: translateY(0);
-  }
-}
-
-.intro-rise {
-  animation: intro-rise 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--intro-order, 0) * 70ms);
-}
-
-.intro-order-0 {
-  --intro-order: 0;
-}
-
-.intro-order-1 {
-  --intro-order: 1;
-}
-
-.intro-order-2 {
-  --intro-order: 2;
-}
-
-.intro-order-3 {
-  --intro-order: 3;
-}
-
-.intro-order-4 {
-  --intro-order: 4;
-}
-
-.intro-order-5 {
-  --intro-order: 5;
-}
 
 .reveal-word,
 .reveal-inline {
   display: inline-block;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .intro-rise {
-    animation: none !important;
-  }
 }

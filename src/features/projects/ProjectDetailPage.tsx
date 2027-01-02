@@ -38,18 +38,16 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
       <article>
         <header className="detail-head">
           <div className="container">
-            <nav className="breadcrumb intro-rise intro-order-0" aria-label="Breadcrumb">
+            <nav className="breadcrumb" aria-label="Breadcrumb">
               <Link to="/projects">Work</Link>
               <span aria-hidden="true">/</span>
               <span aria-current="page">{category.label}</span>
             </nav>
 
-            <h1 className="display-s detail-head__title intro-rise intro-order-1">
-              {project.name}
-            </h1>
-            <p className="lead detail-head__summary intro-rise intro-order-2">{project.summary}</p>
+            <h1 className="display-s detail-head__title">{project.name}</h1>
+            <p className="lead detail-head__summary">{project.summary}</p>
 
-            <div className="detail-head__actions intro-rise intro-order-3">
+            <div className="detail-head__actions">
               {project.liveUrl ? (
                 <PillButton
                   component="a"
@@ -86,7 +84,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               project={project}
               sizes="(max-width: 1200px) 100vw, 1120px"
               priority
-              className="detail-hero intro-rise intro-order-4"
+              className="detail-hero"
               logoClassName="project-logo--hero"
             />
 
@@ -96,7 +94,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 project={project}
                 image={galleryImage}
                 sizes="(max-width: 1200px) 100vw, 1120px"
-                className="detail-gallery intro-rise intro-order-5"
+                className="detail-gallery"
                 logoClassName="project-logo--hero"
               />
             ))}

@@ -90,7 +90,7 @@ PORT=8080 bun run start
     ├── content/               # services.ts (catalog + detail copy), profile.ts, projects.ts, illustrations.ts
     ├── lib/seo.ts             # Head builder + schema.org JSON-LD builders
     ├── theme/                 # MUI theme + Emotion cache + token mirror
-    └── styles/                # fonts.css, tokens.css, global.css (Hallmark stamp), motion.css (head intros)
+    └── styles/                # fonts.css, tokens.css, global.css (Hallmark stamp), motion.css (reveal utilities)
 ```
 
 ## Editing content
@@ -121,7 +121,7 @@ Every route has its own `head()` with title, description, canonical, Open Graph,
 - `scripts/postbuild.ts` strips `modulepreload` hints and delays module hydration by 150ms on every prerendered page, so CSS, fonts, and the hero LCP element paint before JavaScript parsing begins. Static HTML remains fully readable and navigable during that window.
 - One self-hosted latin font (Geist Variable) preloaded with `font-display: swap`.
 - Emotion critical CSS inlined in the prerendered `<head>` via a custom server entry.
-- Framer Motion is tree-shaken and limited to the mobile sidebar and section motion; project cards and rows use flat CSS colour transitions. Section reveals are progressive: prerendered HTML stays visible without JavaScript, below-fold groups and list items arm after hydration, headings reveal word by word, and stats count up with a spring when their row enters view. Every reveal runs once and stays visible on revisit; list items observe themselves with a small shared stagger when several enter together. Above-fold page heads use a short CSS intro (title, lead, actions, illustration) instead of fading the whole page; reduced-motion users see static content and final stat values.
+- Framer Motion is tree-shaken and limited to the mobile sidebar and section motion; project cards and rows use flat CSS colour transitions. Section reveals are progressive: prerendered HTML stays visible without JavaScript, below-fold groups and list items arm after hydration, headings reveal word by word, and stats count up with a spring when their row enters view. Every reveal runs once and stays visible on revisit; list items observe themselves with a small shared stagger when several enter together. Hero sections render immediately with no entrance transition on every page, including project detail headers and their hero/gallery screenshots; reduced-motion users see static content and final stat values.
 - ToggleButton/form code is code-split to `/contact`; GA4 is deferred until first interaction or 3 s after load.
 - Accessibility: skip link targeting a focusable `<main>`, semantic landmarks, visible instant focus rings, keyboard-operable MUI controls, an inert-backed mobile menu dialog with focus trap and return, labelled fields with required markers and invalid-field focus, reduced-motion support, OS text-scale opt-in (`meta name="text-scale"`), and zero axe-core violations across all 40 audited routes at desktop and mobile, including 150–200% text scaling.
 

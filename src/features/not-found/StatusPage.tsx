@@ -6,9 +6,9 @@ export function NotFoundPage() {
   return (
     <main id="main" tabIndex={-1} className="status-page">
       <div className="container status-page__inner">
-        <h1 className="display-s intro-rise intro-order-0">Page not found.</h1>
-        <p className="lead intro-rise intro-order-1">The link may be old, or the page has moved.</p>
-        <div className="status-page__actions intro-rise intro-order-2">
+        <h1 className="display-s">Page not found.</h1>
+        <p className="lead">The link may be old, or the page has moved.</p>
+        <div className="status-page__actions">
           <PillLink to="/" className="pill--responsive">
             Back home
           </PillLink>
@@ -29,11 +29,9 @@ export function ErrorPage({ onRetry }: ErrorPageProps) {
   return (
     <main id="main" tabIndex={-1} className="status-page">
       <div className="container status-page__inner">
-        <h1 className="display-s intro-rise intro-order-0">Something went wrong.</h1>
-        <p className="lead intro-rise intro-order-1">
-          This page didn&rsquo;t load as expected. Try again.
-        </p>
-        <div className="status-page__actions intro-rise intro-order-2">
+        <h1 className="display-s">Something went wrong.</h1>
+        <p className="lead">This page didn&rsquo;t load as expected. Try again.</p>
+        <div className="status-page__actions">
           <PillButton onClick={onRetry} className="pill--responsive">
             Try again
           </PillButton>
