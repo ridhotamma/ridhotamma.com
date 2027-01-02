@@ -5,7 +5,7 @@ import { PageHero } from '~/components/ui/PageHero';
 import { PillButton } from '~/components/ui/PillButton';
 import { PillLink } from '~/components/ui/PillLink';
 import { principles, profile, toolkit, trustFacts } from '~/content/profile';
-import { breadcrumbSchema, personSchema, profilePageSchema } from '~/lib/seo';
+import { breadcrumbSchema, profilePageSchema } from '~/lib/seo';
 import '~/features/about/AboutPage.css';
 
 export function AboutPage() {
@@ -14,7 +14,6 @@ export function AboutPage() {
       <JsonLd
         data={[
           profilePageSchema(),
-          personSchema(),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
             { name: 'About', path: '/about' },

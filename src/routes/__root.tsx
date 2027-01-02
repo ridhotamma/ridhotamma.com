@@ -6,9 +6,10 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '~/components/layout/SiteFooter';
 import { SiteHeader } from '~/components/layout/SiteHeader';
 import { MotionProvider } from '~/components/motion/MotionProvider';
+import { JsonLd } from '~/components/ui/JsonLd';
 import { PageViewTracker } from '~/components/ui/PageViewTracker';
 import { ErrorPage, NotFoundPage } from '~/features/not-found/StatusPage';
-import { buildSeo } from '~/lib/seo';
+import { buildSeo, siteEntitySchemas } from '~/lib/seo';
 import { emotionCache } from '~/theme/emotion-cache';
 import { muiTheme } from '~/theme/muiTheme';
 import '~/routes/routes.css';
@@ -42,6 +43,13 @@ export const Route = createRootRoute({
       { rel: 'icon', href: '/favicon-32.png', type: 'image/png', sizes: '32x32' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
       { rel: 'manifest', href: '/site.webmanifest' },
+      { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'LLM index' },
+      {
+        rel: 'alternate',
+        type: 'text/plain',
+        href: '/llms-full.txt',
+        title: 'Full site content for LLMs',
+      },
     ],
   }),
   component: RootComponent,
@@ -72,6 +80,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <JsonLd data={siteEntitySchemas()} />
         <CacheProvider value={emotionCache}>
           <ThemeProvider theme={muiTheme}>
             <MotionProvider>

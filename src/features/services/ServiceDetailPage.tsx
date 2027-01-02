@@ -11,7 +11,7 @@ import { trustFacts } from '~/content/profile';
 import { getProjectBySlug } from '~/content/projects';
 import type { ServiceDetail, ServiceSectionKey } from '~/content/services';
 import { ServiceCta } from '~/features/services/ServiceCta';
-import { breadcrumbSchema, serviceSchema } from '~/lib/seo';
+import { breadcrumbSchema, faqPageSchema, serviceSchema, serviceWebPageSchema } from '~/lib/seo';
 import '~/features/services/ServiceDetailPage.css';
 
 function ProblemSection({ service }: { service: ServiceDetail }) {
@@ -194,6 +194,8 @@ export function ServiceDetailPage({ service }: { service: ServiceDetail }) {
       <JsonLd
         data={[
           serviceSchema(service),
+          faqPageSchema(service),
+          serviceWebPageSchema(service),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
             { name: 'Services', path: '/services' },

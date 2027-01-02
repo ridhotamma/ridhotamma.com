@@ -47,6 +47,7 @@ export type ServiceDetail = {
   topic: ProjectTypeLabel;
   metaTitle: string;
   metaDescription: string;
+  keywords: string[];
   heroTitle: string;
   heroLead: string;
   heroArt: IllustrationName;
@@ -90,6 +91,15 @@ export const services: ServiceDetail[] = [
     illustration: 'ai-automation',
     topic: 'AI workflow',
     metaTitle: 'AI Workflow Automation | Ridho Tamma',
+    keywords: [
+      'AI automation service',
+      'AI workflow automation',
+      'business process automation',
+      'AI integration',
+      'internal tools automation',
+      'lead routing automation',
+      'report automation',
+    ],
     metaDescription:
       'Turn repetitive handoffs into AI workflows with clear human checks, useful internal tools, and documentation your team can own.',
     heroTitle: 'Stop being the human API.',
@@ -185,6 +195,16 @@ export const services: ServiceDetail[] = [
     illustration: 'app-rescue',
     topic: 'Vibe code rescue',
     metaTitle: 'Vibe Code Rescue and Cleanup | Ridho Tamma',
+    keywords: [
+      'vibe coding cleanup',
+      'vibe code rescue',
+      'vibecoded app rescue',
+      'AI-built app cleanup',
+      'fix AI-generated app',
+      'app security cleanup',
+      'codebase cleanup',
+      'software rescue',
+    ],
     metaDescription:
       'Turn AI-built prototypes into stable, secure software. I keep what works, fix what is risky, clean the foundation, and hand over a maintainable codebase.',
     heroTitle: 'Rescue the app AI built.',
@@ -280,6 +300,15 @@ export const services: ServiceDetail[] = [
     illustration: 'scalable-systems',
     topic: 'Scalable systems',
     metaTitle: 'Scalable Systems and Architecture | Ridho Tamma',
+    keywords: [
+      'scalable systems',
+      'software architecture',
+      'database design',
+      'API design',
+      'system scalability',
+      'cloud infrastructure',
+      'migration',
+    ],
     metaDescription:
       'Clean data models, API boundaries, and infrastructure that grow without a rewrite. Architecture and migration work shipped in safe slices.',
     heroTitle: 'Grow without rewriting everything.',
@@ -375,6 +404,15 @@ export const services: ServiceDetail[] = [
     illustration: 'maintenance',
     topic: 'System maintenance',
     metaTitle: 'System Maintenance and Support | Ridho Tamma',
+    keywords: [
+      'system maintenance',
+      'software maintenance service',
+      'application maintenance',
+      'bug fixing',
+      'monitoring and alerts',
+      'backup and recovery',
+      'monthly support',
+    ],
     metaDescription:
       'Keep your product healthy after launch with monitoring, fixes, upgrades, backups, and steady improvements from one senior engineer.',
     heroTitle: 'Keep it running. Keep it improving.',
@@ -470,6 +508,16 @@ export const services: ServiceDetail[] = [
     illustration: 'full-stack',
     topic: 'Full-stack build',
     metaTitle: 'Full-Stack Software Engineering | Ridho Tamma',
+    keywords: [
+      'full-stack software engineering',
+      'full-stack developer',
+      'freelance full-stack engineer',
+      'SaaS development',
+      'web app development',
+      'API development',
+      'React developer',
+      'Bun developer',
+    ],
     metaDescription:
       'Full-stack product development from one senior engineer: React, Vue, Next.js, TanStack, Bun, Node, Python, Java, PostgreSQL, and Docker.',
     heroTitle: 'One builder. The whole product.',
@@ -565,6 +613,16 @@ export const services: ServiceDetail[] = [
     illustration: 'roblox',
     topic: 'Roblox game dev',
     metaTitle: 'Roblox Game Development | Ridho Tamma',
+    keywords: [
+      'Roblox game development',
+      'Roblox developer',
+      'Roblox scripting',
+      'Roblox gameplay systems',
+      'Roblox backend',
+      'Roblox DataStore',
+      'R6 avatar',
+      'Roblox game systems',
+    ],
     metaDescription:
       'Roblox game development from a senior software engineer: playable gameplay loops, inventories, saves, economy systems, UI, backend, and updates.',
     heroTitle: 'From idea to playable world.',

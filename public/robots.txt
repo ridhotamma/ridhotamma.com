@@ -1,5 +1,45 @@
 # Ridho Tamma — Senior Software Engineer
+# All pages, services, projects, and contact details are open to search engines and AI agents.
+# Machine-readable indexes: https://ridhotamma.com/llms.txt and https://ridhotamma.com/llms-full.txt
+
 User-agent: *
+Allow: /
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+User-agent: BaiduSpider
+User-agent: Yeti
+Allow: /
+
+# AI assistants, answer engines, and model crawlers
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+User-agent: Bravebot
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: Bytespider
+User-agent: MistralAI-User
+User-agent: YouBot
+User-agent: PetalBot
 Allow: /
 
 Sitemap: https://ridhotamma.com/sitemap.xml

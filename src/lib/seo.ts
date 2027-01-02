@@ -1,6 +1,6 @@
 import { getCategoryLabel, type Project } from '~/content/projects';
 import { profile } from '~/content/profile';
-import type { ServiceDetail } from '~/content/services';
+import { services, type ServiceDetail } from '~/content/services';
 
 export const SITE_URL = profile.url;
 export const SITE_NAME = profile.name;
@@ -75,6 +75,19 @@ export function buildSeo({
 
 const personId = `${SITE_URL}/#person`;
 const websiteId = `${SITE_URL}/#website`;
+const professionalServiceId = `${SITE_URL}/#professional-service`;
+
+const postalAddress = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Karawang',
+  addressRegion: 'West Java',
+  addressCountry: 'ID',
+};
+
+const areaServed = [
+  { '@type': 'Country', name: 'Indonesia' },
+  { '@type': 'Place', name: 'Worldwide (remote)' },
+];
 
 export function personSchema(): Record<string, unknown> {
   return {
@@ -87,23 +100,29 @@ export function personSchema(): Record<string, unknown> {
     jobTitle: profile.role,
     description:
       'Ridho Tamma is a senior software engineer in Karawang, Indonesia, building AI workflows, rescuing vibecoded apps, scaling and maintaining systems, and building full-stack software and Roblox games.',
-    email: `mailto:${profile.email}`,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Karawang',
-      addressRegion: 'West Java',
-      addressCountry: 'ID',
+    email: profile.email,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'Project enquiries',
+      email: profile.email,
+      url: absoluteUrl('/contact'),
     },
+    address: postalAddress,
     knowsAbout: [
       'Software Engineering',
       'Problem Solving',
+      'AI Automation Service',
       'AI Workflow Automation',
       'AI Integration',
+      'Vibe Coding Cleanup',
+      'Vibe Code Rescue',
+      'AI-Built App Cleanup',
       'Software Architecture',
       'Application Modernization',
       'System Maintenance',
       'Full-Stack Development',
       'Roblox Game Development',
+      'Roblox Scripting',
       'UI/UX Design',
       'TypeScript',
       'React',
@@ -132,6 +151,83 @@ export function websiteSchema(): Record<string, unknown> {
       'Portfolio of Ridho Tamma, a senior software engineer building AI workflows, rescued apps, scalable systems, maintenance plans, full-stack products, and Roblox games.',
     inLanguage: 'en',
     publisher: { '@id': personId },
+    about: { '@id': professionalServiceId },
+  };
+}
+
+/**
+ * Sitewide business entity with an OfferCatalog of every service.
+ * Keeps the person, location, contact email, and service list explicit for
+ * search engines and AI answer engines on every page.
+ */
+export function professionalServiceSchema(
+  items: ServiceDetail[] = services,
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': professionalServiceId,
+    name: `${profile.name} — Software Engineering Services`,
+    description:
+      'Ridho Tamma provides AI workflow automation, vibe coding cleanup and vibe code rescue, scalable systems, system maintenance, full-stack software engineering, and Roblox game development for clients in Indonesia and remotely worldwide.',
+    url: SITE_URL,
+    image: absoluteUrl(DEFAULT_OG_IMAGE),
+    logo: absoluteUrl('/icon-512.png'),
+    email: profile.email,
+    founder: { '@id': personId },
+    employee: { '@id': personId },
+    address: postalAddress,
+    areaServed,
+    sameAs: [profile.githubUrl, profile.linkedinUrl, profile.resumeUrl],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'Project enquiries',
+      email: profile.email,
+      url: absoluteUrl('/contact'),
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Software engineering services',
+      itemListElement: items.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          '@id': `${absoluteUrl(`/services/${service.slug}`)}#service`,
+          name: service.title,
+          serviceType: service.title,
+          description: service.metaDescription,
+          url: absoluteUrl(`/services/${service.slug}`),
+        },
+      })),
+    },
+  };
+}
+
+/** The shared Person + WebSite + ProfessionalService graph rendered by the root document. */
+export function siteEntitySchemas(): Array<Record<string, unknown>> {
+  return [personSchema(), websiteSchema(), professionalServiceSchema()];
+}
+
+export function homePageSchema(): Record<string, unknown> {
+  const url = absoluteUrl('/');
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: `${profile.name} | ${profile.role}`,
+    description:
+      'Senior software engineer in Karawang, Indonesia. I build AI workflows, rescue vibecoded apps, scale systems, and ship full-stack software and Roblox games.',
+    isPartOf: { '@id': websiteId },
+    about: [{ '@id': personId }, { '@id': professionalServiceId }],
+    mainEntity: { '@id': professionalServiceId },
+    inLanguage: 'en',
+    primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(DEFAULT_OG_IMAGE) },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.hero__title', '.hero__lead'],
+    },
   };
 }
 
@@ -182,7 +278,12 @@ export function projectsCollectionSchema(items: Project[]): Record<string, unkno
     description: `All ${items.length} projects shipped by Ridho Tamma across SaaS, commerce tools, websites, and interactive editorial.`,
     url: absoluteUrl('/projects'),
     isPartOf: { '@id': websiteId },
-    about: { '@id': personId },
+    about: [{ '@id': personId }, { '@id': professionalServiceId }],
+    inLanguage: 'en',
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.hero__title', '.hero__lead'],
+    },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: items.length,
@@ -202,10 +303,16 @@ export function profilePageSchema(): Record<string, unknown> {
     '@type': 'ProfilePage',
     '@id': `${SITE_URL}/about#page`,
     name: `About ${profile.name}`,
+    description: `${profile.name} is a ${profile.role} based in ${profile.location}. ${profile.about.join(' ')}`,
     url: absoluteUrl('/about'),
     isPartOf: { '@id': websiteId },
-    about: { '@id': personId },
+    about: [{ '@id': personId }, { '@id': professionalServiceId }],
     mainEntity: { '@id': personId },
+    inLanguage: 'en',
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.hero__title', '.hero__lead'],
+    },
   };
 }
 
@@ -215,9 +322,22 @@ export function contactPageSchema(): Record<string, unknown> {
     '@type': 'ContactPage',
     '@id': `${SITE_URL}/contact#page`,
     name: `Contact ${profile.name}`,
+    description: `Contact ${profile.name} by email at ${profile.email} for AI workflow automation, vibe coding cleanup, scalable systems, system maintenance, full-stack software engineering, and Roblox game development.`,
     url: absoluteUrl('/contact'),
     isPartOf: { '@id': websiteId },
     about: { '@id': personId },
+    mainEntity: {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.name,
+      email: profile.email,
+      url: SITE_URL,
+    },
+    inLanguage: 'en',
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.hero__title', '.contact-email'],
+    },
   };
 }
 
@@ -232,8 +352,68 @@ export function serviceSchema(service: ServiceDetail): Record<string, unknown> {
     serviceType: service.title,
     description: service.metaDescription,
     url,
-    provider: { '@id': personId },
+    keywords: service.keywords.join(', '),
+    provider: {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.name,
+      url: SITE_URL,
+      email: profile.email,
+    },
+    areaServed,
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: absoluteUrl('/contact'),
+      serviceLocation: { '@type': 'Place', name: 'Remote / worldwide' },
+    },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
     isPartOf: { '@id': websiteId },
+  };
+}
+
+export function faqPageSchema(service: ServiceDetail): Record<string, unknown> {
+  const url = absoluteUrl(`/services/${service.slug}`);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    url,
+    name: `${service.faq.title} — ${service.title}`,
+    description: service.metaDescription,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': `${url}#service` },
+    inLanguage: 'en',
+    mainEntity: service.faq.items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function serviceWebPageSchema(service: ServiceDetail): Record<string, unknown> {
+  const url = absoluteUrl(`/services/${service.slug}`);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: service.metaTitle,
+    description: service.metaDescription,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': `${url}#service` },
+    mainEntity: { '@id': `${url}#service` },
+    inLanguage: 'en',
+    primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(DEFAULT_OG_IMAGE) },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.hero__title', '.hero__lead', '.service-faq__item dd'],
+    },
   };
 }
 
@@ -247,7 +427,12 @@ export function servicesCollectionSchema(items: ServiceDetail[]): Record<string,
       'AI workflow automation, vibe code rescue, scalable systems, system maintenance, full-stack engineering, and Roblox game development.',
     url: absoluteUrl('/services'),
     isPartOf: { '@id': websiteId },
-    about: { '@id': personId },
+    about: [{ '@id': personId }, { '@id': professionalServiceId }],
+    inLanguage: 'en',
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.hero__title', '.hero__lead'],
+    },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: items.length,

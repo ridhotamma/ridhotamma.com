@@ -10,13 +10,13 @@ import { ServiceList } from '~/components/ui/ServiceList';
 import { profile, rescueStory, trustFacts } from '~/content/profile';
 import { featuredProjects, projects } from '~/content/projects';
 import { services } from '~/content/services';
-import { personSchema, websiteSchema } from '~/lib/seo';
+import { homePageSchema } from '~/lib/seo';
 import '~/features/home/HomePage.css';
 
 export function HomePage() {
   return (
     <main id="main" tabIndex={-1}>
-      <JsonLd data={[personSchema(), websiteSchema()]} />
+      <JsonLd data={[homePageSchema()]} />
 
       <PageHero
         as="section"
