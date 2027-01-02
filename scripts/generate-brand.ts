@@ -44,6 +44,8 @@ async function renderMark(size: number): Promise<Buffer> {
 
 const mark256 = await renderMark(256);
 await writeFile(resolve(brandDir, 'r-mark.png'), mark256);
+await writeFile(resolve(brandDir, 'r-mark-64.png'), await renderMark(64));
+await writeFile(resolve(brandDir, 'r-mark-128.png'), await renderMark(128));
 
 async function iconTile(size: number, markRatio: number): Promise<Buffer> {
   const glyphSize = Math.round(size * markRatio);
@@ -98,14 +100,18 @@ const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" 
 await writeFile(resolve(publicDir, 'favicon.svg'), faviconSvg);
 
 const webmanifest = {
+  id: '/',
   name: 'Ridho Tamma — Software Engineer',
   short_name: 'Ridho Tamma',
   description:
     'Portfolio of Ridho Tamma, a software engineer and full-stack developer based in Karawang, Indonesia.',
+  lang: 'en',
+  dir: 'ltr',
   start_url: '/',
+  scope: '/',
   display: 'standalone',
   background_color: '#ffffff',
-  theme_color: '#0d0d0d',
+  theme_color: '#ffffff',
   icons: [
     { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

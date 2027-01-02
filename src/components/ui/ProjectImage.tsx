@@ -9,7 +9,7 @@ type ProjectImageProps = {
   image?: ProjectImageData;
 };
 
-const widths = [480, 960, 1440] as const;
+const widths = [240, 480, 720, 960, 1440] as const;
 
 function srcSet(base: string, extension: 'avif' | 'webp' | 'jpg'): string {
   return widths.map((width) => `${base}-${width}.${extension} ${width}w`).join(', ');
@@ -40,7 +40,7 @@ export function ProjectImage({
         height={media.height}
         alt={media.alt || `${project.name} screenshot`}
         loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : 'auto'}
+        fetchPriority={priority ? 'high' : undefined}
         decoding="async"
       />
     </picture>

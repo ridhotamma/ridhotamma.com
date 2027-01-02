@@ -17,12 +17,12 @@ export function SocialLinks() {
     <ul className="social-links">
       {links.map(({ label, href, Icon, external }) => (
         <li key={label}>
-          <Tooltip title={label} arrow enterDelay={800} enterNextDelay={800}>
-            <motion.span
-              className="social-links__item"
-              whileTap={{ scale: 0.92 }}
-              transition={{ duration: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            >
+          <motion.span
+            className="social-links__item"
+            whileTap={{ scale: 0.92 }}
+            transition={{ duration: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Tooltip title={label} arrow enterDelay={800} enterNextDelay={800}>
               <IconButton
                 component="a"
                 href={href}
@@ -36,10 +36,10 @@ export function SocialLinks() {
                 }
                 {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >
-                <Icon size={18} />
+                <Icon size={18} aria-hidden="true" />
               </IconButton>
-            </motion.span>
-          </Tooltip>
+            </Tooltip>
+          </motion.span>
         </li>
       ))}
     </ul>

@@ -13,7 +13,7 @@ import '~/features/services/ServicesPage.css';
 
 export function ServicesPage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <JsonLd
         data={[
           servicesCollectionSchema(services),

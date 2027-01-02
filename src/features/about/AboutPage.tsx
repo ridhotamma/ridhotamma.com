@@ -10,7 +10,7 @@ import '~/features/about/AboutPage.css';
 
 export function AboutPage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <JsonLd
         data={[
           profilePageSchema(),
@@ -23,11 +23,7 @@ export function AboutPage() {
       />
 
       <PageHero
-        title={
-          <>
-            Engineer by trade, <span className="nowrap">problem-solver</span> by habit.
-          </>
-        }
+        title="Engineer by trade, problem-solver by habit."
         lead="Senior software engineer in Karawang, Indonesia, solving messy problems with calm software."
         illustration="hero-about"
         actions={

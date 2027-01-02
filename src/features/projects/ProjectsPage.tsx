@@ -30,7 +30,7 @@ export function ProjectsPage() {
   );
 
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <JsonLd
         data={[
           projectsCollectionSchema(projects),
@@ -74,7 +74,7 @@ export function ProjectsPage() {
             </RevealItem>
           </RevealGroup>
           <div className="project-list">
-            {projects.map((project, index) => {
+            {projects.map((project) => {
               const visible = filter === 'all' || project.category === filter;
               return (
                 <RevealOnView className="project-cell" key={project.slug} hidden={!visible}>
@@ -86,7 +86,6 @@ export function ProjectsPage() {
                     <ProjectScreenshot
                       project={project}
                       sizes="(max-width: 640px) 112px, 176px"
-                      priority={index < 3}
                       className="project-row__media"
                       logoClassName="project-logo--row"
                     />

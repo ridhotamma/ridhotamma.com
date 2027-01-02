@@ -14,7 +14,7 @@ import { projects, type ProjectImage } from '../src/content/projects';
 const root = resolve(import.meta.dir, '..');
 const sourceDir = resolve(root, 'media/source/images');
 const outputDir = resolve(root, 'public/images/projects');
-const widths = [480, 960, 1440] as const;
+const widths = [240, 480, 720, 960, 1440] as const;
 
 await rm(outputDir, { recursive: true, force: true });
 await mkdir(outputDir, { recursive: true });

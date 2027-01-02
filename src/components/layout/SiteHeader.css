@@ -12,7 +12,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-lg);
-  height: var(--header-height);
+  min-height: var(--header-height);
+  padding-block: var(--space-xxs);
 }
 
 .site-nav {
@@ -93,7 +94,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-height);
+  gap: var(--space-xs);
+  min-height: var(--header-height);
+  padding-block: var(--space-xxs);
 }
 
 .mobile-menu__nav {
@@ -142,6 +145,10 @@
 }
 
 @media (max-width: 560px) {
+  .site-header__inner {
+    gap: var(--space-xs);
+  }
+
   .site-header__talk {
     display: none;
   }

@@ -181,8 +181,8 @@ export const muiTheme = createTheme({
       },
       styleOverrides: {
         root: {
-          minHeight: 44,
-          padding: '0 var(--space-md)',
+          minHeight: 48,
+          padding: 'var(--space-xs) var(--space-md)',
           border: '1px solid var(--color-muted)',
           borderRadius: 'var(--radius-pill)',
           backgroundColor: 'var(--color-canvas)',
@@ -192,8 +192,9 @@ export const muiTheme = createTheme({
           fontWeight: fontWeights.medium,
           lineHeight: 1.4,
           letterSpacing: 0,
+          textAlign: 'center',
           textTransform: 'none',
-          whiteSpace: 'nowrap',
+          whiteSpace: 'normal',
           transition:
             'background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out)',
           '&:hover': {

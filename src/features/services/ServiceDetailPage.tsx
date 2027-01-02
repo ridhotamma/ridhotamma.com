@@ -190,7 +190,7 @@ export function ServiceDetailPage({ service }: { service: ServiceDetail }) {
   const path = `/services/${service.slug}`;
 
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <JsonLd
         data={[
           serviceSchema(service),

@@ -15,7 +15,7 @@ import '~/features/home/HomePage.css';
 
 export function HomePage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <JsonLd data={[personSchema(), websiteSchema()]} />
 
       <PageHero
@@ -55,8 +55,8 @@ export function HomePage() {
           </div>
 
           <div className="work-grid">
-            {featuredProjects.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} priority={index < 2} />
+            {featuredProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
         </RevealGroup>

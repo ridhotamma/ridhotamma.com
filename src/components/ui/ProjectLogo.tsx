@@ -12,9 +12,17 @@ type ProjectLogoProps = {
   className?: string;
 };
 
+const logoSizes: Record<string, string> = {
+  'project-logo--row': '(max-width: 760px) 14px, 20px',
+  'project-logo--card': '(max-width: 560px) 20px, 26px',
+  'project-logo--hero': '(max-width: 640px) 24px, 34px',
+  'project-logo--thumb': '14px',
+};
+
 export function ProjectLogo({ slug, name, className }: ProjectLogoProps) {
   const logo = getProjectLogo(slug);
   const classes = clsx('project-logo', !logo && 'project-logo--icon', className);
+  const sizeClass = className?.split(' ').find((item) => item in logoSizes);
 
   if (!logo) {
     return (
@@ -26,9 +34,20 @@ export function ProjectLogo({ slug, name, className }: ProjectLogoProps) {
     );
   }
 
+  const base = logo.src.replace(/\.png$/, '');
+  const srcSet = `${base}-40.png 40w, ${base}-48.png 48w, ${logo.src} 80w`;
+
   return (
     <span className={classes}>
-      <img src={logo.src} alt={`${logo.label} logo`} decoding="async" />
+      <img
+        src={logo.src}
+        srcSet={srcSet}
+        sizes={sizeClass ? logoSizes[sizeClass] : '34px'}
+        alt={`${logo.label} logo`}
+        width={80}
+        height={80}
+        decoding="async"
+      />
     </span>
   );
 }

@@ -16,7 +16,7 @@ import '~/routes/routes.css';
 const defaultSeo = buildSeo({
   title: 'Ridho Tamma | Senior Software Engineer',
   description:
-    'Senior software engineer in Karawang, Indonesia, building AI workflows, rescuing vibecoded apps, scaling systems, maintaining products, and building full-stack software and Roblox games.',
+    'Senior software engineer in Karawang, Indonesia. I build AI workflows, rescue vibecoded apps, scale systems, and ship full-stack software and Roblox games.',
   path: '/',
 });
 
@@ -24,7 +24,8 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
+      { name: 'text-scale', content: 'scale' },
       { name: 'theme-color', content: '#ffffff' },
       ...defaultSeo.meta,
     ],

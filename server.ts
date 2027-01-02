@@ -1,5 +1,7 @@
-import { stat } from 'node:fs/promises';
+import type { Buffer } from 'node:buffer';
+import { readFile, stat } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
+import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
 
 /**
  * Production static server for the prerendered portfolio.
@@ -51,14 +53,57 @@ async function resolvePath(pathname: string): Promise<{ file: string; status: nu
 function cacheControl(file: string): string {
   if (file.endsWith('.html')) return 'public, max-age=0, must-revalidate';
   if (file.includes(`${sep}assets${sep}`)) return 'public, max-age=31536000, immutable';
-  if (
-    file.includes(`${sep}fonts${sep}`) ||
-    file.includes(`${sep}images${sep}`) ||
-    file.includes(`${sep}brand${sep}`)
-  ) {
+  if (file.includes(`${sep}fonts${sep}`) || file.includes(`${sep}images${sep}`)) {
     return 'public, max-age=31536000, immutable';
   }
+  if (
+    file.includes(`${sep}brand${sep}`) ||
+    file.includes(`${sep}logos${sep}`) ||
+    file.includes(`${sep}illustrations${sep}`) ||
+    file.includes(`${sep}og${sep}`)
+  ) {
+    return 'public, max-age=604800';
+  }
   return 'public, max-age=3600';
+}
+
+const compressibleExtensions = new Set([
+  '.html',
+  '.css',
+  '.js',
+  '.mjs',
+  '.json',
+  '.svg',
+  '.xml',
+  '.txt',
+  '.webmanifest',
+]);
+
+type EncodedAsset = { encoding: 'br' | 'gzip'; body: Buffer };
+const encodedCache = new Map<string, EncodedAsset>();
+
+async function encodedAsset(file: string, encoding: 'br' | 'gzip'): Promise<EncodedAsset> {
+  const cacheKey = `${file}:${encoding}`;
+  const cached = encodedCache.get(cacheKey);
+  if (cached) return cached;
+
+  const source = await readFile(file);
+  const body =
+    encoding === 'br'
+      ? brotliCompressSync(source, {
+          params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 5 },
+        })
+      : gzipSync(source, { level: 6 });
+  const result = { encoding, body };
+  encodedCache.set(cacheKey, result);
+  return result;
+}
+
+function preferredEncoding(request: Request, file: string): 'br' | 'gzip' | null {
+  const ext = file.slice(file.lastIndexOf('.'));
+  if (!compressibleExtensions.has(ext)) return null;
+  const accept = request.headers.get('accept-encoding') ?? '';
+  return /\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : null;
 }
 
 const notFoundFile = join(distDir, '404.html');
@@ -95,6 +140,18 @@ const server = Bun.serve({
       ...securityHeaders,
       'cache-control': status === 404 ? 'no-cache' : cacheControl(file),
     });
+
+    const encoding = status === 404 ? null : preferredEncoding(request, file);
+    if (encoding) {
+      const asset = await encodedAsset(file, encoding);
+      headers.set('content-encoding', encoding);
+      headers.set('vary', 'Accept-Encoding');
+      headers.set('content-type', Bun.file(file).type);
+      return new Response(request.method === 'HEAD' ? null : new Uint8Array(asset.body), {
+        status,
+        headers,
+      });
+    }
 
     return new Response(request.method === 'HEAD' ? null : Bun.file(file), { status, headers });
   },

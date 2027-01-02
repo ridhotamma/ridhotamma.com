@@ -74,7 +74,7 @@ PORT=8080 bun run start
 ├── media/source/              # Original screenshots + logo source (not deployed)
 ├── scripts/
 │   ├── generate-brand.ts      # Monogram, favicons, app icons, webmanifest
-│   ├── optimize-images.ts     # 480/960/1440 AVIF + WebP + JPEG variants
+│   ├── optimize-images.ts     # 240/480/720/960/1440 AVIF + WebP + JPEG variants
 │   ├── generate-og.ts         # 1200×630 social cards
 │   ├── generate-seo.ts        # sitemap.xml, robots.txt, llms.txt (incl. services)
 │   └── postbuild.ts           # Script-free 404.html, removes build-only /404 route
@@ -101,7 +101,7 @@ PORT=8080 bun run start
 - **Project logo avatars**: square badge over every project screenshot via `src/components/ui/ProjectLogo.tsx` and `src/content/projectLogos.ts` (brand marks in `public/logos/`, Material web icon fallback for the rest)
 - **Illustration sizes and alt text**: `src/content/illustrations.ts`; SVG files live in `public/illustrations/` (560×560 page/service heroes, 420×300 service feature art, 160×160 service row spot icons)
 
-Each project references `/images/projects/<slug>-{480,960,1440}.{avif,webp,jpg}` and `/og/<slug>.jpg`. When adding a project:
+Each project references `/images/projects/<slug>-{240,480,720,960,1440}.{avif,webp,jpg}` and `/og/<slug>.jpg`. When adding a project:
 
 1. Drop the 2880px screenshot in `media/source/images/<slug>.png`.
 2. Add the entry in `src/content/projects.ts`.
@@ -116,12 +116,13 @@ Every route has its own `head()` with title, description, canonical, Open Graph,
 
 ## Performance and accessibility
 
-- Responsive AVIF/WebP/JPEG screenshots with width/height attributes, lazy loading below the fold, eager + `fetchpriority="high"` only for LCP visuals; transparent SVG illustrations are tiny and lazy except hero.
+- Responsive AVIF/WebP/JPEG screenshots in 240/480/720/960/1440 widths with `srcset`/`sizes`, width/height attributes, lazy loading below the fold, and eager + `fetchpriority="high"` only for LCP visuals; transparent SVG illustrations are tiny and lazy except hero. The wordmark and project logos use responsive PNG variants instead of loading full-size originals.
+- `bun run start` serves the prerendered build with Brotli/gzip compression and cache headers that mirror `public/_headers`; production Netlify deploys get the same caching and compression at the CDN.
 - One self-hosted latin font (Geist Variable) preloaded with `font-display: swap`.
 - Emotion critical CSS inlined in the prerendered `<head>` via a custom server entry.
 - Framer Motion is tree-shaken and limited to the mobile sidebar and section motion; project cards and rows use flat CSS colour transitions. Section reveals are progressive: prerendered HTML stays visible without JavaScript, below-fold groups and list items arm after hydration, headings reveal word by word, and stats count up with a spring when their row enters view. Every reveal runs once and stays visible on revisit; list items observe themselves with a small shared stagger when several enter together. Above-fold page heads use a short CSS intro (title, lead, actions, illustration) instead of fading the whole page; reduced-motion users see static content and final stat values.
 - ToggleButton/form code is code-split to `/contact`; GA4 is deferred until first interaction or 3 s after load.
-- Accessibility: skip link, semantic landmarks, visible instant focus rings, keyboard-operable MUI controls, labelled fields with required markers, reduced-motion support, and zero axe-core violations across the main routes at desktop and mobile.
+- Accessibility: skip link targeting a focusable `<main>`, semantic landmarks, visible instant focus rings, keyboard-operable MUI controls, an inert-backed mobile menu dialog with focus trap and return, labelled fields with required markers and invalid-field focus, reduced-motion support, OS text-scale opt-in (`meta name="text-scale"`), and zero axe-core violations across all 40 audited routes at desktop and mobile, including 150–200% text scaling.
 
 ## Deployment
 

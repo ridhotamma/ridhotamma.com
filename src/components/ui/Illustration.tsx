@@ -20,7 +20,7 @@ export function Illustration({ art, className, priority = false, alt }: Illustra
       height={meta.height}
       alt={alt ?? meta.alt}
       loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : 'auto'}
+      fetchPriority={priority ? 'high' : undefined}
       decoding="async"
     />
   );

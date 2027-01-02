@@ -16,7 +16,8 @@ export function Wordmark({ className, onClick, markSize = 30 }: WordmarkProps) {
       aria-label="Ridho Tamma, home"
     >
       <img
-        src="/brand/r-mark.png"
+        src="/brand/r-mark-64.png"
+        srcSet="/brand/r-mark-64.png 1x, /brand/r-mark-128.png 2x"
         alt=""
         width={markSize}
         height={markSize}

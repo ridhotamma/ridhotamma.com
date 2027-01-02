@@ -1,11 +1,15 @@
 {
+  "id": "/",
   "name": "Ridho Tamma — Software Engineer",
   "short_name": "Ridho Tamma",
   "description": "Portfolio of Ridho Tamma, a software engineer and full-stack developer based in Karawang, Indonesia.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#0d0d0d",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/icon-192.png",

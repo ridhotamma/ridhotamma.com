@@ -186,7 +186,7 @@ export const services: ServiceDetail[] = [
     topic: 'Vibe code rescue',
     metaTitle: 'Vibe Code Rescue and Cleanup | Ridho Tamma',
     metaDescription:
-      'Turn AI-built prototypes into stable, secure software. I keep what works, fix what is risky, clean the foundation, and hand over a codebase your team can maintain.',
+      'Turn AI-built prototypes into stable, secure software. I keep what works, fix what is risky, clean the foundation, and hand over a maintainable codebase.',
     heroTitle: 'Rescue the app AI built.',
     heroLead: 'I turn fast prototypes into stable software your team can keep shipping.',
     heroArt: 'service-vibe-rescue',

@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
+import { profile } from '~/content/profile';
 import { getServiceBySlug } from '~/content/services';
 import { ServiceDetailPage } from '~/features/services/ServiceDetailPage';
 import { buildSeo } from '~/lib/seo';
@@ -16,7 +17,7 @@ export const Route = createFileRoute('/services/$slug')({
       title: service.metaTitle,
       description: service.metaDescription,
       path: `/services/${service.slug}`,
-      imageAlt: service.title,
+      imageAlt: `${profile.name}, ${profile.role}`,
     });
   },
   component: ServiceDetailRoute,

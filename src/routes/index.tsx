@@ -7,7 +7,7 @@ export const Route = createFileRoute('/')({
     buildSeo({
       title: 'Ridho Tamma | Senior Software Engineer',
       description:
-        'Senior software engineer in Karawang, Indonesia, building AI workflows, rescuing vibecoded apps, scaling systems, maintaining products, and building full-stack software and Roblox games.',
+        'Senior software engineer in Karawang, Indonesia. I build AI workflows, rescue vibecoded apps, scale systems, and ship full-stack software and Roblox games.',
       path: '/',
       imageAlt: 'Ridho Tamma, Senior Software Engineer',
     }),

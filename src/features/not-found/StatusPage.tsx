@@ -4,7 +4,7 @@ import '~/features/not-found/StatusPage.css';
 
 export function NotFoundPage() {
   return (
-    <main id="main" className="status-page">
+    <main id="main" tabIndex={-1} className="status-page">
       <div className="container status-page__inner">
         <h1 className="display-s intro-rise intro-order-0">Page not found.</h1>
         <p className="lead intro-rise intro-order-1">The link may be old, or the page has moved.</p>
@@ -27,7 +27,7 @@ type ErrorPageProps = {
 
 export function ErrorPage({ onRetry }: ErrorPageProps) {
   return (
-    <main id="main" className="status-page">
+    <main id="main" tabIndex={-1} className="status-page">
       <div className="container status-page__inner">
         <h1 className="display-s intro-rise intro-order-0">Something went wrong.</h1>
         <p className="lead intro-rise intro-order-1">

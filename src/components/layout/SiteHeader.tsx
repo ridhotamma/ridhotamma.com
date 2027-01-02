@@ -39,7 +39,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const closeMenu = () => setOpen(false);
 
   useEffect(() => {
@@ -48,6 +48,13 @@ export function SiteHeader() {
     const menuButton = menuButtonRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    // Keep the page behind the modal menu out of the tab order and accessibility tree.
+    const background = Array.from(
+      document.querySelectorAll<HTMLElement>('.skip-link, .site-header, #main, .site-footer'),
+    );
+    const previousInert = background.map((element) => element.inert);
+    for (const element of background) element.inert = true;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -83,6 +90,9 @@ export function SiteHeader() {
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      background.forEach((element, index) => {
+        element.inert = previousInert[index] ?? false;
+      });
       document.removeEventListener('keydown', onKeyDown);
       desktop.removeEventListener('change', onViewportChange);
       window.clearTimeout(focusTimer);
@@ -140,7 +150,7 @@ export function SiteHeader() {
             }}
           >
             <div className="mobile-menu__scrim" aria-hidden="true" onMouseDown={closeMenu} />
-            <motion.aside
+            <motion.div
               ref={panelRef}
               id="mobile-menu"
               className="mobile-menu__panel"
@@ -195,7 +205,7 @@ export function SiteHeader() {
                   Start a project
                 </PillLink>
               </div>
-            </motion.aside>
+            </motion.div>
           </motion.div>
         ) : null}
       </AnimatePresence>

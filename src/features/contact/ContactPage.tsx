@@ -95,6 +95,9 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
   const [toast, setToast] = useState<string | null>(null);
   const [copyFeedback, setCopyFeedback] = useState<CopyFeedback>('idle');
   const copyResetRef = useRef<number | null>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const messageInputRef = useRef<HTMLTextAreaElement>(null);
   const projectType = manualType ? manualType.value : requestedTopic;
 
   useEffect(
@@ -160,6 +163,12 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setToast('Please fix the highlighted fields.');
+      const firstInvalid = nextErrors.name
+        ? nameInputRef.current
+        : nextErrors.email
+          ? emailInputRef.current
+          : messageInputRef.current;
+      window.requestAnimationFrame(() => firstInvalid?.focus());
       return;
     }
 
@@ -174,7 +183,7 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
   };
 
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <JsonLd
         data={[
           contactPageSchema(),
@@ -253,16 +262,26 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
             </RevealText>
           </aside>
 
-          <form className="contact-form" onSubmit={handleSubmit} noValidate>
+          <form
+            className="contact-form"
+            action={`mailto:${profile.email}`}
+            method="post"
+            encType="text/plain"
+            aria-label="Project enquiry form"
+            onSubmit={handleSubmit}
+            noValidate
+          >
+            <p className="small contact-form__required-note">Fields marked with * are required.</p>
             <div className="contact-form__row">
               <RevealItem className="field">
                 <label className="field__label" htmlFor="contact-name">
-                  Your name *
+                  Your name <span aria-hidden="true">*</span>
                 </label>
                 <TextField
                   id="contact-name"
                   name="name"
                   autoComplete="name"
+                  inputRef={nameInputRef}
                   fullWidth
                   required
                   value={name}
@@ -276,13 +295,22 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
               </RevealItem>
               <RevealItem className="field">
                 <label className="field__label" htmlFor="contact-email">
-                  Email address *
+                  Email address <span aria-hidden="true">*</span>
                 </label>
                 <TextField
                   id="contact-email"
                   name="email"
                   type="email"
                   autoComplete="email"
+                  inputRef={emailInputRef}
+                  slotProps={{
+                    htmlInput: {
+                      inputMode: 'email',
+                      autoCapitalize: 'none',
+                      autoCorrect: 'off',
+                      spellCheck: false,
+                    },
+                  }}
                   fullWidth
                   required
                   value={email}
@@ -321,13 +349,14 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
 
             <RevealItem className="field">
               <label className="field__label" htmlFor="contact-message">
-                About the project *
+                About the project <span aria-hidden="true">*</span>
               </label>
               <TextField
                 id="contact-message"
                 name="message"
                 multiline
                 minRows={5}
+                inputRef={messageInputRef}
                 fullWidth
                 required
                 value={message}

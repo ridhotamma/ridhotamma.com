@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { profile } from '~/content/profile';
 import { ServicesPage } from '~/features/services/ServicesPage';
 import { buildSeo } from '~/lib/seo';
 
@@ -7,9 +8,9 @@ export const Route = createFileRoute('/services/')({
     buildSeo({
       title: 'Services | Ridho Tamma',
       description:
-        'AI workflow automation, vibe code rescue and cleanup, scalable systems, system maintenance, full-stack software engineering, and Roblox game development from Ridho Tamma.',
+        'AI workflow automation, vibe code rescue, scalable systems, system maintenance, full-stack engineering, and Roblox game development from Ridho Tamma.',
       path: '/services',
-      imageAlt: 'Services by Ridho Tamma',
+      imageAlt: `${profile.name}, ${profile.role}`,
     }),
   component: ServicesPage,
 });
