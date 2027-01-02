@@ -15,7 +15,7 @@ export const Route = createFileRoute('/contact')({
     buildSeo({
       title: 'Contact | Ridho Tamma',
       description:
-        'Tell Ridho Tamma what is slowing you down. Get a clear next step for AI workflow automation, vibecoded app cleanup, scalable systems, or UI/UX design.',
+        'Tell Ridho Tamma what is slowing you down. Get a clear next step for AI workflows, vibe code rescue, scalable systems, maintenance, full-stack builds, or Roblox games.',
       path: '/contact',
       imageAlt: 'Contact Ridho Tamma',
     }),

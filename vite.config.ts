@@ -30,6 +30,7 @@ export default defineConfig({
       pages: [
         { path: '/', prerender: { enabled: true, outputPath: '/index.html' } },
         { path: '/projects', prerender: { enabled: true, outputPath: '/projects/index.html' } },
+        { path: '/services', prerender: { enabled: true, outputPath: '/services/index.html' } },
         { path: '/about', prerender: { enabled: true, outputPath: '/about/index.html' } },
         { path: '/contact', prerender: { enabled: true, outputPath: '/contact/index.html' } },
       ],

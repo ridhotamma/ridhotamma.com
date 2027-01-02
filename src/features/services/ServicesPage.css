@@ -1,0 +1,85 @@
+/* Hallmark · services index · genre: modern-minimal · theme: brand (DESIGN.md) · job: hire · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V4 · weakest: E, the index reuses the home service rows so the six offers scan in one calm list */
+/* Hallmark · dismissed 77 · the six-row service index is the page between hero, proof band, and close */
+/* Hallmark · dismissed 54 · every labelled section heading is a RevealText rendered as a real h2 at runtime */
+
+.services-index__head {
+  align-items: baseline;
+}
+
+.services-index__note {
+  margin: 0;
+}
+
+.services-facts__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: var(--space-xxl);
+}
+
+.services-facts__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.services-facts__copy h2 {
+  max-width: 14ch;
+}
+
+.services-facts__copy p {
+  max-width: 46ch;
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.services-facts__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg) var(--space-xl);
+  margin: 0;
+}
+
+.services-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-rule-on-block);
+}
+
+.services-fact dt {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+}
+
+.services-fact dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  letter-spacing: var(--tracking-display-s);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 980px) {
+  .services-facts__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .services-facts__copy h2 {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-facts__list {
+    gap: var(--space-md) var(--space-lg);
+  }
+}

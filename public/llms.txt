@@ -1,19 +1,21 @@
 # Ridho Tamma
 
-> Senior Software Engineer based in Karawang, Indonesia. I build AI workflow automations, rescue vibecoded apps, and design calm, scalable software.
+> Senior Software Engineer based in Karawang, Indonesia. I build AI workflow automations, rescue vibecoded apps, scale and maintain systems, and build full-stack products and Roblox games.
 
 ## Pages
-- [Home](https://ridhotamma.com/): I build AI workflow automations, rescue vibecoded apps, and design calm, scalable software.
+- [Home](https://ridhotamma.com/): I build AI workflow automations, rescue vibecoded apps, scale and maintain systems, and build full-stack products and Roblox games.
+- [Services](https://ridhotamma.com/services): Six services for AI workflows, app rescue, scalable systems, maintenance, full-stack builds, and Roblox games.
 - [Projects](https://ridhotamma.com/projects): All 28 shipped projects with case notes.
 - [About](https://ridhotamma.com/about): Background, toolkit, and how I work.
 - [Contact](https://ridhotamma.com/contact): Email, social profiles, and project enquiries.
 
 ## Services
-- AI workflow automation: Automate the repetitive handoffs: leads, reports, replies, and internal tools.
-- Vibecoded app rescue: Turn AI-built apps into stable, secure, maintainable software.
-- Systems that scale: Clean data models and infrastructure that grow without a rewrite.
-- AI that fits your product: Chat, search, and summaries inside your product, with sensible guardrails.
-- UI/UX that feels obvious: Clear flows and interfaces that feel obvious from the first click.
+- [AI workflow automation](https://ridhotamma.com/services/ai-workflow): Automate the repetitive handoffs: leads, reports, replies, and internal tools.
+- [Vibe code rescue & cleanup](https://ridhotamma.com/services/vibe-code-rescue): Turn AI-built apps into stable, secure, maintainable software.
+- [Scalable systems](https://ridhotamma.com/services/scalable-systems): Clean data models and infrastructure that grow without a rewrite.
+- [System maintenance](https://ridhotamma.com/services/system-maintenance): Monitoring, fixes, and steady improvements after launch.
+- [Full-stack software engineering](https://ridhotamma.com/services/full-stack-software-engineering): Product, API, database, and UI built as one dependable system.
+- [Roblox game development](https://ridhotamma.com/services/roblox-game-development): Gameplay systems, backend, and updates for Roblox experiences.
 
 ## Selected projects
 - [Bunwrite](https://ridhotamma.com/projects/bunwrite): An Appwrite-compatible backend on Bun, SQLite, and Drizzle with console, realtime, functions, storage, and sites. Stack: Bun, TypeScript, SQLite, Drizzle, PostgreSQL, Docker.

@@ -9,6 +9,7 @@ import '~/components/layout/SiteHeader.css';
 
 const navLinks = [
   { to: '/projects', label: 'Work' },
+  { to: '/services', label: 'Services' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ] as const;

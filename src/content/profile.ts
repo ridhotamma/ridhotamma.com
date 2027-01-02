@@ -1,5 +1,3 @@
-import type { IllustrationName } from '~/content/illustrations';
-
 export const profile = {
   name: 'Ridho Tamma',
   role: 'Senior Software Engineer',
@@ -11,7 +9,7 @@ export const profile = {
   linkedinUrl: 'https://www.linkedin.com/in/ridhotamma/',
   availability: 'Open to freelance and remote work',
   intro:
-    'I build AI workflow automations, rescue vibecoded apps, and design calm, scalable software.',
+    'I build AI workflow automations, rescue vibecoded apps, scale and maintain systems, and build full-stack products and Roblox games.',
   heroLead:
     'Senior software engineer solving messy problems with calm software and automated workflows.',
   about: [
@@ -34,60 +32,16 @@ export const trustFacts = [
 ] as const;
 
 export const projectTypes = [
-  { id: 'ai-automation', label: 'AI automation' },
-  { id: 'app-rescue', label: 'App cleanup & rescue' },
-  { id: 'new-product', label: 'New product build' },
+  { id: 'ai-workflow', label: 'AI workflow' },
+  { id: 'vibe-code-rescue', label: 'Vibe code rescue' },
+  { id: 'scalable-systems', label: 'Scalable systems' },
+  { id: 'system-maintenance', label: 'System maintenance' },
+  { id: 'full-stack', label: 'Full-stack build' },
+  { id: 'roblox-game-dev', label: 'Roblox game dev' },
   { id: 'something-else', label: 'Something else' },
 ] as const;
 
 export type ProjectTypeLabel = (typeof projectTypes)[number]['label'];
-export type ServiceTopic = ProjectTypeLabel | 'UI/UX design';
-
-export type Service = {
-  id: string;
-  title: string;
-  line: string;
-  topic: ServiceTopic;
-  illustration: IllustrationName;
-};
-
-export const services: Service[] = [
-  {
-    id: 'ai-automation',
-    title: 'AI workflow automation',
-    line: 'Automate the repetitive handoffs: leads, reports, replies, and internal tools.',
-    topic: 'AI automation',
-    illustration: 'ai-automation',
-  },
-  {
-    id: 'app-rescue',
-    title: 'Vibecoded app rescue',
-    line: 'Turn AI-built apps into stable, secure, maintainable software.',
-    topic: 'App cleanup & rescue',
-    illustration: 'app-rescue',
-  },
-  {
-    id: 'scalable-systems',
-    title: 'Systems that scale',
-    line: 'Clean data models and infrastructure that grow without a rewrite.',
-    topic: 'New product build',
-    illustration: 'scalable-systems',
-  },
-  {
-    id: 'ai-integration',
-    title: 'AI that fits your product',
-    line: 'Chat, search, and summaries inside your product, with sensible guardrails.',
-    topic: 'AI automation',
-    illustration: 'ai-integration',
-  },
-  {
-    id: 'ui-ux-design',
-    title: 'UI/UX that feels obvious',
-    line: 'Clear flows and interfaces that feel obvious from the first click.',
-    topic: 'UI/UX design',
-    illustration: 'ui-ux',
-  },
-];
 
 export const rescueStory = {
   title: 'Built fast? Now make it last.',

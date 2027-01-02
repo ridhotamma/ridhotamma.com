@@ -476,7 +476,7 @@ export const projects: Project[] = [
       'Administrator reports',
     ],
     stack: ['Next.js', 'Shadcn UI', 'Spring Boot'],
-    liveUrl: 'https://annajah.my.id',
+    liveUrl: 'https://psaa.my.id',
     image: imageFor(
       'annajah-orphancare',
       'Annajah Orphancare admin dashboard with resident, caretaker, alumni, and bedroom totals plus donation charts',

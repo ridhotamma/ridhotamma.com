@@ -1,5 +1,6 @@
 import { getCategoryLabel, type Project } from '~/content/projects';
 import { profile } from '~/content/profile';
+import type { ServiceDetail } from '~/content/services';
 
 export const SITE_URL = profile.url;
 export const SITE_NAME = profile.name;
@@ -85,7 +86,7 @@ export function personSchema(): Record<string, unknown> {
     image: absoluteUrl('/og/default.jpg'),
     jobTitle: profile.role,
     description:
-      'Ridho Tamma is a senior software engineer in Karawang, Indonesia, building AI workflow automations, rescuing vibecoded apps, and designing calm, scalable software.',
+      'Ridho Tamma is a senior software engineer in Karawang, Indonesia, building AI workflows, rescuing vibecoded apps, scaling and maintaining systems, and building full-stack software and Roblox games.',
     email: `mailto:${profile.email}`,
     address: {
       '@type': 'PostalAddress',
@@ -100,6 +101,9 @@ export function personSchema(): Record<string, unknown> {
       'AI Integration',
       'Software Architecture',
       'Application Modernization',
+      'System Maintenance',
+      'Full-Stack Development',
+      'Roblox Game Development',
       'UI/UX Design',
       'TypeScript',
       'React',
@@ -125,7 +129,7 @@ export function websiteSchema(): Record<string, unknown> {
     name: `${profile.name}, Portfolio`,
     url: SITE_URL,
     description:
-      'Portfolio of Ridho Tamma, a senior software engineer building AI workflow automations, rescued apps, scalable systems, and clear interfaces.',
+      'Portfolio of Ridho Tamma, a senior software engineer building AI workflows, rescued apps, scalable systems, maintenance plans, full-stack products, and Roblox games.',
     inLanguage: 'en',
     publisher: { '@id': personId },
   };
@@ -214,5 +218,45 @@ export function contactPageSchema(): Record<string, unknown> {
     url: absoluteUrl('/contact'),
     isPartOf: { '@id': websiteId },
     about: { '@id': personId },
+  };
+}
+
+export function serviceSchema(service: ServiceDetail): Record<string, unknown> {
+  const url = absoluteUrl(`/services/${service.slug}`);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: service.title,
+    serviceType: service.title,
+    description: service.metaDescription,
+    url,
+    provider: { '@id': personId },
+    isPartOf: { '@id': websiteId },
+  };
+}
+
+export function servicesCollectionSchema(items: ServiceDetail[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${SITE_URL}/services#page`,
+    name: `Services by ${profile.name}`,
+    description:
+      'AI workflow automation, vibe code rescue, scalable systems, system maintenance, full-stack engineering, and Roblox game development.',
+    url: absoluteUrl('/services'),
+    isPartOf: { '@id': websiteId },
+    about: { '@id': personId },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((service, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: absoluteUrl(`/services/${service.slug}`),
+        name: service.title,
+      })),
+    },
   };
 }

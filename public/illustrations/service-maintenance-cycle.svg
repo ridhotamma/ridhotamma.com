@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300">
+  <defs>
+    <marker id="mc-arrow" viewBox="0 0 16 16" refX="11" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 3L11 8L2 13" fill="none" stroke="#0d0d0d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#0d0d0d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="182" y="14" width="56" height="56" rx="16" fill="#f5eadb"/>
+    <path d="M196 42c6-8 22-8 28 0-6 8-22 8-28 0z"/>
+    <circle cx="210" cy="42" r="4.2" fill="#0d0d0d" stroke="none"/>
+
+    <rect x="290" y="122" width="56" height="56" rx="16" fill="#f4f2ec"/>
+    <path d="M318 137v26M305 150h26"/>
+
+    <rect x="182" y="230" width="56" height="56" rx="16" fill="#f5eadb"/>
+    <rect x="193" y="243" width="24" height="22" rx="6" fill="#f4f2ec"/>
+    <rect x="202" y="252" width="24" height="22" rx="6" fill="#f4f2ec"/>
+
+    <rect x="74" y="122" width="56" height="56" rx="16" fill="#ff8f7c"/>
+    <path d="M102 163v-26M91 148l11-12 11 12"/>
+
+    <circle cx="210" cy="150" r="44" fill="#d9f36a"/>
+    <circle cx="210" cy="150" r="14"/>
+    <path d="M210 131v-7M210 169v7M191 150h-7M229 150h7M223.4 136.6l5-5M223.4 163.4l5 5M196.6 163.4l-5 5M196.6 136.6l-5-5"/>
+    <circle cx="210" cy="150" r="4.5" fill="#0d0d0d" stroke="none"/>
+
+    <path d="M246.9 48.5A108 108 0 0 1 311.5 113.1" marker-end="url(#mc-arrow)"/>
+    <path d="M311.5 186.9A108 108 0 0 1 246.9 251.5" marker-end="url(#mc-arrow)"/>
+    <path d="M173.1 251.5A108 108 0 0 1 108.5 186.9" marker-end="url(#mc-arrow)"/>
+    <path d="M108.5 113.1A108 108 0 0 1 173.1 48.5" marker-end="url(#mc-arrow)"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 /* Hallmark · shape: Editorial portfolio, full-screen settled hero over equal work grid and service rows · genre: modern-minimal · theme: brand · redesign: full
- * job: hire · paper: #ffffff · accent: #d9f36a · display: Geist Variable · body: Geist Variable · hero: Banner · nav: edge-aligned wordmark, three links, one pill · footer: single row with location line and copyright · signature: transparent ink-line system illustration beside a blunt headline
+ * job: hire · paper: #ffffff · accent: #d9f36a · display: Geist Variable · body: Geist Variable · hero: Banner · nav: edge-aligned wordmark, four links, one pill · footer: single row with location line and copyright · signature: transparent ink-line system illustration beside a blunt headline
  * axes: light/grotesk-sans/lime · posture: restrained · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E4 S4 R5 V4 · weakest: E, kept every surface flat and tokenised so the work index stays quiet */
 /* Hallmark · reworded "Five ways I make your week easier." to "Five things I build and fix" · section heads stay six words or fewer */
@@ -8,7 +8,7 @@
 /* Hallmark · reworded "Built fast with AI? Great. Now let’s make it last." to "Built fast? Now make it last." · section heads stay six words or fewer */
 /* Hallmark · reworded "Got something messy? Let’s make it work." to "Tell me what’s slowing you down." · section heads stay six words or fewer */
 /* Hallmark · reworded "Sound like someone you’d want in your corner?" to "Bring me the messy part." · section heads stay six words or fewer */
-/* Hallmark · waive 80 · transparent ink-line spot illustrations requested for the hero and service rows · the brief asks for consistent transparent illustrations matching the brand palette */
+/* Hallmark · waive 80 · transparent ink-line spot, hero, and feature illustrations requested for the hero, service rows, and service pages · the brief asks for consistent transparent illustrations matching the brand palette */
 /* Hallmark · dropped friendly-builder, clean-workspace, automation-gears.webp, ux-website.webp · replaced Pixabay raster art with transparent SVG spot illustrations */
 /* Hallmark · dropped onClick={() => setMode(item)} · the before and after compare card was removed in the minimal redesign */
 /* Hallmark · reworded "1,800" to "many lines" · the illustrative line count was removed from the rescue copy */
@@ -19,6 +19,8 @@
 /* Hallmark · finish-review: subagent · 6 findings · 5 resolved, 1 waived (80), copy notes applied */
 /* Hallmark · dropped {link.href}, https://www.cake.me/ridho-tamma, https://github.com/ridhotamma, https://www.linkedin.com/in/ridhotamma/, mailto:ridho.tamma@gmail.com · footer links removed by request; profiles remain on the contact page */
 /* Hallmark · reworded "hero-title" to "hero" · the shared hero receives its id through the titleId prop */
+/* Hallmark · reworded "Five things I build and fix." to "Six things I build and fix." · the home catalog now links all six service pages */
+/* Hallmark · services index and six service detail pages · 15 new transparent ink-line SVGs · render sweep 0 FAIL, 0 REFLEX, 0 word-budget WARN */
 
 *,
 *::before,

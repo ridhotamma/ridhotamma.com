@@ -1,15 +1,15 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowUpRight } from 'lucide-react';
 import { Stat } from '~/components/motion/Stat';
-import { RevealGroup, RevealItem, RevealOnView, RevealText } from '~/components/motion/Reveal';
-import { Illustration } from '~/components/ui/Illustration';
+import { RevealGroup, RevealItem, RevealText } from '~/components/motion/Reveal';
 import { JsonLd } from '~/components/ui/JsonLd';
 import { PageHero } from '~/components/ui/PageHero';
 import { PillButton } from '~/components/ui/PillButton';
 import { PillLink } from '~/components/ui/PillLink';
 import { ProjectCard } from '~/components/ui/ProjectCard';
-import { profile, rescueStory, services, trustFacts } from '~/content/profile';
+import { ServiceList } from '~/components/ui/ServiceList';
+import { profile, rescueStory, trustFacts } from '~/content/profile';
 import { featuredProjects, projects } from '~/content/projects';
+import { services } from '~/content/services';
 import { personSchema, websiteSchema } from '~/lib/seo';
 import '~/features/home/HomePage.css';
 
@@ -70,7 +70,11 @@ export function HomePage() {
           <div className="home-statement__body">
             <RevealText as="p">{rescueStory.line}</RevealText>
             <RevealText as="span" className="reveal-inline">
-              <Link to="/contact" search={{ topic: 'App cleanup & rescue' }} className="text-link">
+              <Link
+                to="/services/$slug"
+                params={{ slug: 'vibe-code-rescue' }}
+                className="text-link"
+              >
                 {rescueStory.link}
               </Link>
             </RevealText>
@@ -78,36 +82,20 @@ export function HomePage() {
         </RevealGroup>
       </section>
 
-      <section className="section home-services" aria-labelledby="services-title">
+      <section className="section home-services" id="services" aria-labelledby="services-title">
         <RevealGroup className="container">
           <div className="section-head home-services__head">
             <RevealText as="h2" id="services-title" className="section-title">
-              Five things I build and fix.
+              Six things I build and fix.
             </RevealText>
-            <RevealText as="p" className="small home-services__note">
-              Most projects need more than one.
+            <RevealText as="span" className="reveal-inline">
+              <Link to="/services" className="text-link home-services__link">
+                All services
+              </Link>
             </RevealText>
           </div>
 
-          <ul className="service-list">
-            {services.map((service) => (
-              <RevealOnView as="li" key={service.id}>
-                <Link to="/contact" search={{ topic: service.topic }} className="service-row">
-                  <Illustration art={service.illustration} alt="" className="service-row__art" />
-                  <span className="service-row__body">
-                    <h3 className="item-title service-row__title">{service.title}</h3>
-                    <span className="service-row__line">{service.line}</span>
-                  </span>
-                  <ArrowUpRight
-                    className="service-row__arrow"
-                    size={18}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                </Link>
-              </RevealOnView>
-            ))}
-          </ul>
+          <ServiceList services={services} />
         </RevealGroup>
       </section>
 

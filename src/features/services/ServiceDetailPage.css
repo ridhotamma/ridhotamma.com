@@ -1,0 +1,313 @@
+/* Hallmark · service detail · genre: modern-minimal · theme: brand (DESIGN.md) · job: hire · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: R, problem band, steps, proof, FAQ, and CTA each carry one job; no extra cards or ornament */
+/* Hallmark · dismissed 54 · every labelled section heading is a RevealText rendered as a real h2 at runtime */
+
+/* Problem band ------------------------------------------------------------ */
+
+.service-problem__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: var(--space-xxl);
+}
+
+.service-problem__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.service-problem__copy h2 {
+  max-width: 14ch;
+}
+
+.service-problem__line {
+  max-width: 38ch;
+  color: var(--color-ink);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+.service-signs {
+  width: 100%;
+  max-width: 46ch;
+  margin-top: var(--space-sm);
+  border-top: 1px solid var(--color-rule-on-block);
+}
+
+.service-signs li {
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--color-rule-on-block);
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.service-problem__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.service-problem__art {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
+.service-problem__caption {
+  max-width: 38ch;
+  color: var(--color-ink);
+  text-align: center;
+}
+
+/* Detail sections share one generous rhythm so each section gets its screen. */
+
+.service-offer,
+.service-process,
+.service-proof,
+.service-faq {
+  padding-block: calc(var(--space-section) + var(--space-xxl));
+}
+
+/* Section heads ----------------------------------------------------------- */
+
+.service-section-head {
+  align-items: baseline;
+}
+
+.service-section-head__note {
+  max-width: 38ch;
+  margin: 0;
+}
+
+/* Offer ------------------------------------------------------------------- */
+
+.service-offer__list {
+  border-top: 1px solid var(--color-hairline-soft);
+}
+
+.service-offer__item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-xxl);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--color-hairline-soft);
+}
+
+.service-offer__title {
+  font-size: 1.375rem;
+}
+
+.service-offer__item p {
+  max-width: 60ch;
+  color: var(--color-muted);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+/* Process ----------------------------------------------------------------- */
+
+.service-process__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.service-process__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.service-process__num {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  letter-spacing: var(--tracking-display-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.service-process__step p {
+  max-width: 34ch;
+  color: var(--color-muted);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+/* Proof projects ---------------------------------------------------------- */
+
+.service-proof__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-xxl);
+}
+
+/* Proof facts ------------------------------------------------------------- */
+
+.service-facts__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: var(--space-xxl);
+}
+
+.service-facts__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.service-facts__copy h2 {
+  max-width: 14ch;
+}
+
+.service-facts__line {
+  max-width: 42ch;
+  color: var(--color-ink);
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.service-facts__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg) var(--space-xl);
+  margin: 0;
+}
+
+.service-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-rule-on-block);
+}
+
+.service-fact dt {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+}
+
+.service-fact dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-s);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  letter-spacing: var(--tracking-display-s);
+  font-variant-numeric: tabular-nums;
+}
+
+/* FAQ --------------------------------------------------------------------- */
+
+.service-faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: var(--space-xl) var(--space-3xl);
+}
+
+.service-faq__intro .section-title {
+  max-width: 12ch;
+}
+
+.service-faq__list {
+  margin: 0;
+  border-top: 1px solid var(--color-hairline-soft);
+}
+
+.service-faq__item {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: var(--space-xs) var(--space-xl);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--color-hairline-soft);
+}
+
+.service-faq__item dt {
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+}
+
+.service-faq__item dd {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  .service-problem__grid,
+  .service-facts__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .service-problem__copy h2,
+  .service-facts__copy h2 {
+    max-width: 18ch;
+  }
+
+  .service-problem__figure {
+    align-items: flex-start;
+  }
+
+  .service-problem__caption {
+    text-align: left;
+  }
+
+  .service-faq__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+@media (max-width: 780px) {
+  .service-offer,
+  .service-process,
+  .service-proof,
+  .service-faq {
+    padding-block: var(--space-section);
+  }
+
+  .service-process__steps,
+  .service-proof__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .service-process__step p {
+    max-width: 46ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .service-offer__item,
+  .service-faq__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xxs);
+  }
+
+  .service-facts__list {
+    gap: var(--space-md) var(--space-lg);
+  }
+}

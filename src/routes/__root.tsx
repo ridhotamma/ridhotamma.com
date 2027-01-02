@@ -16,7 +16,7 @@ import '~/routes/routes.css';
 const defaultSeo = buildSeo({
   title: 'Ridho Tamma | Senior Software Engineer',
   description:
-    'Senior software engineer in Karawang, Indonesia, building AI workflow automations, rescuing vibecoded apps, and designing calm, scalable systems.',
+    'Senior software engineer in Karawang, Indonesia, building AI workflows, rescuing vibecoded apps, scaling systems, maintaining products, and building full-stack software and Roblox games.',
   path: '/',
 });
 

@@ -26,8 +26,13 @@ type CopyFeedback = 'idle' | 'copied' | 'failed';
 
 const projectTypeLabels = projectTypes.map((type) => type.label);
 
-/** Service rows that have no matching chip fall back to a sensible option. */
+/** Keep older shared links working after the service list was expanded. */
 const topicAliases: Record<string, string> = {
+  'AI automation': 'AI workflow',
+  'AI workflow automation': 'AI workflow',
+  'App cleanup & rescue': 'Vibe code rescue',
+  'Vibecoded app rescue': 'Vibe code rescue',
+  'New product build': 'Full-stack build',
   'UI/UX design': 'Something else',
 };
 

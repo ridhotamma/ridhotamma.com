@@ -1,0 +1,42 @@
+/* Hallmark · service closing band · see src/styles/global.css */
+
+.service-cta {
+  padding-block: var(--space-xxl);
+}
+
+.service-cta__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg) var(--space-xxl);
+}
+
+.service-cta__inner h2 {
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.service-cta__inner p {
+  max-width: 45ch;
+  margin-top: var(--space-sm);
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+.service-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 640px) {
+  .service-cta {
+    padding-block: var(--space-3xl);
+  }
+
+  .service-cta__actions {
+    width: 100%;
+  }
+}

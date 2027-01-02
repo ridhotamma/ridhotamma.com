@@ -5,7 +5,8 @@
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { projects } from '../src/content/projects';
-import { profile, services } from '../src/content/profile';
+import { profile } from '../src/content/profile';
+import { services } from '../src/content/services';
 
 const root = resolve(import.meta.dir, '..');
 const publicDir = resolve(root, 'public');
@@ -13,6 +14,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 const staticRoutes: Array<{ path: string; priority: string; changefreq: string }> = [
   { path: '/', priority: '1.0', changefreq: 'monthly' },
+  { path: '/services', priority: '0.9', changefreq: 'monthly' },
   { path: '/projects', priority: '0.9', changefreq: 'monthly' },
   { path: '/about', priority: '0.7', changefreq: 'yearly' },
   { path: '/contact', priority: '0.7', changefreq: 'yearly' },
@@ -23,6 +25,11 @@ const urls = [
     loc: `${profile.url}${route.path}`,
     priority: route.priority,
     changefreq: route.changefreq,
+  })),
+  ...services.map((service) => ({
+    loc: `${profile.url}/services/${service.slug}`,
+    priority: '0.8',
+    changefreq: 'monthly',
   })),
   ...projects.map((project) => ({
     loc: `${profile.url}/projects/${project.slug}`,
@@ -59,12 +66,13 @@ const llms = `# ${profile.name}
 
 ## Pages
 - [Home](${profile.url}/): ${profile.intro}
+- [Services](${profile.url}/services): Six services for AI workflows, app rescue, scalable systems, maintenance, full-stack builds, and Roblox games.
 - [Projects](${profile.url}/projects): All ${projects.length} shipped projects with case notes.
 - [About](${profile.url}/about): Background, toolkit, and how I work.
 - [Contact](${profile.url}/contact): Email, social profiles, and project enquiries.
 
 ## Services
-${services.map((service) => `- ${service.title}: ${service.line}`).join('\n')}
+${services.map((service) => `- [${service.title}](${profile.url}/services/${service.slug}): ${service.line}`).join('\n')}
 
 ## Selected projects
 ${projects
