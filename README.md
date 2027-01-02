@@ -116,7 +116,7 @@ Every route has its own `head()` with title, description, canonical, Open Graph,
 
 Structured data is rendered on every route:
 
-- **Sitewide entity graph:** `Person` (with contact email, `ContactPoint`, address, and `knowsAbout`), `WebSite`, and `ProfessionalService` with an `OfferCatalog` listing all six services and contact details.
+- **Sitewide entity graph:** `Person` (with contact email, `ContactPoint`, address, `sameAs` profiles, and `knowsAbout`), `Organization` (with founder, address, contact email, and external profiles), `WebSite`, and `ProfessionalService` with an `OfferCatalog` listing all six services and contact details.
 - **Page schemas:** `WebPage` on home and service detail pages, `Service` with keywords, provider, area served, and `availableChannel` per service, `FAQPage` with the visible service FAQs, `CollectionPage` + `ItemList` for projects and services, `ProfilePage`, `ContactPage`, `CreativeWork` per project, and `BreadcrumbList`.
 - **Speakable markup:** `SpeakableSpecification` selectors for hero copy and service FAQ answers.
 - **Crawl and LLM files:** `sitemap.xml`, `robots.txt` (explicit `Allow: /` blocks for search engines and AI crawlers such as GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, and Google-Extended), `llms.txt` (entity/contact facts, service search topics, FAQs, and project index), and `llms-full.txt` (complete service copy, FAQs, all project case notes, and contact details). The static `404.html` is `noindex` and script-free.

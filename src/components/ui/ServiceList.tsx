@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { RevealOnView } from '~/components/motion/Reveal';
 import { Illustration } from '~/components/ui/Illustration';
+import { illustrations } from '~/content/illustrations';
 import type { ServiceDetail } from '~/content/services';
 import '~/components/ui/ServiceList.css';
 
@@ -16,7 +17,11 @@ export function ServiceList({ services }: ServiceListProps) {
       {services.map((service) => (
         <RevealOnView as="li" key={service.slug}>
           <Link to="/services/$slug" params={{ slug: service.slug }} className="service-row">
-            <Illustration art={service.illustration} alt="" className="service-row__art" />
+            <Illustration
+              art={service.illustration}
+              alt={`${service.title} illustration: ${illustrations[service.illustration].alt}`}
+              className="service-row__art"
+            />
             <span className="service-row__body">
               <span className="service-row__title">{service.title}</span>
               <span className="service-row__line">{service.line}</span>

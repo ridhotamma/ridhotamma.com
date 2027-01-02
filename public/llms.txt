@@ -32,37 +32,37 @@
 ### AI workflow automation
 
 - URL: https://ridhotamma.com/services/ai-workflow
-- Summary: Turn repetitive handoffs into AI workflows with clear human checks, useful internal tools, and documentation your team can own.
+- Summary: Turn repetitive handoffs into AI workflows with clear human checks. I build useful internal tools and document them so your team can own them.
 - Related searches: AI automation service, AI workflow automation, business process automation, AI integration, internal tools automation, lead routing automation, report automation
 
 ### Vibe code rescue & cleanup
 
 - URL: https://ridhotamma.com/services/vibe-code-rescue
-- Summary: Turn AI-built prototypes into stable, secure software. I keep what works, fix what is risky, clean the foundation, and hand over a maintainable codebase.
+- Summary: Turn AI-built prototypes into stable, secure software. I keep what works, fix what is risky, and clean the foundation. You get a codebase your team can maintain.
 - Related searches: vibe coding cleanup, vibe code rescue, vibecoded app rescue, AI-built app cleanup, fix AI-generated app, app security cleanup, codebase cleanup, software rescue
 
 ### Scalable systems
 
 - URL: https://ridhotamma.com/services/scalable-systems
-- Summary: Clean data models, API boundaries, and infrastructure that grow without a rewrite. Architecture and migration work shipped in safe slices.
+- Summary: Clean data models, API boundaries, and infrastructure that grow without a rewrite. I ship architecture and migration work in safe slices.
 - Related searches: scalable systems, software architecture, database design, API design, system scalability, cloud infrastructure, migration
 
 ### System maintenance
 
 - URL: https://ridhotamma.com/services/system-maintenance
-- Summary: Keep your product healthy after launch with monitoring, fixes, upgrades, backups, and steady improvements from one senior engineer.
+- Summary: Keep your product healthy after launch with monitoring, fixes, upgrades, and backups. One senior engineer handles steady improvements every month.
 - Related searches: system maintenance, software maintenance service, application maintenance, bug fixing, monitoring and alerts, backup and recovery, monthly support
 
 ### Full-stack software engineering
 
 - URL: https://ridhotamma.com/services/full-stack-software-engineering
-- Summary: Full-stack product development from one senior engineer: React, Vue, Next.js, TanStack, Bun, Node, Python, Java, PostgreSQL, and Docker.
+- Summary: One senior engineer builds your full-stack product from UI to database. I work with React, Vue, Next.js, TanStack, Bun, Node, Python, Java, PostgreSQL, and Docker.
 - Related searches: full-stack software engineering, full-stack developer, freelance full-stack engineer, SaaS development, web app development, API development, React developer, Bun developer
 
 ### Roblox game development
 
 - URL: https://ridhotamma.com/services/roblox-game-development
-- Summary: Roblox game development from a senior software engineer: playable gameplay loops, inventories, saves, economy systems, UI, backend, and updates.
+- Summary: A senior software engineer builds your Roblox game from idea to playable loop. I build gameplay loops, inventories, saves, economy systems, UI, backend, and safe updates.
 - Related searches: Roblox game development, Roblox developer, Roblox scripting, Roblox gameplay systems, Roblox backend, Roblox DataStore, R6 avatar, Roblox game systems
 
 ## Pages

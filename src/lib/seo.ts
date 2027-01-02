@@ -74,6 +74,7 @@ export function buildSeo({
 /* ------------------------------------------------------------------ */
 
 const personId = `${SITE_URL}/#person`;
+const organizationId = `${SITE_URL}/#organization`;
 const websiteId = `${SITE_URL}/#website`;
 const professionalServiceId = `${SITE_URL}/#professional-service`;
 
@@ -150,8 +151,36 @@ export function websiteSchema(): Record<string, unknown> {
     description:
       'Portfolio of Ridho Tamma, a senior software engineer building AI workflows, rescued apps, scalable systems, maintenance plans, full-stack products, and Roblox games.',
     inLanguage: 'en',
-    publisher: { '@id': personId },
+    author: { '@id': personId },
+    publisher: { '@id': organizationId },
     about: { '@id': professionalServiceId },
+  };
+}
+
+/** Independent practice entity, linked to the person and service catalog. */
+export function organizationSchema(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: `${profile.name} — Software Engineering Services`,
+    alternateName: profile.name,
+    url: SITE_URL,
+    logo: absoluteUrl('/icon-512.png'),
+    image: absoluteUrl(DEFAULT_OG_IMAGE),
+    description:
+      'Independent software engineering practice of Ridho Tamma: AI workflow automation, vibe coding cleanup, scalable systems, system maintenance, full-stack software engineering, and Roblox game development. 5+ years shipping software, 28 projects delivered, 4 core domains, one point of contact.',
+    email: profile.email,
+    founder: { '@id': personId },
+    address: postalAddress,
+    areaServed,
+    sameAs: [profile.githubUrl, profile.linkedinUrl, profile.resumeUrl],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'Project enquiries',
+      email: profile.email,
+      url: absoluteUrl('/contact'),
+    },
   };
 }
 
@@ -174,6 +203,7 @@ export function professionalServiceSchema(
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     logo: absoluteUrl('/icon-512.png'),
     email: profile.email,
+    parentOrganization: { '@id': organizationId },
     founder: { '@id': personId },
     employee: { '@id': personId },
     address: postalAddress,
@@ -203,9 +233,9 @@ export function professionalServiceSchema(
   };
 }
 
-/** The shared Person + WebSite + ProfessionalService graph rendered by the root document. */
+/** The shared Person + Organization + WebSite + ProfessionalService graph rendered by the root document. */
 export function siteEntitySchemas(): Array<Record<string, unknown>> {
-  return [personSchema(), websiteSchema(), professionalServiceSchema()];
+  return [personSchema(), organizationSchema(), websiteSchema(), professionalServiceSchema()];
 }
 
 export function homePageSchema(): Record<string, unknown> {

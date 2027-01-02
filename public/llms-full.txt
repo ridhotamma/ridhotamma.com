@@ -58,7 +58,7 @@ I like getting to the root of a messy problem, fixing it without drama, and expl
 - URL: https://ridhotamma.com/services/ai-workflow
 - Search terms: AI automation service, AI workflow automation, business process automation, AI integration, internal tools automation, lead routing automation, report automation
 - Summary: Automate the repetitive handoffs: leads, reports, replies, and internal tools.
-- Meta description: Turn repetitive handoffs into AI workflows with clear human checks, useful internal tools, and documentation your team can own.
+- Meta description: Turn repetitive handoffs into AI workflows with clear human checks. I build useful internal tools and document them so your team can own them.
 - Hero: Stop being the human API. I turn repetitive handoffs into AI workflows with a human check.
 
 ### Your team is the integration.
@@ -115,7 +115,7 @@ Put the handoff on rails. Show me the task your team dreads.
 - URL: https://ridhotamma.com/services/vibe-code-rescue
 - Search terms: vibe coding cleanup, vibe code rescue, vibecoded app rescue, AI-built app cleanup, fix AI-generated app, app security cleanup, codebase cleanup, software rescue
 - Summary: Turn AI-built apps into stable, secure, maintainable software.
-- Meta description: Turn AI-built prototypes into stable, secure software. I keep what works, fix what is risky, clean the foundation, and hand over a maintainable codebase.
+- Meta description: Turn AI-built prototypes into stable, secure software. I keep what works, fix what is risky, and clean the foundation. You get a codebase your team can maintain.
 - Hero: Rescue the app AI built. I turn fast prototypes into stable software your team can keep shipping.
 
 ### It passed the demo. Barely.
@@ -172,7 +172,7 @@ Tell me what broke. Send the repo, error, or scary bug.
 - URL: https://ridhotamma.com/services/scalable-systems
 - Search terms: scalable systems, software architecture, database design, API design, system scalability, cloud infrastructure, migration
 - Summary: Clean data models and infrastructure that grow without a rewrite.
-- Meta description: Clean data models, API boundaries, and infrastructure that grow without a rewrite. Architecture and migration work shipped in safe slices.
+- Meta description: Clean data models, API boundaries, and infrastructure that grow without a rewrite. I ship architecture and migration work in safe slices.
 - Hero: Grow without rewriting everything. Clean data models and infrastructure that handle your next stage.
 
 ### Your first version has a ceiling.
@@ -229,7 +229,7 @@ Stop bracing for growth. Bring the diagram, bottleneck, or fear.
 - URL: https://ridhotamma.com/services/system-maintenance
 - Search terms: system maintenance, software maintenance service, application maintenance, bug fixing, monitoring and alerts, backup and recovery, monthly support
 - Summary: Monitoring, fixes, and steady improvements after launch.
-- Meta description: Keep your product healthy after launch with monitoring, fixes, upgrades, backups, and steady improvements from one senior engineer.
+- Meta description: Keep your product healthy after launch with monitoring, fixes, upgrades, and backups. One senior engineer handles steady improvements every month.
 - Hero: Keep it running. Keep it improving. Ongoing fixes, monitoring, and improvements without the fire drills.
 
 ### Launch is the easy part.
@@ -286,7 +286,7 @@ Stop waiting for downtime. Tell me what’s running, what’s fragile, and who g
 - URL: https://ridhotamma.com/services/full-stack-software-engineering
 - Search terms: full-stack software engineering, full-stack developer, freelance full-stack engineer, SaaS development, web app development, API development, React developer, Bun developer
 - Summary: Product, API, database, and UI built as one dependable system.
-- Meta description: Full-stack product development from one senior engineer: React, Vue, Next.js, TanStack, Bun, Node, Python, Java, PostgreSQL, and Docker.
+- Meta description: One senior engineer builds your full-stack product from UI to database. I work with React, Vue, Next.js, TanStack, Bun, Node, Python, Java, PostgreSQL, and Docker.
 - Hero: One builder. The whole product. Frontend, backend, data, and deployment that fit together from day one.
 
 ### Half a stack still breaks.
@@ -343,7 +343,7 @@ Bring the product. Get clarity. Tell me what you’re building, who it is for, a
 - URL: https://ridhotamma.com/services/roblox-game-development
 - Search terms: Roblox game development, Roblox developer, Roblox scripting, Roblox gameplay systems, Roblox backend, Roblox DataStore, R6 avatar, Roblox game systems
 - Summary: Gameplay systems, backend, and updates for Roblox experiences.
-- Meta description: Roblox game development from a senior software engineer: playable gameplay loops, inventories, saves, economy systems, UI, backend, and updates.
+- Meta description: A senior software engineer builds your Roblox game from idea to playable loop. I build gameplay loops, inventories, saves, economy systems, UI, backend, and safe updates.
 - Hero: From idea to playable world. I build gameplay loops, systems, and backends for Roblox games.
 
 ### Ideas need a playable loop.

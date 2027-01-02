@@ -101,7 +101,7 @@ export const services: ServiceDetail[] = [
       'report automation',
     ],
     metaDescription:
-      'Turn repetitive handoffs into AI workflows with clear human checks, useful internal tools, and documentation your team can own.',
+      'Turn repetitive handoffs into AI workflows with clear human checks. I build useful internal tools and document them so your team can own them.',
     heroTitle: 'Stop being the human API.',
     heroLead: 'I turn repetitive handoffs into AI workflows with a human check.',
     heroArt: 'service-ai-workflow',
@@ -206,7 +206,7 @@ export const services: ServiceDetail[] = [
       'software rescue',
     ],
     metaDescription:
-      'Turn AI-built prototypes into stable, secure software. I keep what works, fix what is risky, clean the foundation, and hand over a maintainable codebase.',
+      'Turn AI-built prototypes into stable, secure software. I keep what works, fix what is risky, and clean the foundation. You get a codebase your team can maintain.',
     heroTitle: 'Rescue the app AI built.',
     heroLead: 'I turn fast prototypes into stable software your team can keep shipping.',
     heroArt: 'service-vibe-rescue',
@@ -310,7 +310,7 @@ export const services: ServiceDetail[] = [
       'migration',
     ],
     metaDescription:
-      'Clean data models, API boundaries, and infrastructure that grow without a rewrite. Architecture and migration work shipped in safe slices.',
+      'Clean data models, API boundaries, and infrastructure that grow without a rewrite. I ship architecture and migration work in safe slices.',
     heroTitle: 'Grow without rewriting everything.',
     heroLead: 'Clean data models and infrastructure that handle your next stage.',
     heroArt: 'service-scalable-systems',
@@ -414,7 +414,7 @@ export const services: ServiceDetail[] = [
       'monthly support',
     ],
     metaDescription:
-      'Keep your product healthy after launch with monitoring, fixes, upgrades, backups, and steady improvements from one senior engineer.',
+      'Keep your product healthy after launch with monitoring, fixes, upgrades, and backups. One senior engineer handles steady improvements every month.',
     heroTitle: 'Keep it running. Keep it improving.',
     heroLead: 'Ongoing fixes, monitoring, and improvements without the fire drills.',
     heroArt: 'service-maintenance',
@@ -519,7 +519,7 @@ export const services: ServiceDetail[] = [
       'Bun developer',
     ],
     metaDescription:
-      'Full-stack product development from one senior engineer: React, Vue, Next.js, TanStack, Bun, Node, Python, Java, PostgreSQL, and Docker.',
+      'One senior engineer builds your full-stack product from UI to database. I work with React, Vue, Next.js, TanStack, Bun, Node, Python, Java, PostgreSQL, and Docker.',
     heroTitle: 'One builder. The whole product.',
     heroLead: 'Frontend, backend, data, and deployment that fit together from day one.',
     heroArt: 'service-full-stack',
@@ -624,7 +624,7 @@ export const services: ServiceDetail[] = [
       'Roblox game systems',
     ],
     metaDescription:
-      'Roblox game development from a senior software engineer: playable gameplay loops, inventories, saves, economy systems, UI, backend, and updates.',
+      'A senior software engineer builds your Roblox game from idea to playable loop. I build gameplay loops, inventories, saves, economy systems, UI, backend, and safe updates.',
     heroTitle: 'From idea to playable world.',
     heroLead: 'I build gameplay loops, systems, and backends for Roblox games.',
     heroArt: 'service-roblox',
